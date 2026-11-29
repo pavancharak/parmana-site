@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
-const title = "Vision";
-const description = "Trust AI on evidence, not on its word. Our vision is a world where authority is written down before AI acts, and anyone can check afterwards that it was followed.";
+const title = "Our Vision";
+const description = "Trust AI by checking the evidence, not by taking its word. Our vision is a world where AI limits are written down before it acts, and anyone can check afterwards that they were followed.";
 
 export const metadata: Metadata = {
   title,
@@ -14,32 +14,32 @@ export const metadata: Metadata = {
 
 const beliefs = [
   {
-    title: "Authority is written down before action",
-    text: "Limits, conditions and approvals are declared in advance, so what an AI agent may do never depends on its own interpretation.",
+    title: "Limits are written down first",
+    text: "What the AI may do, how far it can go, and when a person must approve are decided in advance, not left to the AI to work out.",
   },
   {
-    title: "Every action is checked against it",
-    text: "Each consequential action is evaluated against those declared rules before it runs, and refused when no rule allows it.",
+    title: "Every action is checked",
+    text: "Each important action is compared with those limits before it happens, and stopped if no rule allows it.",
   },
   {
-    title: "Anyone can verify the result",
-    text: "The record of each decision can be checked by someone outside the system that made it, without trusting that system or its operator.",
+    title: "Anyone can check the result",
+    text: "The record of each decision can be checked by someone outside the system that made it, without having to trust that system or the people who run it.",
   },
 ];
 
 const refusals = [
-  "Trusting a model's intentions. Safe behaviour should not depend on the model choosing to behave.",
-  "Trusting a log the system wrote about itself. A record the agent could alter is its own account.",
-  "Treating valid access as authority. Being able to call an API does not mean an action was delegated.",
+  "Trusting the AI's intentions. Safe behavior should not depend on the AI choosing to behave.",
+  "Trusting a log the system wrote about itself. A record the AI could change is just the AI's own account.",
+  "Treating access as permission. Being able to use a tool does not mean an action was allowed.",
 ];
 
 export default function VisionPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Vision" title="Trust AI on evidence, not on its word.">
+      <PageIntro eyebrow="Our vision" title="Trust AI by checking the evidence, not by taking its word.">
         <p>
-          As AI agents take actions that change institutional records, money and systems, the question is not only whether they can act. It is whether every action stayed within the authority an institution gave it, and whether anyone can check that afterwards.
+          AI is now taking actions that change money, records and systems. The real question is not only whether it can act. It is whether every action stayed within the limits you set, and whether anyone can check that afterwards.
         </p>
       </PageIntro>
 
@@ -47,8 +47,8 @@ export default function VisionPage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we believe"
-            title="Three principles for trustworthy delegation to AI."
-            text="These are the principles behind Parmana. The product implements them today in the scope described on our status documentation."
+            title="Three ideas behind Parmana."
+            text="These are the ideas the product is built on. It delivers them today in the areas described on our status page."
           />
           <div className="grid-3" style={{ marginTop: 0 }}>
             {beliefs.map((item, i) => (
@@ -67,7 +67,7 @@ export default function VisionPage() {
           <SectionHeading
             eyebrow="What we do not rely on"
             title="Trust should not depend on the AI's word."
-            text="Each of these fails when the agent is wrong, fooled or compromised. Our approach does not depend on any of them."
+            text="Each of these fails when the AI is wrong, misled or compromised. Our approach does not depend on any of them."
           />
           <ul className="checklist">
             {refusals.map((r) => <li key={r}>{r}</li>)}
@@ -78,22 +78,22 @@ export default function VisionPage() {
       <section className="block">
         <div className="wrap">
           <SectionHeading
-            eyebrow="The horizon"
-            title="Where we are heading."
-            text="This is the direction we are working toward. It is not a description of Parmana today, and it does not assume that any institution will adopt it."
+            eyebrow="Where we are heading"
+            title="The direction we are working toward."
+            text="This is a direction, not a description of Parmana today. It does not assume that any organization will adopt it."
           />
           <p className="body">
-            We would like consequential AI actions in regulated institutions to carry evidence that they were authorized, and to be checkable by an auditor, regulator or customer who never had access to the system that acted.
+            We would like important AI actions in regulated organizations to come with evidence that they were allowed, and to be checkable by an auditor, regulator or customer who never had access to the system that acted.
           </p>
           <p className="body">
-            We hope the rules for delegating authority to AI will be written by many institutions, regulators and auditors, not by a single vendor. Parmana is open source under the Apache License 2.0 so that the foundation can be shared, examined and improved in the open.
+            We hope the rules for giving AI limits will be written by many organizations, regulators and auditors, not by a single company. Parmana is free, open-source software under the Apache 2.0 license, so the foundation can be shared, examined and improved in the open.
           </p>
         </div>
       </section>
 
       <CallToAction
         heading="Help build this."
-        text="If you work on authority, audit or AI governance, we would like to hear from you."
+        text="If you work on permissions, audit or AI oversight, we would like to hear from you."
       />
       <SiteFooter />
     </main>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Team";
-const description = "The people building Parmana Systems.";
+const description = "The people behind Parmana Systems.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +16,7 @@ const team = [
   {
     name: "Pavan Dev Singh Charak",
     role: "Founder and Product Lead",
-    text: "Leads Parmana's product and architecture. Built the first version of the authorisation and enforcement layer.",
+    text: "Leads the product and its design. Built the first version of the system that checks and enforces AI limits.",
     github: "https://github.com/pavancharak",
   },
   {
@@ -26,8 +26,8 @@ const team = [
   },
   {
     name: "K. Venkata Abhigna",
-    role: "Partnership Manager",
-    text: "Leads partnerships, working with teams that apply AI automation in regulated industries.",
+    role: "Partnerships",
+    text: "Works with organizations that use AI automation in regulated industries.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function TeamPage() {
     <main>
       <SiteHeader />
       <PageIntro eyebrow="Team" title="The people behind Parmana.">
-        <p>A small team building controls for AI agents that act on real systems.</p>
+        <p>A small team building ways to keep AI agents within limits when they act on real systems.</p>
       </PageIntro>
 
       <section className="block">
@@ -60,7 +60,7 @@ export default function TeamPage() {
 
       <CallToAction
         heading="Work with the team."
-        text="For partnerships, design reviews or research collaboration, book a call."
+        text="For partnerships, design reviews or research, book a call."
       />
       <SiteFooter />
     </main>

@@ -6,9 +6,9 @@ export const github = "https://github.com/pavancharak";
 
 const navItems = [
   { href: "/business", label: "For business" },
-  { href: "/engineering", label: "For engineering" },
-  { href: "/architecture", label: "Architecture" },
-  { href: "/use-cases", label: "Use cases" },
+  { href: "/engineering", label: "For engineers" },
+  { href: "/architecture", label: "How it works" },
+  { href: "/use-cases", label: "Examples" },
   { href: "/research", label: "Research" },
 ];
 
@@ -24,7 +24,7 @@ export function SiteHeader() {
           {navItems.map((item) => (
             <a key={item.href} href={item.href}>{item.label}</a>
           ))}
-          <a className="button button-small" href={booking} target="_blank" rel="noopener noreferrer">Request a conversation</a>
+          <a className="button button-small" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
         </nav>
       </div>
     </header>
@@ -44,14 +44,14 @@ export function SiteFooter() {
             <p>Independent evidence that AI followed your policies.</p>
           </div>
           <div className="footer-links">
-            <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineering</a><a href="/architecture">Architecture</a><a href="/use-cases">Use cases</a></div>
-            <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Vision</a><a href="/license">License</a></div>
-            <div><strong>Developer</strong><a href={docs} target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={booking} target="_blank" rel="noopener noreferrer">Contact ↗</a></div>
+            <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a></div>
+            <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Our vision</a><a href="/license">License</a></div>
+            <div><strong>Developers</strong><a href={docs} target="_blank" rel="noopener noreferrer">Developer guide ↗</a><a href={github} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a><a href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a></div>
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Parmana Systems</span>
-          <span>Authority before action. Evidence after.</span>
+          <span>Check before it happens. Prove it afterwards.</span>
         </div>
       </div>
     </footer>
@@ -78,8 +78,8 @@ export function CallToAction({ heading, text }: { heading: string; text: string 
         <h2>{heading}</h2>
         <p className="closing-copy">{text}</p>
         <div className="cta-row">
-          <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Request a conversation</a>
-          <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Read the documentation ↗</a>
+          <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
+          <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Read the developer guide ↗</a>
         </div>
       </div>
     </section>

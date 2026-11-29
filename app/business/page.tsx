@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "For Business Leaders";
-const description = "A business-first explanation of how Parmana helps organizations delegate authority to AI agents without losing control of consequential decisions.";
+const description = "How Parmana helps your organization give AI real work while keeping control of the decisions that matter.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/business" },
@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const questions = [
-  { q: "What can an agent decide on its own?", a: "Set clear limits for the decisions and actions you are willing to delegate." },
-  { q: "When must a person step in?", a: "Define the situations that require approval before an action can proceed." },
-  { q: "Can we show what happened later?", a: "Keep evidence of the authority that applied, the decision that was made and the execution event that was recorded." },
+  { q: "What can an AI decide on its own?", a: "Set clear limits on the decisions and actions you are willing to hand over." },
+  { q: "When must a person step in?", a: "Name the situations where a person has to approve before anything happens." },
+  { q: "Can we show what happened later?", a: "Keep a record of which rule applied, what was decided, and what was done." },
 ];
 
 export default function BusinessPage() {
@@ -22,72 +22,72 @@ export default function BusinessPage() {
       <section className="page-hero page-hero-business">
         <div className="wrap narrow">
           <p className="eyebrow">For CEOs, COOs, CFOs, CIOs and business owners</p>
-          <h1>Delegate work to AI. Do not delegate your institutional authority by accident.</h1>
-          <p className="page-hero-lede">AI agents can process refunds, initiate payments, update records and trigger workflows. Your institution decides which actions they may take, how far their authority extends and when a person must approve. Parmana gives you independent evidence that each action stayed within that authority.</p>
-          <div className="cta-row"><a className="button" href="https://cal.com/pavan-charak/" target="_blank" rel="noopener noreferrer">Discuss your institution needs</a><a className="text-link" href="/use-cases">See business examples →</a></div>
+          <h1>Give AI real work. Keep control of the decisions that matter.</h1>
+          <p className="page-hero-lede">AI can now issue refunds, make payments, update records and start workflows. Your organization should decide what it may do, how far it can go, and when a person must approve. Parmana makes those decisions firm, and gives you proof that they were followed.</p>
+          <div className="cta-row"><a className="button" href="https://cal.com/pavan-charak/" target="_blank" rel="noopener noreferrer">Talk about your needs</a><a className="text-link" href="/use-cases">See examples →</a></div>
         </div>
       </section>
 
       <section className="block">
         <div className="wrap business-split">
-          <div><p className="eyebrow">The institutional issue</p><h2>An agent may have access and still make a decision your institution never approved.</h2></div>
+          <div><p className="eyebrow">The real risk</p><h2>An AI may have access and still make a decision you never approved.</h2></div>
           <div className="business-prose">
-            <p>Your teams already set financial limits, approval levels, supplier rules and operating procedures. These rules define how much authority people and systems have.</p>
-            <p>When AI agents begin taking action, those same boundaries need to apply to them. A role or API permission does not explain whether a particular payment, refund or change is appropriate in the current business context.</p>
-            <p>Parmana helps make those boundaries explicit and checks covered actions against them before execution.</p>
+            <p>Your teams already have spending limits, approval levels, supplier rules and procedures. Those rules say how much each person and each system is allowed to do.</p>
+            <p>When AI starts acting, the same rules should apply to it. Being able to reach a payment system does not tell you whether a particular payment is appropriate.</p>
+            <p>Parmana turns your rules into checks that run before the action happens.</p>
           </div>
         </div>
       </section>
 
       <section className="block block-soft">
         <div className="wrap">
-          <SectionHeading eyebrow="A practical example" title="The agent can issue refunds. Should it issue this refund?" text="A refund API may be available to the agent. The institution still sets the financial authority." />
+          <SectionHeading eyebrow="A simple example" title="The AI can issue refunds. Should it issue this one?" text="The refund system may be open to the AI. Your organization still decides the limit." />
           <div className="business-example">
-            <div className="business-example-top"><span>REFUND POLICY / ILLUSTRATIVE</span><span>BUSINESS RULE</span></div>
+            <div className="business-example-top"><span>REFUND RULE / EXAMPLE</span><span>YOUR RULE</span></div>
             <div className="business-example-body">
-              <div className="refund-amount"><small>Agent requests</small><strong>₹48,000</strong><span>Customer refund</span></div>
-              <div className="refund-rule"><small>Delegated authority</small><strong>₹5,000</strong><span>Agent may refund without manager approval</span></div>
-              <div className="refund-outcome"><span className="outcome-mark">!</span><div><strong>Manager approval required</strong><p>The request exceeds the agent's delegated limit. The action waits for the approval defined by the institution.</p></div></div>
+              <div className="refund-amount"><small>The AI asks to refund</small><strong>₹48,000</strong><span>To a customer</span></div>
+              <div className="refund-rule"><small>The AI may refund on its own up to</small><strong>₹5,000</strong><span>Above this, a manager must approve</span></div>
+              <div className="refund-outcome"><span className="outcome-mark">!</span><div><strong>Manager approval needed</strong><p>The request is above the AI&apos;s limit, so it waits until a manager approves it.</p></div></div>
             </div>
           </div>
-          <p className="example-disclaimer">Illustrative policy only. Each organization defines its own limits and approval rules.</p>
+          <p className="example-disclaimer">An example only. Each organization sets its own limits and approval rules.</p>
         </div>
       </section>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What leaders gain" title="Clear rules before action. Clear evidence after." text="Parmana is designed to make delegated authority visible and enforceable across configured institutional workflows." />
+          <SectionHeading eyebrow="What you gain" title="Clear rules before action. Clear proof after." text="Parmana makes the limits you set visible, and enforces them across the workflows you choose." />
           <div className="business-value-grid">
-            <article><span>01</span><h3>Control delegation</h3><p>Decide which tasks agents can complete independently and which decisions remain with a person.</p></article>
-            <article><span>02</span><h3>Apply consistent limits</h3><p>Use the same institutional rules each time a covered action is requested, rather than relying on an agent to interpret instructions.</p></article>
-            <article><span>03</span><h3>Know when approval is needed</h3><p>Make approval part of the process when the action falls outside the authority you delegated.</p></article>
-            <article><span>04</span><h3>Show what was authorized</h3><p>Keep verifiable evidence linking the declared authority, the decision and the recorded action.</p></article>
+            <article><span>01</span><h3>Choose what AI handles alone</h3><p>Decide which tasks the AI can finish by itself and which ones stay with a person.</p></article>
+            <article><span>02</span><h3>Apply the same limits every time</h3><p>The same rules apply each time the AI asks, instead of relying on the AI to read its instructions correctly.</p></article>
+            <article><span>03</span><h3>Know when approval is needed</h3><p>Anything outside the limits you gave the AI goes to a person before it happens.</p></article>
+            <article><span>04</span><h3>Show what was allowed</h3><p>Keep a record that links the rule, the decision and the action, so anyone can check it.</p></article>
           </div>
         </div>
       </section>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Logs are not governance" title="Seeing what happened is not the same as deciding what may happen." text="Monitoring and logging are essential. On their own, they record activity after it occurs and stop nothing." />
+          <SectionHeading eyebrow="Watching is not enough" title="Knowing what happened is not the same as stopping it." text="Monitoring and logs are useful. On their own, they only record what has already happened." />
           <div className="business-value-grid">
-            <article><span>01</span><h3>Rules come first</h3><p>Write the limits down, with amounts, conditions and who must approve, before the agent acts.</p></article>
-            <article><span>02</span><h3>The checker is separate</h3><p>The party that proposes an action should not be the only one that approves it, and rule changes should need a second person.</p></article>
-            <article><span>03</span><h3>Approvals stay meaningful</h3><p>Keep approvals few and specific. A reviewer who approves everything without examining it provides no real control.</p></article>
-            <article><span>04</span><h3>Evidence sits outside the agent</h3><p>A record the agent can edit is its own account of itself. Evidence should come from a source the agent cannot alter.</p></article>
+            <article><span>01</span><h3>Write the rules first</h3><p>Write down the limits, amounts, conditions and who must approve, before the AI starts work.</p></article>
+            <article><span>02</span><h3>The checker is separate</h3><p>The party that asks for an action should not be the only one who approves it. Changes to the rules should need a second person.</p></article>
+            <article><span>03</span><h3>Keep approvals meaningful</h3><p>Keep approvals few and specific. A reviewer who approves everything gives you no real control.</p></article>
+            <article><span>04</span><h3>Keep the proof outside the AI</h3><p>A record the AI could edit is just its own account of itself. Proof should come from a source the AI cannot change.</p></article>
           </div>
         </div>
       </section>
 
       <section className="block block-dark">
         <div className="wrap business-split">
-          <div><p className="eyebrow eyebrow-light">Questions for leadership</p><h2>Before an agent acts, can your institution answer these questions?</h2></div>
+          <div><p className="eyebrow eyebrow-light">Questions for leadership</p><h2>Before an AI acts, can your organization answer these?</h2></div>
           <div className="leader-questions">
             {questions.map((item, i) => <div key={item.q}><span>0{i + 1}</span><div><h3>{item.q}</h3><p>{item.a}</p></div></div>)}
           </div>
         </div>
       </section>
 
-      <CallToAction heading="Start with one consequential institutional action." text="Bring a refund, payment, procurement or operational workflow. We will map the authority that should apply and show how Parmana can enforce it." />
+      <CallToAction heading="Start with one important action." text="Bring a refund, payment, purchase or other workflow. We will show you what limits should apply and how Parmana would enforce them." />
       <SiteFooter />
     </main>
   );
