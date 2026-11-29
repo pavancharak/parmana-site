@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader, docs } from "../components/SiteChrome";
 
-const title = "Technical Architecture";
-const description = "Detailed architecture for deterministic institutional authorization, policy enforcement, cryptographic evidence and independent verification.";
+const title = "How It Works";
+const description = "How Parmana checks AI actions against your rules, keeps proof of each decision, and lets anyone verify that proof.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/architecture" },
@@ -10,53 +10,53 @@ export const metadata: Metadata = {
 };
 
 const stages = [
-  { id: "A", title: "Agent and orchestrator", sub: "Untrusted action proposal", desc: "The agent expresses an intended operation. Its natural-language reasoning is not an authorization decision." },
-  { id: "B", title: "Request adapter", sub: "Typed action contract", desc: "The integration boundary binds the authenticated principal, agent, operation, target, resource attributes and request identifier." },
-  { id: "C", title: "Policy and authority engine", sub: "Deterministic evaluation", desc: "A versioned policy bundle is evaluated against canonical structured inputs. The result is allow, deny or approval required." },
-  { id: "D", title: "Enforcement gateway", sub: "Side-effect mediation", desc: "Only an allowed and correctly bound decision may progress to the protected operation. Pending and denied actions do not fall through." },
-  { id: "E", title: "Institutional system", sub: "Protected side effect", desc: "The target service performs the operation. Its response or transaction reference is captured separately from the authorization decision." },
-  { id: "F", title: "Evidence and verifier", sub: "Integrity and provenance", desc: "The decision and execution references are recorded in integrity-protected evidence that can be checked independently." },
+  { id: "A", title: "The AI", sub: "Asks for an action", desc: "The AI says what it wants to do. Its reasoning is not treated as permission." },
+  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known user, a known AI agent, the target system and the exact action." },
+  { id: "C", title: "Your rules", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
+  { id: "D", title: "The checkpoint", sub: "Only allowed actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
+  { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
+  { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
 ];
 
 const layers = [
-  ["Policy material", "Policy bundle identity, version, issuer and signature status."],
-  ["Authorization input", "Principal and agent identity, action, resource, typed attributes, request ID and context."],
-  ["Decision", "Decision ID, allow / deny / approval-required outcome, policy reference, evaluation result and timestamp source."],
-  ["Execution reference", "Downstream operation ID, target system, observed status and correlation to the authorization decision."],
-  ["Integrity envelope", "Canonical serialization, digest, signature metadata and predecessor hash where chaining is enabled."],
+  ["Your rules", "Which version of the rules was used, who wrote it, and whether it is properly signed."],
+  ["The request", "Who is asking, which AI agent, what action, which system, and the amount or other details."],
+  ["The decision", "A unique decision ID, the result (allow, refuse or wait for approval), the rule used, and the time."],
+  ["The outcome", "The reference from the real system, what it reported, and a link back to the decision."],
+  ["The seal", "A fingerprint of the record and a digital signature, plus a link to the record before it."],
 ];
 
 export default function ArchitecturePage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Technical architecture" title="Authorization must sit on the execution path, not beside it.">
-        <p>This page describes the control architecture for deterministic institutional authorization. It is intended for platform engineering, security architecture, infrastructure and integration teams.</p>
+      <PageIntro eyebrow="How it works" title="The check happens before the action, not after.">
+        <p>This page explains how Parmana works, step by step. It is written for platform teams, security teams and anyone responsible for connecting AI tools to real systems.</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Reference flow" title="Separate proposal, decision, enforcement and proof." text="The agent is an input to the system, not the authority source. The policy engine makes the authorization decision. The enforcement point controls the side effect." />
+          <SectionHeading eyebrow="The steps" title="The AI asks. Your rules decide. The proof stays." text="The AI is a request, not the authority. Your rules decide. The checkpoint controls the action." />
           <div className="deep-architecture">
             {stages.map((s, i) => <div className="deep-stage" key={s.id}><div className="deep-stage-index">{s.id}</div><div className="deep-stage-copy"><span>{s.sub}</span><h3>{s.title}</h3><p>{s.desc}</p></div>{i < stages.length - 1 ? <div className="deep-stage-arrow">↓</div> : null}</div>)}
           </div>
-          <p className="technical-note">The diagram is a logical reference architecture. Deployment topology, trust boundaries and adapter placement depend on the protected systems and execution framework.</p>
+          <p className="technical-note">This is a simplified picture. How it is set up in practice depends on your systems and the tools your AI uses.</p>
         </div>
       </section>
 
       <section className="block block-soft">
         <div className="wrap">
-          <SectionHeading eyebrow="Authorization contract" title="Evaluate structured facts, not model confidence." text="The policy decision should be reproducible from the declared policy version and the normalized request attributes." />
+          <SectionHeading eyebrow="What a check looks like" title="Facts in, a clear answer out." text="The same facts and the same rules always give the same answer." />
           <div className="contract-layout">
             <div className="contract-card">
-              <div className="code-head"><span>INPUT / ACTION REQUEST</span><span>SCHEMATIC JSON</span></div>
-              <pre><code>{JSON.stringify({request_id:"req_...",principal:{agent_id:"agent_...",tenant_id:"tenant_..."},action:{type:"refund.issue",resource:"order_...",amount_minor:4800000,currency:"INR"},context:{case_id:"case_...",approval_ref:null},policy_ref:"refund-policy:v3"},null,2)}</code></pre>
-              <p className="code-foot">Illustrative request shape, not a published API schema.</p>
+              <div className="code-head"><span>THE REQUEST</span><span>EXAMPLE</span></div>
+              <pre><code>{JSON.stringify({request_id:"req_...",agent:{agent_id:"agent_...",organization_id:"org_..."},action:{type:"refund.issue",order:"order_...",amount:48000,currency:"INR"},case_id:"case_...",approval:null,rules_version:"refund-rules:v3"},null,2)}</code></pre>
+              <p className="code-foot">Example only. Not a published format.</p>
             </div>
             <div className="contract-card">
-              <div className="code-head"><span>OUTPUT / DECISION</span><span>SCHEMATIC JSON</span></div>
-              <pre><code>{JSON.stringify({decision_id:"dec_...",request_id:"req_...",outcome:"approval_required",policy_ref:"refund-policy:v3",reason_codes:["AMOUNT_EXCEEDS_DELEGATED_LIMIT"],evidence_ref:"ev_..."},null,2)}</code></pre>
-              <p className="code-foot">Illustrative response shape. Integrations should bind the decision to the exact request.</p>
+              <div className="code-head"><span>THE ANSWER</span><span>EXAMPLE</span></div>
+              <pre><code>{JSON.stringify({decision_id:"dec_...",request_id:"req_...",result:"approval_needed",rules_version:"refund-rules:v3",reasons:["AMOUNT_ABOVE_AI_LIMIT"],record_id:"rec_..."},null,2)}</code></pre>
+              <p className="code-foot">Example only. The answer is always tied to the exact request.</p>
             </div>
           </div>
         </div>
@@ -64,46 +64,46 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Evidence model" title="Preserve the relationship between authority, decision and execution." text="A log line is not the same as independently verifiable evidence. Evidence needs stable serialization, integrity protection and explicit provenance." />
+          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="A log line can be edited. A proof record is sealed, so changes show up when it is checked." />
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>Integrity primitives</strong><p>Parmana's integrity design uses RFC 8785 canonical JSON for deterministic structured-data representation, SHA-256 for hashing and cryptographic signatures linked to configured trust roots. Hash chaining makes subsequent modification detectable when the chain is verified.</p></div>
+          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is written in one standard format, given a unique fingerprint, and signed with a digital signature. Each record also points to the one before it. Anyone with the keys you trust can check that nothing has been changed.</p></div>
         </div>
       </section>
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="Operational semantics" title="Define failure behavior before connecting the system." text="A robust authorization boundary needs explicit outcomes for unavailable, malformed and untrusted inputs." />
+          <SectionHeading eyebrow="When something is missing or wrong" title="Decide in advance what happens when things go wrong." text="A reliable checkpoint needs a clear answer for missing rules, bad data and unavailable systems." />
           <div className="failure-matrix">
-            <div className="matrix-head"><span>CONDITION</span><span>REQUIRED CONTROL BEHAVIOR</span></div>
-            <div><code>Unknown policy version</code><strong>Reject the decision request. Do not fall back to a permissive policy.</strong></div>
-            <div><code>Invalid policy signature</code><strong>Reject policy material that does not validate to a configured trust root.</strong></div>
-            <div><code>Missing required attributes</code><strong>Return an explicit non-allow result. Do not infer missing institutional facts.</strong></div>
-            <div><code>Approval required</code><strong>Hold the action until an authorized approval is bound to the request.</strong></div>
-            <div><code>Downstream timeout</code><strong>Do not report successful execution without a confirmed downstream result.</strong></div>
-            <div><code>Evidence verification failure</code><strong>Mark the evidence as unverifiable. Never present it as a valid proof record.</strong></div>
+            <div className="matrix-head"><span>WHAT HAPPENS</span><span>WHAT THE SYSTEM DOES</span></div>
+            <div><code>The rules version is unknown</code><strong>Refuse the request. It never falls back to looser rules.</strong></div>
+            <div><code>The rules are not properly signed</code><strong>Reject them. Unverified rules cannot allow anything.</strong></div>
+            <div><code>Information is missing</code><strong>Return a refusal. The system never guesses missing facts.</strong></div>
+            <div><code>An approval is required</code><strong>Hold the action until a named person approves that exact request.</strong></div>
+            <div><code>The real system does not reply</code><strong>Do not report success until the real system confirms it.</strong></div>
+            <div><code>A record fails its check</code><strong>Mark it as unverified. It is never shown as proof.</strong></div>
           </div>
         </div>
       </section>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Threat and trust boundaries" title="Do not confuse an authorization proof with proof of everything." text="The control has a defined scope. It should be precise about what it establishes and what remains the responsibility of connected systems." />
+          <SectionHeading eyebrow="What the proof does and does not show" title="A valid record is not proof of everything." text="Be clear about what a record establishes, and what remains your responsibility." />
           <div className="trust-grid">
-            <article><h3>What the control can establish</h3><ul><li>Which policy reference was evaluated.</li><li>Which structured request was presented for authorization.</li><li>Which outcome the authorization engine returned.</li><li>Which execution reference was associated with the decision.</li><li>Whether the recorded evidence passes configured integrity verification.</li></ul></article>
-            <article><h3>What it does not establish by itself</h3><ul><li>That the underlying institutional policy was correct or lawful.</li><li>That every possible route to the target system is mediated.</li><li>That a downstream service completed an external real-world outcome.</li><li>That an AI agent is secure against every exploit or compromise.</li><li>That a signature makes an inaccurate source statement true.</li></ul></article>
+            <article><h3>What a valid record shows</h3><ul><li>Which version of the rules was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
+            <article><h3>What it does not show on its own</h3><ul><li>That your rules were correct or lawful.</li><li>That every route to a system goes through the checkpoint.</li><li>That the real-world outcome happened as intended.</li><li>That the AI is safe from every attack.</li><li>That information the AI gave us was true.</li></ul></article>
           </div>
         </div>
       </section>
 
       <section className="block block-soft">
         <div className="wrap engineering-cta-grid">
-          <div><p className="eyebrow">Implementation</p><h2>Review interfaces, SDKs and protocol details.</h2><p className="section-copy">Use the technical documentation for current API contracts, package references and integration examples.</p></div>
-          <div className="resource-links"><a href={docs} target="_blank" rel="noopener noreferrer"><span>01</span><strong>Developer documentation</strong><b>↗</b></a><a href="/engineering"><span>02</span><strong>Engineering overview</strong><b>→</b></a></div>
+          <div><p className="eyebrow">Next steps</p><h2>Read the setup guide.</h2><p className="section-copy">The developer guide has current setup steps, examples and reference material.</p></div>
+          <div className="resource-links"><a href={docs} target="_blank" rel="noopener noreferrer"><span>01</span><strong>Developer guide</strong><b>↗</b></a><a href="/engineering"><span>02</span><strong>For engineers</strong><b>→</b></a></div>
         </div>
       </section>
-      <CallToAction heading="Bring your execution path." text="Review one agent action from request construction to downstream side effect and evidence verification." />
+      <CallToAction heading="Bring one action from your own system." text="Walk through one AI action from request to the change it makes, and see how the proof is checked." />
       <SiteFooter />
     </main>
   );

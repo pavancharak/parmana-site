@@ -3,7 +3,7 @@ import "./globals.css";
 
 const siteName = "Parmana Systems";
 const description =
-  "Parmana independently verifies whether AI agents acted within the authority your business defined, and binds that decision to tamper-evident evidence of what actually executed.";
+  "Parmana independently checks whether AI agents stayed within the limits your business set, and keeps tamper-proof evidence of what they actually did.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parmanasystems.com"),
@@ -17,15 +17,12 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "institutional authority",
-    "AI agent authorization",
-    "deterministic enforcement",
-    "autonomous institutional systems",
-    "cryptographic evidence",
-    "agent execution control",
+    "AI oversight",
+    "AI agent limits",
+    "AI approvals",
     "independent verification",
-    "AI policy evidence",
-    "AI agent audit evidence",
+    "AI compliance evidence",
+    "AI audit trail",
   ],
   robots: { index: true, follow: true },
   openGraph: {

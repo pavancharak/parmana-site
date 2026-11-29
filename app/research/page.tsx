@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Parmana's research on how to prove that an AI agent acted within its authority.";
+  "Our research on how to prove that an AI stayed within the limits it was given.";
 
 export const metadata: Metadata = {
   title,
@@ -27,35 +27,35 @@ export const metadata: Metadata = {
 const papers = [
   {
     title:
-      "The Authority Gap: Why Autonomous AI Needs Deterministic Execution Boundaries",
+      "The Gap Between Ability and Permission: Why Autonomous AI Needs Limits It Cannot Overrule",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
-      "An AI agent can be capable of an action without being authorised to take it. The paper argues that authority should be declared in advance, decided separately from the agent, enforced before the action runs, and recorded so it can be checked later.",
+      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked by something other than the AI, enforced before the action happens, and recorded so they can be checked later.",
   },
   {
     title:
-      "Beyond Trust But Verify: Why Autonomous AI Needs Verifiable Execution",
+      "Beyond Trust But Verify: Why Autonomous AI Needs Proof It Can Be Checked",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
-      "Checking how an AI model behaves is not the same as controlling what it is allowed to do in an institutional system. The paper proposes separating these two questions and keeping evidence that others can verify.",
+      "Checking how an AI usually behaves is not the same as controlling what it is allowed to do in a real system. The paper suggests keeping these two questions apart, and keeping proof that others can check.",
   },
   {
     title:
-      "From Delegated Authority to Verifiable Execution: A Deterministic Authorization Model for AI Agents",
+      "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
     status: "Research draft v0.1, not peer-reviewed",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
-      "A model that represents delegated authority as an explicit, bounded and revocable grant, evaluates each consequential action deterministically before it runs, and binds the authorisation to the exact action so the outcome can be verified. The evaluation is proposed, not yet run.",
+      "A way to describe the limits given to an AI as a clear, bounded and revocable permission. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. The method is proposed, not yet tested.",
   },
   {
     title:
-      "Beyond Valid Credentials: Deterministic Authorization and Verifiable Execution for Agentic Commerce",
+      "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
     status: "Research draft v0.1, not peer-reviewed",
     thumb: "/research/agentic-commerce-thumb.png",
     summary:
-      "A valid credential shows that an agent may call a service. It does not show that a particular purchase, supplier payment or refund was delegated to it. This draft applies the same authorisation model to agentic commerce, with a proposed evaluation that has not been run.",
+      "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
   },
 ];
 
@@ -65,11 +65,11 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="One question: how do you prove an AI agent stayed within its authority?"
+        title="One question: how do you prove an AI stayed within its limits?"
       >
         <p>
-          Our research looks at the gap between what an AI agent can do and what
-          it is allowed to do, and how to check that difference after the fact.
+          Our research looks at the gap between what an AI can do and what it is
+          allowed to do, and how to check that difference afterwards.
         </p>
       </PageIntro>
 
@@ -116,20 +116,20 @@ export default function ResearchPage() {
           </div>
           <ul className="checklist">
             <li>
-              Recorded evidence shows what was checked. It does not prove that
-              the underlying policy was correct.
+              A proof record shows what was checked. It does not show that the
+              rules behind it were right.
             </li>
             <li>
-              The papers are drafts for discussion and have not been endorsed by
-              any outside body.
+              These papers are drafts for discussion. No outside body has
+              endorsed them.
             </li>
             <li>
-              The approach is a design model, not a guarantee against every AI
-              risk.
+              This is one way to design control. It does not protect against
+              every risk from AI.
             </li>
             <li>
-              The drafts propose evaluations that have not been run. They report
-              no experimental results.
+              The drafts describe tests that have not been run yet. They report
+              no results.
             </li>
           </ul>
         </div>
@@ -137,7 +137,7 @@ export default function ResearchPage() {
 
       <CallToAction
         heading="Talk about the research."
-        text="If you work on authorisation, audit or AI governance, we are glad to discuss the papers and the open questions."
+        text="If you work on permissions, audit or AI oversight, we would be glad to discuss the papers and the open questions."
       />
       <SiteFooter />
     </main>

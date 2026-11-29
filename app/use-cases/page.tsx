@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
-const title = "Use Cases";
-const description = "Institutional actions where AI agents need explicit authority, deterministic authorization and verifiable execution evidence.";
+const title = "Examples";
+const description = "Everyday situations where an AI should only act within limits you set, and how Parmana keeps it there.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/use-cases" },
@@ -10,36 +10,36 @@ export const metadata: Metadata = {
 };
 
 const cases = [
-  { n: "01", category: "FINANCE", title: "Customer refunds", risk: "An agent has permission to call the refund API but requests an amount beyond its delegated limit.", rule: "Refund amount, customer status, reason code and approval threshold.", control: "Allow within limits. Require approval or deny outside delegated authority." },
-  { n: "02", category: "PAYMENTS", title: "Supplier payments", risk: "An agent initiates a payment to a supplier or account that has not been approved for that transaction.", rule: "Supplier identity, approved status, payment amount, currency and payment purpose.", control: "Authorize only when the supplier and transaction satisfy the declared rules." },
-  { n: "03", category: "PROCUREMENT", title: "Purchase commitments", risk: "An agent creates or changes a purchase commitment beyond its assigned budget or approval level.", rule: "Cost centre, budget, vendor, contract terms and delegated spend limit.", control: "Enforce spend thresholds and route exceptions for approval before commitment." },
-  { n: "04", category: "OPERATIONS", title: "Customer and institutional records", risk: "An agent updates records outside the scope of the active case or its delegated task.", rule: "Record ownership, permitted fields, case context and allowed state transitions.", control: "Constrain updates to approved fields, records and workflow states." },
-  { n: "05", category: "INFRASTRUCTURE", title: "Production changes", risk: "An agent with deployment access attempts a consequential change outside the approved change scope.", rule: "Environment, change class, service, release window and required approver.", control: "Block out-of-scope changes and require the appropriate approval before execution." },
-  { n: "06", category: "ENTERPRISE WORKFLOWS", title: "Cross-system actions", risk: "An agent coordinates multiple tools and creates an institutional outcome no single tool permission was intended to authorize.", rule: "Institutional purpose, transaction context, cumulative limits and action sequence.", control: "Evaluate each covered action against the same declared authority model and retain linked evidence." },
+  { n: "01", category: "FINANCE", title: "Customer refunds", risk: "The AI can call the refund system, but asks for an amount above what it is allowed to refund alone.", rule: "The refund amount, the customer's status, the reason, and the amount the AI may approve alone.", control: "Refunds within the limit go through. Anything above it waits for a person to approve." },
+  { n: "02", category: "PAYMENTS", title: "Supplier payments", risk: "The AI starts a payment to a supplier or account that has not been approved for this kind of payment.", rule: "Whether the supplier is approved, the amount, the currency and the purpose of the payment.", control: "Payments go ahead only when the supplier and the payment meet your rules." },
+  { n: "03", category: "PURCHASING", title: "Purchase orders", risk: "The AI places or changes an order that goes past its budget or its approval level.", rule: "The budget, the supplier, the contract terms and the spending limit for the AI.", control: "Orders above the limit go to a person before anything is committed." },
+  { n: "04", category: "OPERATIONS", title: "Customer and company records", risk: "The AI changes records that have nothing to do with the task it was given.", rule: "Who owns each record, which fields may change, and which steps are allowed.", control: "Changes are limited to the fields and records the task covers." },
+  { n: "05", category: "INFRASTRUCTURE", title: "Live system changes", risk: "An AI with access to deploy software tries to make a change outside the approved scope.", rule: "The environment, type of change, system, approved time window, and who must sign off.", control: "Changes outside the approved scope are blocked. Approved changes still need the right sign-off." },
+  { n: "06", category: "MULTI-STEP WORK", title: "Tasks across several systems", risk: "An AI chains several tools together and reaches a result that none of them was meant to allow on its own.", rule: "The purpose of the task, the total amounts involved, and the order of the steps.", control: "Each step is checked against the same limits, and the whole chain is recorded." },
 ];
 
 export default function UseCasesPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Use cases" title="Wherever an AI action can change institutional state, authority matters.">
-        <p>Parmana applies to consequential actions across enterprise systems. The institution defines the limits. The control layer checks each action before it executes and keeps independent evidence of the decision.</p>
+      <PageIntro eyebrow="Examples" title="Wherever an AI can change something that matters, it needs clear limits.">
+        <p>Parmana works on the actions that change money, records and systems. Your organization sets the limits. Parmana checks each action before it happens and keeps a record of the decision.</p>
       </PageIntro>
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Institutional actions" title="Start with the action, not the AI model." text="These examples illustrate the kinds of authority rules an organization may choose to enforce. Actual policies and integrations are configured for each deployment." />
+          <SectionHeading eyebrow="Real situations" title="Start with the action, not the AI." text="These examples show the kinds of limits an organization might set. Your actual rules depend on your business." />
           <div className="usecase-grid">
-            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE AUTHORITY GAP</small><p>{c.risk}</p></div><div><small>WHAT THE INSTITUTION DEFINES</small><p>{c.rule}</p></div><div><small>EXAMPLE CONTROL</small><p>{c.control}</p></div></article>)}
+            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT YOU SET</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
           </div>
         </div>
       </section>
       <section className="block block-soft">
         <div className="wrap usecase-bottom">
-          <div><p className="eyebrow">For business teams</p><h2>Which action should an agent never take without approval?</h2><p>Define the institutional boundary and the outcome you need to protect.</p></div>
-          <div><p className="eyebrow">For engineering teams</p><h2>Where does that action enter the execution path?</h2><p>Identify the tool call, service boundary and side effect that must be mediated.</p></div>
+          <div><p className="eyebrow">For business teams</p><h2>Which action should an AI never take without approval?</h2><p>Name the action and the harm you need to prevent.</p></div>
+          <div><p className="eyebrow">For engineering teams</p><h2>Where does that action happen?</h2><p>Find the step where the AI reaches the system, and put the check there.</p></div>
         </div>
       </section>
-      <CallToAction heading="Choose one workflow to start." text="We can map the delegated authority and the technical enforcement point for one institutional action before expanding to more workflows." />
+      <CallToAction heading="Pick one workflow to start." text="We can map the limits and the checkpoint for one important action, before you extend it to other workflows." />
       <SiteFooter />
     </main>
   );

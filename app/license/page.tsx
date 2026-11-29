@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, PageIntro } from "../components/SiteChrome";
 
 const title = "License";
-const description = "The Parmana repository, including the server, the SDKs and the offline verifier, is licensed under the Apache License 2.0.";
+const description = "Parmana's code, including the main system, the developer tools and the offline checker, is free to use under the Apache 2.0 license.";
 const licenseUrl = "https://docs.parmanasystems.com/license";
 
 export const metadata: Metadata = {
@@ -17,18 +17,18 @@ export default function LicensePage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="License" title="Open source, under Apache 2.0.">
-        <p>Read, use, and build on Parmana under a licence your legal team already knows.</p>
+      <PageIntro eyebrow="License" title="Free and open source, under Apache 2.0.">
+        <p>You can read, use and build on Parmana under a license your legal team will already know.</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
           <div className="license-highlight" role="note">
             <p className="license-statement">
-              The Parmana repository, including the server, the SDKs and the offline verifier, is licensed under the Apache License 2.0.
+              Parmana&apos;s code, including the main system, the developer tools and the offline checker, is free to use under the Apache 2.0 license.
             </p>
             <div className="cta-row">
-              <a className="button" href={licenseUrl} target="_blank" rel="noopener noreferrer">Read the licence</a>
+              <a className="button" href={licenseUrl} target="_blank" rel="noopener noreferrer">Read the license</a>
             </div>
           </div>
         </div>
