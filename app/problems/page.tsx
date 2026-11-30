@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Why Access and Monitoring Are Not Enough";
-const description = "Understand the gap between technical access, instructions, business delegated authority and proof of execution.";
+const description = "Understand the gap between technical access, instructions, business what the business allows the agent to do and proof of action.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/problems" },
@@ -68,7 +68,7 @@ export default function ProblemsPage() {
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="The gap" title="The missing connection is between delegated authority and the exact action." text="Parmana is designed to connect the business defined delegation, the specific request, the authorization decision and the downstream outcome." />
+          <SectionHeading eyebrow="The gap" title="The missing connection is between what the business allows the agent to do and the exact action." text="Parmana is designed to connect the business defined delegation, the specific request, the permission decision and the downstream outcome." />
           <ul className="checklist">
             {gaps.map((g) => <li key={g}>{g}</li>)}
           </ul>
@@ -77,7 +77,7 @@ export default function ProblemsPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="How Parmana differs" title="Enforce the boundary before execution. Retain evidence afterwards." text="Parmana evaluates covered requests against delegated authority before forwarding them to connected systems. It complements access controls and logs. It does not protect routes that bypass the enforcement point." />
+          <SectionHeading eyebrow="How Parmana differs" title="Enforce the boundary before action. Retain evidence afterwards." text="Parmana evaluates covered requests against what the business allows the agent to do before forwarding them to connected systems. It complements access controls and logs. It does not protect routes that bypass the check before the action." />
         </div>
       </section>
 
