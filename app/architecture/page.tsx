@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 const stages = [
   { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its reasoning is not treated as authority." },
-  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the connected system and the exact action." },
+  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request identifies the person or business that gave permission, the agent, the connected system and the exact action." },
   { id: "C", title: "Your business rules", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
-  { id: "D", title: "The check before the action", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
+  { id: "D", title: "The check before the action", sub: "Only allowed actions go through", desc: "Only a request that follows the rules reaches the connected system. Requests that are refused or waiting for approval stop here." },
   { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
-  { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
+  { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and reported result are saved in signed records that someone else can check." },
 ];
 
 const layers = [
@@ -23,7 +23,7 @@ const layers = [
   ["The request", "Who is asking, which agent, what action, which system, and the amount or other details."],
   ["The decision", "A unique decision ID, the result (allow, refuse or wait for approval), the rule used, and the time."],
   ["The outcome", "The reference from the real system, what it reported, and a link back to the decision."],
-  ["The seal", "A fingerprint of the record and a digital signature, plus a link to the record before it."],
+  ["The seal", "A unique digital mark and signature for the record, plus a link to the record before it."],
 ];
 
 export default function ArchitecturePage() {
@@ -68,7 +68,7 @@ export default function ArchitecturePage() {
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is saved in a standard format and signed. Records can be linked so that someone checking them can spot later changes or missing records. This depends on keeping the signing and checking keys safe.</p></div>
+          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is saved in a standard format and signed. Records can be linked so someone checking them can spot later changes or missing records. This depends on keeping the signing and checking keys safe.</p></div>
         </div>
       </section>
 
