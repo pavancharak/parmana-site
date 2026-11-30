@@ -5,15 +5,15 @@ const title = "How Parmana Works";
 const description = "How Parmana checks what a business allows an AI agent to do before an action, and keeps records of the decision and reported result.";
 
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/architecture" },
+  title, description, alternates: { standard: "/architecture" },
   openGraph: { title, description, url: "/architecture", siteName: "Parmana", type: "website" },
 };
 
 const stages = [
   { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its reasoning is not treated as authority." },
-  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the target system and the exact action." },
+  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the connected system and the exact action." },
   { id: "C", title: "Your delegation", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
-  { id: "D", title: "The enforcement point", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
+  { id: "D", title: "The check before the action", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
   { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
   { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
 ];
@@ -64,7 +64,7 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="Ordinary logs record what a system says happened. Signed records can help show whether someone changed the record later." />
+          <SectionHeading eyebrow="The proof" title="A signed record adds more than an ordinary activity log." text="Ordinary logs record what a system says happened. Signed records can help show whether someone changed the record later." />
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
@@ -89,7 +89,7 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What the proof does and does not show" title="Integrity evidence has a precise scope." text="A person checking the records can see whether the saved information and signatures match. This cannot prove facts that were never recorded or guarantee that every way into the connected system was covered." />
+          <SectionHeading eyebrow="What the proof does and does not show" title="Integrity evidence has a precise limits." text="A person checking the records can see whether the saved information and signatures match. This cannot prove facts that were never recorded or guarantee that every way into the connected system was covered." />
           <div className="trust-grid">
             <article><h3>What a checked record can show</h3><ul><li>Which version of the delegation was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
             <article><h3>What it cannot prove by itself</h3><ul><li>That your delegation was correct or lawful.</li><li>That every route to a system goes through the check before the action.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
