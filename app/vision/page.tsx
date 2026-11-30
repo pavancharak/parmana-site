@@ -19,7 +19,7 @@ const beliefs = [
   },
   {
     title: "Every action is checked",
-    text: "Each important action is compared with the delegation before it happens, and stopped if no rule grants it.",
+    text: "Each important action is checked against your business rules before it happens. If the rules do not allow it, the action is stopped.",
   },
   {
     title: "Anyone can check the result",
@@ -66,7 +66,7 @@ export default function VisionPage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we do not rely on"
-            title="Authority should not be decided by the agent."
+            title="The agent should not decide what it is allowed to do."
             text="The agent may be mistaken, manipulated or compromised. The rules must therefore be checked outside the agent, before the action can happen."
           />
           <ul className="checklist">
