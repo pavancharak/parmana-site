@@ -83,7 +83,7 @@ export default function VisionPage() {
             text="This is a direction, not a description of Parmana today. It does not assume that any organization will adopt it."
           />
           <p className="body">
-            We would like important agent actions in regulated organizations to come with evidence that they were given permission, and to be checkable by an auditor, regulator or customer who never had access to the system that acted.
+            We want important actions taken by AI agents to come with a record showing what the business allowed. An auditor, regulator or customer should be able to review that record without needing access to the system.
           </p>
           <p className="body">
             We hope the rules for giving AI limits will be written by many organizations, regulators and auditors, not by a single company. Parmana is open-source software under the Apache 2.0 license, so the foundation can be shared, examined and improved in the open.
