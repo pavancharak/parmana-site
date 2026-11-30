@@ -5,7 +5,7 @@ const title = "Check AI Agent Actions Before They Happen";
 const description = "Add a check between an AI agent and your business software. Keep records of the decisions and reported results.";
 
 export const metadata: Metadata = {
-  title, description, alternates: { standard: "/engineering" },
+  title, description, alternates: { canonical: "/engineering" },
   openGraph: { title, description, url: "/engineering", siteName: "Parmana", type: "website" },
 };
 
