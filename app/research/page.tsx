@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const papers = [
   {
     title:
-      "The Gap Between Ability and Permission: Why Autonomous AI Needs Limits It Cannot Overrule",
+      "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
@@ -35,7 +35,7 @@ const papers = [
   },
   {
     title:
-      "Beyond Trust But Verify: Why Autonomous AI Needs Proof It Can Be Checked",
+      "Beyond Trust But Verify: How Others Can Check What an AI Agent Did",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
@@ -47,7 +47,7 @@ const papers = [
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
-      "A way to describe the limits given to an AI as a clear, bounded and permission that can be withdrawn. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. The method is proposed, not yet tested.",
+      "A way to write down what an AI agent may do, set clear limits and withdraw that permission when needed. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. This approach is proposed and has not yet been tested.",
   },
   {
     title:
