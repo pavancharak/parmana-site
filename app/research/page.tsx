@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/research",
-    siteName: "Parmana Systems",
+    siteName: "Parmana",
     type: "website",
   },
   twitter: { card: "summary", title, description },
@@ -65,11 +65,11 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="One question: how do you prove an AI stayed within its limits?"
+        title="One question: how do you prove an agent acted within the authority delegated to it?"
       >
         <p>
-          Our research looks at the gap between what an AI can do and what it is
-          allowed to do, and how to check that difference afterwards.
+          Our research looks at the gap between what an agent can do and what it has
+          been delegated to do, and how to check that difference afterwards.
         </p>
       </PageIntro>
 
