@@ -18,6 +18,13 @@ const pillars = [
   { n: "03", title: "Prove", text: "Each decision and each release is recorded with a digital signature. Anyone can check the record later without trusting Parmana or the agent." },
 ];
 
+const gaps = [
+  { n: "01", title: "Access controls", text: "They say whether an agent can reach a system. They do not say whether a particular payment or refund was delegated." },
+  { n: "02", title: "Written instructions", text: "A rule in a prompt depends on the agent following it. Nothing enforces it at the point of action." },
+  { n: "03", title: "Logs and monitoring", text: "They record what happened, often from the agent's own account, and usually after the action has run." },
+  { n: "04", title: "Manual approvals", text: "An approval in email or a ticket is not tied to the exact request it covered, so it can be reused or misapplied." },
+];
+
 const scenarios = [
   { label: "Refunds", headline: "Being able to issue refunds is not the same as being delegated this one.", detail: "The agent can reach the refund system. Your organization still decides how much it may refund alone, and above which amount a named person signs off." },
   { label: "Payments", headline: "Being able to make payments does not mean being delegated to pay anyone.", detail: "A payment can be checked against whether the supplier is approved, the amount limit and the approval rules that apply to it." },
@@ -112,6 +119,20 @@ export default function Home() {
           <div><span>CAN IT ACCESS THIS?</span><strong>Can this agent reach the system at all?</strong></div>
           <div><span>IS IT DELEGATED?</span><strong>Is this specific action within the authority we gave?</strong></div>
           <div><span>CAN WE PROVE IT?</span><strong>Can we show what was decided and what was executed?</strong></div>
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="wrap">
+          <div className="section-heading">
+            <p className="eyebrow">The problem</p>
+            <h2>Existing approaches answer the wrong question.</h2>
+            <p className="section-copy">Access controls, written instructions, logs and manual approvals each do something useful. None of them checks whether a specific action was delegated, before it runs, and proves it afterwards.</p>
+          </div>
+          <div className="pillar-grid">
+            {gaps.map((g) => <article className="pillar-card" key={g.n}><span>{g.n}</span><h3>{g.title}</h3><p>{g.text}</p></article>)}
+          </div>
+          <div className="section-bottom-link"><a className="text-link" href="/problems">Read the full comparison <span>→</span></a></div>
         </div>
       </section>
 
