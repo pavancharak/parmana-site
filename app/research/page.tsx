@@ -8,12 +8,12 @@ import {
 
 const title = "Research";
 const description =
-  "Research into explicit delegation, deterministic authorization and independently verifiable evidence for AI agent actions.";
+  "Research into explicit the limits set by the business, consistent permission checks and checked by someone outside the system record for AI agent actions.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/research" },
+  alternates: { standard: "/research" },
   openGraph: {
     title,
     description,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
 const papers = [
   {
     title:
-      "The Gap Between Ability and Permission: Why Autonomous AI Needs Limits It Cannot Overrule",
+      "The Gap Between Ability and Permission: Why AI agents that act on their own Needs Limits It Cannot Overrule",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
-      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked by something other than the AI, enforced before the action happens, and recorded so they can be checked later.",
+      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked by something other than the AI, check and stopd before the action happens, and recorded so they can be checked later.",
   },
   {
     title:
-      "Beyond Trust But Verify: Why Autonomous AI Needs Proof It Can Be Checked",
+      "Beyond Trust But Verify: Why AI agents that act on their own Needs Proof It Can Be Checked",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
@@ -53,7 +53,7 @@ const papers = [
     title:
       "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
     status: "Research draft v0.1, not peer-reviewed",
-    thumb: "/research/agentic-commerce-thumb.png",
+    thumb: "/research/AI agent-commerce-thumb.png",
     summary:
       "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
   },
@@ -65,10 +65,10 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="How can delegated authority be represented, enforced and independently checked?"
+        title="How can what the business allows the agent to do be represented, check and stopd and independently checked?"
       >
         <p>
-          We study how organizations can express the authority they delegate to AI agents, evaluate proposed actions against that authority, and preserve evidence that can be checked independently.
+          We study how organizations can express the authority they delegate to AI agents, check actions the agent wants to take against that authority, and preserve record that can be checked independently.
         </p>
       </PageIntro>
 
@@ -136,7 +136,7 @@ export default function ResearchPage() {
 
       <CallToAction
         heading="Discuss the open questions."
-        text="If you work on permissions, audit or AI oversight, we would be glad to discuss the papers and the open questions."
+        text="If you work on permissions, audit or AI human review, we would be glad to discuss the papers and the open questions."
       />
       <SiteFooter />
     </main>
