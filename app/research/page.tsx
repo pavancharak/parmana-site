@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Research into explicit delegation, deterministic authorization and independently verifiable evidence for AI agent actions.";
+  "Research into clear limits for AI agents, consistent checks and records that others can review.";
 
 export const metadata: Metadata = {
   title,
@@ -44,15 +44,15 @@ const papers = [
   {
     title:
       "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
-    status: "Research draft v0.1, not peer-reviewed",
+    status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
-      "A way to describe the limits given to an AI as a clear, bounded and revocable permission. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. The method is proposed, not yet tested.",
+      "A way to describe the limits given to an AI as a clear, bounded and permission that can be withdrawn. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. The method is proposed, not yet tested.",
   },
   {
     title:
       "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
-    status: "Research draft v0.1, not peer-reviewed",
+    status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/agentic-commerce-thumb.png",
     summary:
       "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
@@ -65,10 +65,10 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="How can delegated authority be represented, enforced and independently checked?"
+        title="How can a business set clear limits for an AI agent and check what it does?"
       >
         <p>
-          We study how organizations can express the authority they delegate to AI agents, evaluate proposed actions against that authority, and preserve evidence that can be checked independently.
+          We study how organizations can set limits for AI agents, check the actions they want to take, and keep records that others can review.
         </p>
       </PageIntro>
 
@@ -136,7 +136,7 @@ export default function ResearchPage() {
 
       <CallToAction
         heading="Discuss the open questions."
-        text="If you work on permissions, audit or AI oversight, we would be glad to discuss the papers and the open questions."
+        text="If you work on access, record keeping or human review, we would be glad to discuss the papers and the open questions."
       />
       <SiteFooter />
     </main>
