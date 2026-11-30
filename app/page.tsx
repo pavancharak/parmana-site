@@ -19,8 +19,8 @@ const pillars = [
 ];
 
 const gaps = [
-  { n: "01", title: "Access controls", text: "They say whether an agent can reach a system. They do not say whether a particular payment or refund was delegated." },
-  { n: "02", title: "Written instructions", text: "A rule in a prompt depends on the agent following it. Nothing enforces it at the point of action." },
+  { n: "01", title: "Access controls", text: "They say whether an agent can enter a system. They do not say whether your business approved a particular payment or refund." },
+  { n: "02", title: "Written instructions", text: "A rule in a prompt depends on the agent following it. It cannot stop the agent when it ignores the rule." },
   { n: "03", title: "Logs and monitoring", text: "They record what happened, often from the agent's own account, and usually after the action has run." },
   { n: "04", title: "Manual approvals", text: "An approval in email or a ticket is not tied to the exact request it covered, so it can be reused or misapplied." },
 ];
@@ -51,8 +51,8 @@ export default function Home() {
             </div>
             <p className="hero-caption">For business leaders setting the rules. For engineers making sure actions follow them.</p>
           </div>
-          <div className="hero-visual" aria-label="Illustration of an agent request checked against its delegation">
-            <div className="visual-topline"><span className="pulse" /> CHECKING A DELEGATED ACTION</div>
+          <div className="hero-visual" aria-label="Illustration of an agent request checked against your business rules">
+            <div className="visual-topline"><span className="pulse" /> CHECKING AN AGENT ACTION</div>
             <div className="visual-request">
               <div className="visual-label">AGENT REQUEST</div>
               <div className="visual-amount">₹48,000</div>
@@ -70,7 +70,7 @@ export default function Home() {
               <span className="decision-symbol">!</span>
               <div><strong>Approval needed</strong><small>The amount is above what the agent may do without approval</small></div>
             </div>
-            <div className="visual-foot">Illustration. Delegations are set by your organization.</div>
+            <div className="visual-foot">Illustration. Your organization sets the rules.</div>
           </div>
         </div>
         <div className="hero-gridline" aria-hidden="true" />
@@ -81,7 +81,7 @@ export default function Home() {
           <div className="section-heading">
             <p className="eyebrow">For business leaders and engineers</p>
             <h2>Your business sets the rules. Parmana checks each action.</h2>
-            <p className="section-copy">Parmana turns business decisions about delegated authority into enforceable rules. It gives engineering teams a reliable way to check actions before they reach connected systems.</p>
+            <p className="section-copy">Parmana turns your business rules into checks that happen before an action reaches connected systems.</p>
           </div>
           <div className="audience-grid">
             <a className="audience-card audience-business" href="/business">
@@ -110,14 +110,14 @@ export default function Home() {
           </div>
           <div className="problem-copy">
             <p>Login and permission controls matter. They decide which people, services and agents can get into a system.</p>
-            <p>But an agent with access to payments may still not be delegated to pay a particular supplier, go over a set amount, or skip an approval.</p>
-            <p>That authority belongs to your organization. It should not depend on how the agent reads its instructions.</p>
+            <p>An agent with access to payments may still not be allowed to pay a particular supplier, spend above a set amount or skip an approval.</p>
+            <p>Your business decides what is allowed. That decision should not depend on how the agent reads its instructions.</p>
             <p>A rule written only in a prompt depends on the agent behaving well. A separate check can stop an action even when the agent ignores its instructions.</p>
           </div>
         </div>
         <div className="wrap distinction-table">
           <div><span>CAN IT ACCESS THIS?</span><strong>Can this agent reach the system at all?</strong></div>
-          <div><span>IS IT DELEGATED?</span><strong>Is this specific action within the authority we gave?</strong></div>
+          <div><span>IS IT ALLOWED?</span><strong>Has our business allowed this specific action?</strong></div>
           <div><span>CAN WE PROVE IT?</span><strong>Can we show what was decided and what was executed?</strong></div>
         </div>
       </section>
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="pillar-grid">
             {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}
           </div>
-          <div className="flow-strip" aria-label="Delegation, decision, action and proof">
+          <div className="flow-strip" aria-label="Business rules, decision, action and record">
             <span>BUSINESS RULES</span><b>→</b><span>DECISION</span><b>→</b><span>ACTION</span><b>→</b><span>PROOF</span>
           </div>
         </div>
