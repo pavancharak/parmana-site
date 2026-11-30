@@ -19,7 +19,7 @@ const steps = [
 ];
 
 const principles = [
-  { title: "Same facts and rules, same answer", text: "The answer comes from the request details and the business rules, not from the agent deciding what its instructions mean." },
+  { title: "Same facts and rules, same answer", text: "The answer comes from the request and your business rules, not from the agent's own interpretation." },
   { title: "Standard format", text: "Requests and records use one standard format. This helps the system give the same answer when the details and rules are the same." },
   { title: "Sealed records", text: "Records can be put in a standard format, given a unique digital fingerprint, signed and linked. A later check can reveal changes to a signed record or a broken link between records." },
   { title: "If unsure, say no", text: "A missing rule, a bad signature, or an unclear approval is never treated as authority to act." },
@@ -86,12 +86,12 @@ export default function EngineeringPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Before you connect it" title="Put the check before the system makes a change." text="Parmana only checks actions that pass through it." />
+          <SectionHeading eyebrow="Before you connect it" title="Check the request before the system makes a change." text="Parmana only checks actions that pass through it." />
           <div className="integration-list">
             <div><span>01</span><p><strong>Send every action you want Parmana to check through it.</strong> Every agent action that changes a system must pass it. Look for other routes that could skip it.</p></div>
             <div><span>02</span><p><strong>Tie each approval to one exact request.</strong> Include who is asking, what they want to do, the target, the amount, and the rule version, so an approval cannot be reused for something else.</p></div>
             <div><span>03</span><p><strong>Handle repeat requests.</strong> Give each request a unique ID so a retry does not run the action twice.</p></div>
-            <div><span>04</span><p><strong>An approval is not proof the action worked.</strong> Record the allowed decision and the result from the target system separately.</p></div>
+            <div><span>04</span><p><strong>An approval is not proof the action worked.</strong> Record the decision and the result reported by the connected system separately.</p></div>
             <div><span>05</span><p><strong>Look after the keys.</strong> Protect the signing keys, plan how to replace them, and decide which keys each checker trusts.</p></div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function EngineeringPage() {
         </div>
       </section>
 
-      <CallToAction heading="Review the check before the action with your engineering team." text="Bring your agent tools, the path an action takes, and one important action. We will work through how it connects and where the business rules is enforced." />
+      <CallToAction heading="Review the check before the action with your engineering team." text="Bring your agent tools, the path an action takes, and one important action. We will work through how it connects and where the business rules are checked." />
       <SiteFooter />
     </main>
   );
