@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader, docs } from "../components/SiteChrome";
 
-const title = "How It Works";
-const description = "How Parmana enforces an agent's delegated authority, keeps proof of each decision, and lets anyone verify that proof.";
+const title = "How Parmana Works";
+const description = "How business defined authority is evaluated before execution, and how authorization decisions and execution outcomes are recorded for independent verification.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/architecture" },
@@ -30,13 +30,13 @@ export default function ArchitecturePage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="How it works" title="The check happens before the action, not after.">
-        <p>This page explains how Parmana works, step by step. It is written for platform teams, security teams and anyone responsible for connecting AI agents to real systems.</p>
+      <PageIntro eyebrow="How it works" title="A business decision becomes an enforceable check before an action runs.">
+        <p>Parmana connects a business defined delegation to the request an agent wants to execute. The steps below show where authority is evaluated, where the action is allowed to proceed, and what evidence is retained.</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The steps" title="The agent asks. Your delegation decides. The proof stays." text="The agent is a request, not the authority. Your delegation decides. The enforcement point controls the action." />
+          <SectionHeading eyebrow="The steps" title="The agent proposes. The delegation governs. The system records." text="The agent supplies the requested action and its context. The business policy determines whether that action is within delegated authority. The enforcement point applies the decision before forwarding the request." />
           <div className="deep-architecture">
             {stages.map((s, i) => <div className="deep-stage" key={s.id}><div className="deep-stage-index">{s.id}</div><div className="deep-stage-copy"><span>{s.sub}</span><h3>{s.title}</h3><p>{s.desc}</p></div>{i < stages.length - 1 ? <div className="deep-stage-arrow">↓</div> : null}</div>)}
           </div>
@@ -46,7 +46,7 @@ export default function ArchitecturePage() {
 
       <section className="block block-soft">
         <div className="wrap">
-          <SectionHeading eyebrow="What a check looks like" title="Facts in, a clear answer out." text="The same facts and the same rules always give the same answer." />
+          <SectionHeading eyebrow="What a check looks like" title="Structured request in. Deterministic decision out." text="Where the policy and evaluator are deterministic, the same normalized request and policy version produce the same authorization result." />
           <div className="contract-layout">
             <div className="contract-card">
               <div className="code-head"><span>THE REQUEST</span><span>EXAMPLE</span></div>
@@ -64,17 +64,17 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="A log line can be edited. A proof record is sealed, so changes show up when it is checked." />
+          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="Ordinary logs are useful operational records. Signed, linked evidence adds integrity checks that can reveal later alteration." />
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is written in one standard format, given a unique fingerprint, and signed with a digital signature. Each record also points to the one before it. Anyone with the keys you trust can check that nothing has been changed.</p></div>
+          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each evidence record is serialized in a defined format, fingerprinted and signed. Records may be linked so that an independent verifier can detect changes to content or chain order. Verification depends on correctly managed trust roots and keys.</p></div>
         </div>
       </section>
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="When something is missing or wrong" title="Decide in advance what happens when things go wrong." text="A reliable enforcement point needs a clear answer for missing rules, bad data and unavailable systems." />
+          <SectionHeading eyebrow="When something is missing or wrong" title="Fail closed when authority or evidence is uncertain." text="Missing policy, invalid signatures, incomplete requests and unresolved approvals must never be interpreted as permission to proceed. Operational handling for target system failures must also distinguish a denied action from an action whose outcome is unknown." />
           <div className="failure-matrix">
             <div className="matrix-head"><span>WHAT HAPPENS</span><span>WHAT THE SYSTEM DOES</span></div>
             <div><code>The rules version is unknown</code><strong>Refuse the request. It never falls back to looser rules.</strong></div>
@@ -89,7 +89,7 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What the proof does and does not show" title="A valid record is not proof of everything." text="Be clear about what a record establishes, and what remains your responsibility." />
+          <SectionHeading eyebrow="What the proof does and does not show" title="Integrity evidence has a precise scope." text="A verifier can establish properties of the recorded data and its signatures. It cannot establish facts that were never captured or guarantee that every system route was protected." />
           <div className="trust-grid">
             <article><h3>What a valid record shows</h3><ul><li>Which version of the delegation was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
             <article><h3>What it does not show on its own</h3><ul><li>That your delegation was correct or lawful.</li><li>That every route to a system goes through the enforcement point.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
@@ -103,7 +103,7 @@ export default function ArchitecturePage() {
           <div className="resource-links"><a href={docs} target="_blank" rel="noopener noreferrer"><span>01</span><strong>Developer guide</strong><b>↗</b></a><a href="/engineering"><span>02</span><strong>For engineers</strong><b>→</b></a></div>
         </div>
       </section>
-      <CallToAction heading="Bring one action from your own system." text="Walk through one agent action from request to the change it makes, and see how the proof is checked." />
+      <CallToAction heading="Trace one real action through your systems." text="Walk through one agent action from request to the change it makes, and see how the proof is checked." />
       <SiteFooter />
     </main>
   );
