@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 const stages = [
   { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its reasoning is not treated as authority." },
   { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the connected system and the exact action." },
-  { id: "C", title: "Your delegation", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
+  { id: "C", title: "Your business rules", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
   { id: "D", title: "The check before the action", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
   { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
   { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
 ];
 
 const layers = [
-  ["Your delegation", "Which version of the rules was used, who wrote it, and whether it is properly signed."],
+  ["Your business rules", "Which version of the rules was used, who wrote it, and whether it is properly signed."],
   ["The request", "Who is asking, which agent, what action, which system, and the amount or other details."],
   ["The decision", "A unique decision ID, the result (allow, refuse or wait for approval), the rule used, and the time."],
   ["The outcome", "The reference from the real system, what it reported, and a link back to the decision."],
@@ -36,7 +36,7 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The steps" title="The agent proposes. The delegation governs. The system records." text="The agent sends the action it wants to take and the details needed to check it. Your business rules decide whether it is allowed. Parmana checks before sending the request to the connected system." />
+          <SectionHeading eyebrow="The steps" title="The agent asks. Your rules decide. Parmana keeps a record." text="The agent sends the action it wants to take and the details needed to check it. Your business rules decide whether it is allowed. Parmana checks before sending the request to the connected system." />
           <div className="deep-architecture">
             {stages.map((s, i) => <div className="deep-stage" key={s.id}><div className="deep-stage-index">{s.id}</div><div className="deep-stage-copy"><span>{s.sub}</span><h3>{s.title}</h3><p>{s.desc}</p></div>{i < stages.length - 1 ? <div className="deep-stage-arrow">↓</div> : null}</div>)}
           </div>
@@ -89,10 +89,10 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What the proof does and does not show" title="Integrity evidence has a precise limits." text="A person checking the records can see whether the saved information and signatures match. This cannot prove facts that were never recorded or guarantee that every way into the connected system was covered." />
+          <SectionHeading eyebrow="What the proof does and does not show" title="A signed record has clear limits." text="A person checking the records can see whether the saved information and signatures match. This cannot prove facts that were never recorded or guarantee that every way into the connected system was covered." />
           <div className="trust-grid">
-            <article><h3>What a checked record can show</h3><ul><li>Which version of the delegation was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
-            <article><h3>What it cannot prove by itself</h3><ul><li>That your delegation was correct or lawful.</li><li>That every route to a system goes through the check before the action.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
+            <article><h3>What a checked record can show</h3><ul><li>Which version of the business rules was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
+            <article><h3>What it cannot prove by itself</h3><ul><li>That your business rules were correct or lawful.</li><li>That every route to a system goes through the check before the action.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
           </div>
         </div>
       </section>
