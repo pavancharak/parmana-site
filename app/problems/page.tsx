@@ -53,7 +53,7 @@ export default function ProblemsPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What teams use today" title="Existing controls solve different problems." text="These tools are not substitutes for one another. Parmana is designed to add an action level delegation check, not replace identity, access management, workflow systems or monitoring." />
+          <SectionHeading eyebrow="What teams use today" title="Existing controls solve different problems." text="These tools are not substitutes for one another. Parmana is designed to add an check whether each action follows the business rules, not replace identity, who can enter each system, workflow systems or monitoring." />
           <div className="usecase-grid">
             {approaches.map((a) => (
               <article key={a.n} className="usecase-card">
@@ -68,7 +68,7 @@ export default function ProblemsPage() {
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="The gap" title="The missing connection is between what the business allows the agent to do and the exact action." text="Parmana is designed to connect the business defined delegation, the specific request, the permission decision and the downstream outcome." />
+          <SectionHeading eyebrow="The gap" title="The missing connection is between what the business allows the agent to do and the exact action." text="Parmana is designed to connect the business rules set by the company, the specific request, the decision and the reported result." />
           <ul className="checklist">
             {gaps.map((g) => <li key={g}>{g}</li>)}
           </ul>
@@ -77,11 +77,11 @@ export default function ProblemsPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="How Parmana differs" title="Enforce the boundary before action. Retain evidence afterwards." text="Parmana evaluates covered requests against what the business allows the agent to do before forwarding them to connected systems. It complements access controls and logs. It does not protect routes that bypass the check before the action." />
+          <SectionHeading eyebrow="How Parmana differs" title="Check each action before it happens. Keep a record afterwards." text="Parmana checks covered requests against the rules your business set before sending them to connected systems. It complements access controls and logs. It does not protect routes that bypass the check before the action." />
         </div>
       </section>
 
-      <CallToAction heading="See where the gap is in your organization." text="Bring one agent workflow. We will show where the existing controls stop and what a delegation check would add." />
+      <CallToAction heading="See where the gap is in your organization." text="Bring one agent workflow. We will show where the existing controls stop and what a check against the business rules would add." />
       <SiteFooter />
     </main>
   );
