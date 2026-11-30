@@ -68,8 +68,7 @@ export default function ResearchPage() {
         title="How can delegated authority be represented, enforced and independently checked?"
       >
         <p>
-          Our research looks at the gap between what an agent can do and what it has
-          been delegated to do, and how to check that difference afterwards.
+          We study how organizations can express the authority they delegate to AI agents, evaluate proposed actions against that authority, and preserve evidence that can be checked independently.
         </p>
       </PageIntro>
 
