@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Team";
-const description = "The people behind Parmana.";
+const description = "A team working on accountable autonomous execution.";
 
 export const metadata: Metadata = {
   title,
@@ -36,7 +36,7 @@ export default function TeamPage() {
     <main>
       <SiteHeader />
       <PageIntro eyebrow="Team" title="The people behind Parmana.">
-        <p>A small team building ways to keep AI agents within limits when they act on real systems.</p>
+        <p>We are building practical ways for organizations to delegate work to AI agents while keeping authority explicit, enforceable and accountable.</p>
       </PageIntro>
 
       <section className="block">
@@ -59,7 +59,7 @@ export default function TeamPage() {
       </section>
 
       <CallToAction
-        heading="Work with the team."
+        heading="Build with us."
         text="For partnerships, design reviews or research, book a call."
       />
       <SiteFooter />
