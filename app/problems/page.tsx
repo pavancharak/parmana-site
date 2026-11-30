@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
-const title = "The Problems With Existing Approaches";
-const description = "Why access controls, written instructions and monitoring do not show that an AI agent acted within the authority delegated to it.";
+const title = "Why Access and Monitoring Are Not Enough";
+const description = "Understand the gap between technical access, instructions, business delegated authority and proof of execution.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/problems" },
@@ -47,13 +47,13 @@ export default function ProblemsPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="The problem" title="Existing approaches answer the wrong question.">
-        <p>Most organizations already have some of the controls an AI agent needs. The gap is that none of them checks whether a specific action was delegated, before it runs, and proves it afterwards.</p>
+      <PageIntro eyebrow="The problem" title="Can the agent reach it? That is not the same as being authorized to do it.">
+        <p>Organizations already use identity systems, permissions, workflow rules, prompts, approvals and logs. Each serves a purpose. The missing question is whether this exact action is within the authority the business delegated, at the moment it is about to happen.</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What teams use today" title="Four common approaches, and where each one stops." text="Each is useful for something. None of them answers whether this action was delegated to the agent." />
+          <SectionHeading eyebrow="What teams use today" title="Existing controls solve different problems." text="These tools are not substitutes for one another. Parmana is designed to add an action level delegation check, not replace identity, access management, workflow systems or monitoring." />
           <div className="usecase-grid">
             {approaches.map((a) => (
               <article key={a.n} className="usecase-card">
@@ -68,7 +68,7 @@ export default function ProblemsPage() {
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="The gap" title="What is missing in each case." text="These are the properties Parmana is built to provide." />
+          <SectionHeading eyebrow="The gap" title="The missing connection is between delegated authority and the exact action." text="Parmana is designed to connect the business defined delegation, the specific request, the authorization decision and the downstream outcome." />
           <ul className="checklist">
             {gaps.map((g) => <li key={g}>{g}</li>)}
           </ul>
@@ -77,7 +77,7 @@ export default function ProblemsPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="How Parmana differs" title="Check before the action. Prove it afterwards." text="Parmana sits between the agent's request and the system it would change. It is not a replacement for access controls or logs. It adds the check they do not make." />
+          <SectionHeading eyebrow="How Parmana differs" title="Enforce the boundary before execution. Retain evidence afterwards." text="Parmana evaluates covered requests against delegated authority before forwarding them to connected systems. It complements access controls and logs. It does not protect routes that bypass the enforcement point." />
         </div>
       </section>
 
