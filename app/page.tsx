@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, booking, docs } from "./components/SiteChrome";
 
-const title = "Infrastructure for delegating business authority to AI agents";
-const description = "Humans delegate. Agents act. Parmana enforces the delegation and proves what happened.";
+const title = "Give AI agents authority. Keep control of every action.";
+const description = "Your business defines what AI agents may do. Parmana checks actions against that authority before execution and creates evidence of what was authorized and what happened.";
 
 export const metadata: Metadata = {
   title: { absolute: `Parmana | ${title}` },
@@ -40,16 +40,16 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">{title}</p>
             <h1>
-              Humans delegate. <span>Agents act.</span> Parmana enforces the delegation and proves what happened.
+              Give AI agents authority. <span>Keep control of every action.</span>
             </h1>
             <p className="hero-lede">
-              Your organization decides what each AI agent may do on its behalf. Parmana checks every action against that delegation before it runs, and keeps signed evidence of what was decided and what was executed.
+              Your business decides what each AI agent may do on its behalf. Parmana checks each action sent through it against that delegated authority before execution, then creates signed evidence of the decision and outcome.
             </p>
             <div className="cta-row">
               <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
               <a className="text-link text-link-light" href="/architecture">See how it works <span aria-hidden="true">↗</span></a>
             </div>
-            <p className="hero-caption">For business leaders who delegate the authority. For engineers who make sure it is enforced.</p>
+            <p className="hero-caption">For business leaders defining authority. For engineers enforcing it at the point of action.</p>
           </div>
           <div className="hero-visual" aria-label="Illustration of an agent request checked against its delegation">
             <div className="visual-topline"><span className="pulse" /> CHECKING A DELEGATED ACTION</div>
@@ -80,22 +80,22 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">Two groups, one delegation</p>
-            <h2>Business sets the authority. Engineering makes it hold.</h2>
-            <p className="section-copy">Parmana lets your organization write down the authority it delegates to AI, and gives engineers a reliable way to enforce it in real systems.</p>
+            <h2>Your business defines the authority. Parmana enforces it.</h2>
+            <p className="section-copy">Parmana turns business decisions about delegated authority into enforceable rules. It gives engineering teams a reliable way to check actions before they reach connected systems.</p>
           </div>
           <div className="audience-grid">
             <a className="audience-card audience-business" href="/business">
               <div className="audience-top"><span>01 / BUSINESS LEADERS</span><span className="audience-arrow">↗</span></div>
               <div className="audience-symbol">B</div>
-              <h3>Decide what agents may do on your behalf.</h3>
-              <p>Set the delegation, decide when a person must approve, and show how the authority is kept.</p>
+              <h3>Define what authority your agents receive.</h3>
+              <p>Set the boundaries, define when human approval is required, and retain control as agents act.</p>
               <span className="audience-link">See the business view <b>→</b></span>
             </a>
             <a className="audience-card audience-engineering" href="/engineering">
               <div className="audience-top"><span>02 / ENGINEERS</span><span className="audience-arrow">↗</span></div>
               <div className="audience-symbol">E</div>
-              <h3>Make sure the delegation is enforced, not just written down.</h3>
-              <p>See how checks happen before an action runs, how decisions are recorded, and how anyone can verify them.</p>
+              <h3>Enforce authority before an action reaches a business system.</h3>
+              <p>See how each request is checked, how authorization is bound to execution, and how the resulting evidence can be independently verified.</p>
               <span className="audience-link">See the engineering view <b>→</b></span>
             </a>
           </div>
@@ -126,8 +126,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">The problem</p>
-            <h2>Existing approaches answer the wrong question.</h2>
-            <p className="section-copy">Access controls, written instructions, logs and manual approvals each do something useful. None of them checks whether a specific action was delegated, before it runs, and proves it afterwards.</p>
+            <h2>Access is not authority. Instructions are not enforcement.</h2>
+            <p className="section-copy">Access controls determine what an agent can reach. Prompts describe what it should do. Logs record what happened. Parmana checks whether a specific action falls within the authority the business delegated, before the action is executed through it.</p>
           </div>
           <div className="pillar-grid">
             {gaps.map((g) => <article className="pillar-card" key={g.n}><span>{g.n}</span><h3>{g.title}</h3><p>{g.text}</p></article>)}
@@ -140,8 +140,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">How it works</p>
-            <h2>Delegate. Enforce. Prove.</h2>
-            <p className="section-copy">Parmana sits between an agent&apos;s request and the system it wants to change.</p>
+            <h2>Define. Enforce. Verify.</h2>
+            <p className="section-copy">Parmana sits between an agent&apos;s request and the connected system. It evaluates the request against business authority before execution.</p>
           </div>
           <div className="pillar-grid">
             {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}
@@ -169,8 +169,8 @@ export default function Home() {
       <section className="closing closing-home">
         <div className="wrap closing-inner">
           <p className="eyebrow eyebrow-light">Parmana</p>
-          <h2>Delegate the work. Keep the authority in your hands.</h2>
-          <p className="closing-copy">Tell us about one action you need to delegate. We will show you how the delegation would be written and what proof you would get.</p>
+          <h2>Let agents do the work. Keep authority with your business.</h2>
+          <p className="closing-copy">Choose one real action your agent needs to take. We will show how to define its authority, enforce the boundary and verify the resulting execution evidence.</p>
           <div className="cta-row">
             <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
             <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Technical guide ↗</a>
