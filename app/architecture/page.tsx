@@ -5,17 +5,17 @@ const title = "How Parmana Works";
 const description = "How Parmana checks what a business allows an AI agent to do before an action, and keeps records of the decision and reported result.";
 
 export const metadata: Metadata = {
-  title, description, alternates: { standard: "/architecture" },
+  title, description, alternates: { canonical: "/architecture" },
   openGraph: { title, description, url: "/architecture", siteName: "Parmana", type: "website" },
 };
 
 const stages = [
-  { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its reasoning is not treated as authority." },
+  { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its own reasoning does not give it permission." },
   { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request identifies the person or business that gave permission, the agent, the connected system and the exact action." },
   { id: "C", title: "Your business rules", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
   { id: "D", title: "The check before the action", sub: "Only allowed actions go through", desc: "Only a request that follows the rules reaches the connected system. Requests that are refused or waiting for approval stop here." },
   { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
-  { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and reported result are saved in signed records that someone else can check." },
+  { id: "F", title: "The proof", sub: "Records others can review", desc: "The decision and reported result are saved in signed records that someone else can review." },
 ];
 
 const layers = [
