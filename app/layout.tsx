@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "AI agent delegation",
-    "AI authority",
+    "AI agent business rules",
+    "AI agent limits",
     "AI approvals",
     "records others can check",
     "AI audit trail",
