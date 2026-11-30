@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, booking, docs } from "./components/SiteChrome";
 
-const title = "Give AI agents authority. Keep control of every action.";
-const description = "Your business defines what AI agents may do. Parmana checks actions against that authority before execution and creates evidence of what was authorized and what happened.";
+const title = "Let AI agents work for your business. Keep control of what they can do.";
+const description = "Your business decides what each AI agent may do. Parmana checks each action before it reaches the connected system and keeps a record of the decision and what happened.";
 
 export const metadata: Metadata = {
   title: { absolute: `Parmana | ${title}` },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const pillars = [
   { n: "01", title: "Delegate", text: "Write down exactly what an agent may do, up to what amount, in which circumstances, and when a person must approve." },
   { n: "02", title: "Enforce", text: "Every action is checked against that delegation before it runs. If no rule grants it, it is stopped." },
-  { n: "03", title: "Prove", text: "Each decision and each release is recorded with a digital signature. Anyone can check the record later without trusting Parmana or the agent." },
+  { n: "03", title: "Prove", text: "Each decision and reported result is saved in a signed record. Others can check whether the record has changed." },
 ];
 
 const gaps = [
@@ -43,7 +43,7 @@ export default function Home() {
               Give AI agents authority. <span>Keep control of every action.</span>
             </h1>
             <p className="hero-lede">
-              Your business decides what each AI agent may do on its behalf. Parmana checks each action sent through it against that delegated authority before execution, then creates signed evidence of the decision and outcome.
+              Your business decides what each AI agent may do on its behalf. Parmana checks each action sent through it against those rules before it reaches the connected system. It then keeps a signed record of the decision and the reported result.
             </p>
             <div className="cta-row">
               <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
@@ -95,7 +95,7 @@ export default function Home() {
               <div className="audience-top"><span>02 / ENGINEERS</span><span className="audience-arrow">↗</span></div>
               <div className="audience-symbol">E</div>
               <h3>Enforce authority before an action reaches a business system.</h3>
-              <p>See how each request is checked, how authorization is bound to execution, and how the resulting evidence can be independently verified.</p>
+              <p>See how each request is checked, how authorization is bound to execution, and how others can check the records.</p>
               <span className="audience-link">See the engineering view <b>→</b></span>
             </a>
           </div>
@@ -106,7 +106,7 @@ export default function Home() {
         <div className="wrap problem-grid">
           <div>
             <p className="eyebrow eyebrow-light">The difference</p>
-            <h2>Access tells you what an agent can reach.<br /><span>Delegation tells you what it may do.</span></h2>
+            <h2>Access tells you which systems an agent can enter.<br /><span>Business rules say what it may do.</span></h2>
           </div>
           <div className="problem-copy">
             <p>Login and permission controls matter. They decide which people, services and agents can get into a system.</p>
@@ -126,8 +126,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">The problem</p>
-            <h2>Access is not authority. Instructions are not enforcement.</h2>
-            <p className="section-copy">Access controls determine what an agent can reach. Prompts describe what it should do. Logs record what happened. Parmana checks whether a specific action falls within the authority the business delegated, before the action is executed through it.</p>
+            <h2>Access is not approval. Instructions alone cannot stop an action.</h2>
+            <p className="section-copy">Access controls determine what an agent can reach. Prompts describe what it should do. Logs record what happened. Parmana checks whether a specific action follows the rules your business set before the action reaches the connected system.</p>
           </div>
           <div className="pillar-grid">
             {gaps.map((g) => <article className="pillar-card" key={g.n}><span>{g.n}</span><h3>{g.title}</h3><p>{g.text}</p></article>)}
@@ -140,8 +140,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">How it works</p>
-            <h2>Define. Enforce. Verify.</h2>
-            <p className="section-copy">Parmana sits between an agent&apos;s request and the connected system. It evaluates the request against business authority before execution.</p>
+            <h2>Set the rules. Check each action. Keep a record.</h2>
+            <p className="section-copy">Parmana sits between an agent&apos;s request and the connected system. It checks the request against the rules your business set before the action happens.</p>
           </div>
           <div className="pillar-grid">
             {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}
@@ -169,8 +169,8 @@ export default function Home() {
       <section className="closing closing-home">
         <div className="wrap closing-inner">
           <p className="eyebrow eyebrow-light">Parmana</p>
-          <h2>Let agents do the work. Keep authority with your business.</h2>
-          <p className="closing-copy">Choose one real action your agent needs to take. We will show how to define its authority, enforce the boundary and verify the resulting execution evidence.</p>
+          <h2>Let agents do the work. Keep control with your business.</h2>
+          <p className="closing-copy">Choose one real action your agent needs to take. We will show how to set its limits, check the action and keep a record of what happened.</p>
           <div className="cta-row">
             <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
             <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Technical guide ↗</a>
