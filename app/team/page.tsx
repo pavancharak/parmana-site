@@ -35,7 +35,7 @@ export default function TeamPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Team" title="The people behind Parmana.">
+      <PageIntro eyebrow="Team" title="A team working on accountable autonomous execution.">
         <p>We are building practical ways for organizations to delegate work to AI agents while keeping authority explicit, enforceable and accountable.</p>
       </PageIntro>
 
