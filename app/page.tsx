@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const pillars = [
-  { n: "01", title: "Delegate", text: "Write down exactly what an agent may do, up to what amount, in which circumstances, and when a person must approve." },
-  { n: "02", title: "Enforce", text: "Every action is checked against that delegation before it runs. If no rule grants it, it is stopped." },
-  { n: "03", title: "Prove", text: "Each decision and reported result is saved in a signed record. Others can check whether the record has changed." },
+  { n: "01", title: "Set the rules", text: "Write down what an agent may do, how much it may spend or refund, when it may act, and when a person must approve." },
+  { n: "02", title: "Check each action", text: "Parmana checks each covered action against your rules before it happens. If the rules do not allow it, the action is stopped." },
+  { n: "03", title: "Keep a record", text: "Each decision and reported result is saved in a signed record. Others can check whether the record has changed." },
 ];
 
 const gaps = [
@@ -26,9 +26,9 @@ const gaps = [
 ];
 
 const scenarios = [
-  { label: "Refunds", headline: "Being able to issue refunds is not the same as being delegated this one.", detail: "The agent can reach the refund system. Your organization still decides how much it may refund alone, and above which amount a named person signs off." },
-  { label: "Payments", headline: "Being able to make payments does not mean being delegated to pay anyone.", detail: "A payment can be checked against whether the supplier is approved, the amount limit and the approval rules that apply to it." },
-  { label: "Infrastructure", headline: "Being able to deploy does not mean being delegated to change live systems.", detail: "Changes can be limited by environment, type of change and approved time window, with sign-off where your rules require it." },
+  { label: "Refunds", headline: "Being able to issue refunds does not mean this refund was approved.", detail: "The agent can reach the refund system. Your organization still decides how much it may refund alone, and above which amount a named person signs off." },
+  { label: "Payments", headline: "Being able to make payments does not mean every payment is approved.", detail: "A payment can be checked against whether the supplier is approved, the amount limit and the approval rules that apply to it." },
+  { label: "Infrastructure", headline: "Being able to deploy software does not mean an agent may change a live system.", detail: "Changes can be limited by environment, type of change and approved time window, with sign-off where your rules require it." },
 ];
 
 export default function Home() {
@@ -40,7 +40,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">{title}</p>
             <h1>
-              Give AI agents authority. <span>Keep control of every action.</span>
+              Let AI agents work for your business. <span>Keep control of what they can do.</span>
             </h1>
             <p className="hero-lede">
               Your business decides what each AI agent may do on its behalf. Parmana checks each action sent through it against those rules before it reaches the connected system. It then keeps a signed record of the decision and the reported result.
@@ -49,7 +49,7 @@ export default function Home() {
               <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
               <a className="text-link text-link-light" href="/architecture">See how it works <span aria-hidden="true">↗</span></a>
             </div>
-            <p className="hero-caption">For business leaders defining authority. For engineers enforcing it at the point of action.</p>
+            <p className="hero-caption">For business leaders setting the rules. For engineers making sure actions follow them.</p>
           </div>
           <div className="hero-visual" aria-label="Illustration of an agent request checked against its delegation">
             <div className="visual-topline"><span className="pulse" /> CHECKING A DELEGATED ACTION</div>
@@ -57,18 +57,18 @@ export default function Home() {
               <div className="visual-label">AGENT REQUEST</div>
               <div className="visual-amount">₹48,000</div>
               <p>Refund a customer</p>
-              <div className="visual-meta"><span>Delegated to the agent</span><b className="status-ok">AVAILABLE</b></div>
-              <div className="visual-meta"><span>Delegated amount, alone</span><b className="status-warn">UP TO ₹5,000</b></div>
+              <div className="visual-meta"><span>Allowed without approval</span><b className="status-ok">AVAILABLE</b></div>
+              <div className="visual-meta"><span>Amount allowed without approval</span><b className="status-warn">UP TO ₹5,000</b></div>
             </div>
             <div className="visual-down">↓</div>
             <div className="visual-engine">
               <div className="engine-mark">P</div>
-              <div><strong>Parmana</strong><small>Enforces the delegation before the action</small></div>
+              <div><strong>Parmana</strong><small>Checks the business rules before the action</small></div>
               <span className="engine-state">CHECKING</span>
             </div>
             <div className="visual-decision">
               <span className="decision-symbol">!</span>
-              <div><strong>Approval needed</strong><small>The amount is above what the agent was delegated alone</small></div>
+              <div><strong>Approval needed</strong><small>The amount is above what the agent may do without approval</small></div>
             </div>
             <div className="visual-foot">Illustration. Delegations are set by your organization.</div>
           </div>
@@ -79,23 +79,23 @@ export default function Home() {
       <section className="audience-section block">
         <div className="wrap">
           <div className="section-heading">
-            <p className="eyebrow">Two groups, one delegation</p>
-            <h2>Your business defines the authority. Parmana enforces it.</h2>
+            <p className="eyebrow">For business leaders and engineers</p>
+            <h2>Your business sets the rules. Parmana checks each action.</h2>
             <p className="section-copy">Parmana turns business decisions about delegated authority into enforceable rules. It gives engineering teams a reliable way to check actions before they reach connected systems.</p>
           </div>
           <div className="audience-grid">
             <a className="audience-card audience-business" href="/business">
               <div className="audience-top"><span>01 / BUSINESS LEADERS</span><span className="audience-arrow">↗</span></div>
               <div className="audience-symbol">B</div>
-              <h3>Define what authority your agents receive.</h3>
+              <h3>Choose what your agents may do.</h3>
               <p>Set the boundaries, define when human approval is required, and retain control as agents act.</p>
               <span className="audience-link">See the business view <b>→</b></span>
             </a>
             <a className="audience-card audience-engineering" href="/engineering">
               <div className="audience-top"><span>02 / ENGINEERS</span><span className="audience-arrow">↗</span></div>
               <div className="audience-symbol">E</div>
-              <h3>Enforce authority before an action reaches a business system.</h3>
-              <p>See how each request is checked, how authorization is bound to execution, and how others can check the records.</p>
+              <h3>Check each action before it reaches a business system.</h3>
+              <p>See how each request is checked and how others can review the records.</p>
               <span className="audience-link">See the engineering view <b>→</b></span>
             </a>
           </div>
@@ -112,7 +112,7 @@ export default function Home() {
             <p>Login and permission controls matter. They decide which people, services and agents can get into a system.</p>
             <p>But an agent with access to payments may still not be delegated to pay a particular supplier, go over a set amount, or skip an approval.</p>
             <p>That authority belongs to your organization. It should not depend on how the agent reads its instructions.</p>
-            <p>A rule written only in a prompt depends on the agent behaving well. A delegation enforced outside the agent still holds when it does not.</p>
+            <p>A rule written only in a prompt depends on the agent behaving well. A separate check can stop an action even when the agent ignores its instructions.</p>
           </div>
         </div>
         <div className="wrap distinction-table">
@@ -147,7 +147,7 @@ export default function Home() {
             {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}
           </div>
           <div className="flow-strip" aria-label="Delegation, decision, action and proof">
-            <span>DELEGATION</span><b>→</b><span>DECISION</span><b>→</b><span>ACTION</span><b>→</b><span>PROOF</span>
+            <span>BUSINESS RULES</span><b>→</b><span>DECISION</span><b>→</b><span>ACTION</span><b>→</b><span>PROOF</span>
           </div>
         </div>
       </section>
@@ -156,8 +156,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">Where it matters</p>
-            <h2>Important actions need clear delegation.</h2>
-            <p className="section-copy">The same idea applies anywhere an AI agent can change something that matters to your organization.</p>
+            <h2>Important actions need clear rules.</h2>
+            <p className="section-copy">This matters anywhere an AI agent can change something important in your business.</p>
           </div>
           <div className="scenario-grid">
             {scenarios.map((s) => <article className="scenario-card" key={s.label}><span>{s.label}</span><h3>{s.headline}</h3><p>{s.detail}</p></article>)}
