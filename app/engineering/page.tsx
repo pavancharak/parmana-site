@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const steps = [
   ["01", "Receive", "The agent sends a request to a check you control. The request identifies who gave the agent permission, which agent is asking, and what it wants to change."],
-  ["02", "Normalize", "The request is put into a standard format so it can be checked in the same way each time."],
+  ["02", "Prepare the request", "The request is written in a standard way so it can be checked consistently."],
   ["03", "Check", "The request is checked against your business rules: who is asking, what they want to do, which system, the amount, and any conditions or approvals required."],
   ["04", "Decide", "The answer is one of three: allow, refuse, or wait for approval. The agent does not decide whether it is allowed. Your business rules decide that."],
   ["05", "Act only if allowed", "Only an allowed request reaches the real system. A refused or waiting request goes nowhere."],
@@ -21,9 +21,9 @@ const steps = [
 const principles = [
   { title: "Same facts and rules, same answer", text: "The answer comes from the request and your business rules, not from the agent's own interpretation." },
   { title: "Standard format", text: "Requests and records use one standard format. This helps the system give the same answer when the details and rules are the same." },
-  { title: "Sealed records", text: "Records can be put in a standard format, given a unique digital fingerprint, signed and linked. A later check can reveal changes to a signed record or a broken link between records." },
-  { title: "If unsure, say no", text: "A missing rule, a bad signature, or an unclear approval is never treated as authority to act." },
-  { title: "Checked separately", text: "Someone can check the records without using the system that created them. They check the digital fingerprints and signatures against trusted keys." },
+  { title: "Sealed records", text: "Each record is put in a standard format, given a unique digital mark, signed and linked to the record before it. A later check can reveal if a record was changed or removed." },
+  { title: "If unsure, say no", text: "A missing rule, a bad signature or an unclear approval never counts as permission to act." },
+  { title: "Checked separately", text: "Someone can check the records without using the system that created them. They compare the digital marks and signatures with trusted keys." },
   { title: "Clear roles", text: "The agent asks to take an action. Your business rules decide whether it may. Parmana checks the request before the action. Someone else can review the records. These jobs are kept separate." },
 ];
 
@@ -76,7 +76,7 @@ export default function EngineeringPage() {
         <div className="wrap">
           <SectionHeading eyebrow="When things go wrong" title="If the rules are unclear, do not act." text="When the system is unsure, the answer is no, or the action waits. It is never a yes by default." />
           <div className="failure-grid">
-            <div><code>No rules available</code><strong>Stop or wait</strong><p>Without a rule, nothing is delegated.</p></div>
+            <div><code>No rules available</code><strong>Stop or wait</strong><p>Without a rule, the agent is not allowed to act.</p></div>
             <div><code>Signature does not match</code><strong>Refuse</strong><p>Rules that cannot be verified cannot allow anything.</p></div>
             <div><code>Approval still pending</code><strong>Do not act yet</strong><p>The action runs only after the approval is verified.</p></div>
             <div><code>Record has been altered</code><strong>Mark as unverified</strong><p>A broken record is never shown as proof.</p></div>
