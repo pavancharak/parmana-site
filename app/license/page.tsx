@@ -8,7 +8,7 @@ const licenseUrl = "https://docs.parmanasystems.com/license";
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/license" },
+  alternates: { standard: "/license" },
   openGraph: { title, description, url: "/license", siteName: "Parmana", type: "website" },
   twitter: { card: "summary", title, description },
 };
