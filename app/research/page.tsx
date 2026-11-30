@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Our research on how to prove that an AI stayed within the limits it was given.";
+  "Our research on how to prove that an AI agent acted within the authority delegated to it.";
 
 export const metadata: Metadata = {
   title,
