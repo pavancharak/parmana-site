@@ -68,7 +68,7 @@ export default function ArchitecturePage() {
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is saved in a standard format and signed. Records can be linked so someone checking them can spot later changes or missing records. This depends on keeping the signing and checking keys safe.</p></div>
+          <div className="integrity-callout"><strong>How records are signed and linked</strong><p>Each record is saved in a standard format and signed. Records can be linked so someone checking them can spot later changes or missing records. This depends on keeping the signing and checking keys safe.</p></div>
         </div>
       </section>
 
