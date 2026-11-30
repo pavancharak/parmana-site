@@ -2,24 +2,24 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader, docs } from "../components/SiteChrome";
 
 const title = "How Parmana Works";
-const description = "How business defined authority is evaluated before execution, and how authorization decisions and execution outcomes are recorded for independent verification.";
+const description = "How business defined authority is checkd before action, and how permission decisions and what happened after the action are recorded for checking the records independently.";
 
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/architecture" },
+  title, description, alternates: { standard: "/architecture" },
   openGraph: { title, description, url: "/architecture", siteName: "Parmana", type: "website" },
 };
 
 const stages = [
   { id: "A", title: "The agent", sub: "Asks for an action", desc: "The agent says what it wants to do. Its reasoning is not treated as authority." },
-  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the target system and the exact action." },
-  { id: "C", title: "Your delegation", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
-  { id: "D", title: "The enforcement point", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
+  { id: "B", title: "The request", sub: "A clear, standard form", desc: "The request is tied to a known principal, a known agent, the connected system and the exact action." },
+  { id: "C", title: "Your the limits set by the business", sub: "A fixed check", desc: "Your written rules are applied to the request. The answer is allow, refuse, or wait for approval." },
+  { id: "D", title: "The check before the action", sub: "Only delegated actions go through", desc: "Only an allowed request, matching the rules exactly, reaches the real system. Refused or waiting requests stop here." },
   { id: "E", title: "The real system", sub: "Where the change happens", desc: "The system carries out the action. Its confirmation is recorded separately from the decision." },
-  { id: "F", title: "The proof", sub: "Records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
+  { id: "F", title: "The proof", sub: "records anyone can check", desc: "The decision and the outcome are saved in sealed records that can be checked independently." },
 ];
 
 const layers = [
-  ["Your delegation", "Which version of the rules was used, who wrote it, and whether it is properly signed."],
+  ["Your the limits set by the business", "Which version of the rules was used, who wrote it, and whether it is properly signed."],
   ["The request", "Who is asking, which agent, what action, which system, and the amount or other details."],
   ["The decision", "A unique decision ID, the result (allow, refuse or wait for approval), the rule used, and the time."],
   ["The outcome", "The reference from the real system, what it reported, and a link back to the decision."],
@@ -30,13 +30,13 @@ export default function ArchitecturePage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="How it works" title="A business decision becomes an enforceable check before an action runs.">
-        <p>Parmana connects a business defined delegation to the request an agent wants to execute. The steps below show where authority is evaluated, where the action is allowed to proceed, and what evidence is retained.</p>
+      <PageIntro eyebrow="How it works" title="A business decision becomes an able to be applied check before an action runs.">
+        <p>Parmana connects a business defined the limits set by the business to the request an agent wants to execute. The steps below show where authority is checkd, where the action is allowed to proceed, and what record is retained.</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The steps" title="The agent proposes. The delegation governs. The system records." text="The agent supplies the requested action and its context. The business policy determines whether that action is within delegated authority. The enforcement point applies the decision before forwarding the request." />
+          <SectionHeading eyebrow="The steps" title="The agent proposes. The the limits set by the business governs. The system records." text="The agent supplies the requested action and its context. The business business rules determines whether that action is within what the business allows the agent to do. The check before the action applies the decision before forwarding the request." />
           <div className="deep-architecture">
             {stages.map((s, i) => <div className="deep-stage" key={s.id}><div className="deep-stage-index">{s.id}</div><div className="deep-stage-copy"><span>{s.sub}</span><h3>{s.title}</h3><p>{s.desc}</p></div>{i < stages.length - 1 ? <div className="deep-stage-arrow">↓</div> : null}</div>)}
           </div>
@@ -46,7 +46,7 @@ export default function ArchitecturePage() {
 
       <section className="block block-soft">
         <div className="wrap">
-          <SectionHeading eyebrow="What a check looks like" title="Structured request in. Deterministic decision out." text="Where the policy and evaluator are deterministic, the same normalized request and policy version produce the same authorization result." />
+          <SectionHeading eyebrow="What a check looks like" title="Structured request in. consistent decision out." text="Where the business rules and evaluator are consistent, the same normalized request and version of the business rules produce the same permission result." />
           <div className="contract-layout">
             <div className="contract-card">
               <div className="code-head"><span>THE REQUEST</span><span>EXAMPLE</span></div>
@@ -64,17 +64,17 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="Ordinary logs are useful operational records. Signed, linked evidence adds integrity checks that can reveal later alteration." />
-          <div className="evidence-model">
-            {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
+          <SectionHeading eyebrow="The proof" title="A record is more than a log line." text="Ordinary logs are useful operational records. Signed, linked record adds integrity checks that can reveal later alteration." />
+          <div className="record-model">
+            {layers.map(([name, desc], i) => <div className="record-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each evidence record is serialized in a defined format, fingerprinted and signed. Records may be linked so that an independent verifier can detect changes to content or chain order. Verification depends on correctly managed trust roots and keys.</p></div>
+          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record record is put into a standard format in a defined format, fingerprinted and signed. records may be linked so that an independent verifier can detect changes to content or chain order. Verification depends on correctly managed trusted keys and keys.</p></div>
         </div>
       </section>
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="When something is missing or wrong" title="Fail closed when authority or evidence is uncertain." text="Missing policy, invalid signatures, incomplete requests and unresolved approvals must never be interpreted as permission to proceed. Operational handling for target system failures must also distinguish a denied action from an action whose outcome is unknown." />
+          <SectionHeading eyebrow="When something is missing or wrong" title="Fail closed when authority or record is uncertain." text="Missing business rules, invalid signatures, incomplete requests and unresolved approvals must never be interpreted as permission to proceed. what the system does for connected system failures must also distinguish a denied action from an action whose outcome is unknown." />
           <div className="failure-matrix">
             <div className="matrix-head"><span>WHAT HAPPENS</span><span>WHAT THE SYSTEM DOES</span></div>
             <div><code>The rules version is unknown</code><strong>Refuse the request. It never falls back to looser rules.</strong></div>
@@ -89,10 +89,10 @@ export default function ArchitecturePage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What the proof does and does not show" title="Integrity evidence has a precise scope." text="A verifier can establish properties of the recorded data and its signatures. It cannot establish facts that were never captured or guarantee that every system route was protected." />
+          <SectionHeading eyebrow="What the proof does and does not show" title="record that records have not changed has a precise limits." text="A verifier can establish properties of the recorded data and its signatures. It cannot establish facts that were never captured or guarantee that every system route was protected." />
           <div className="trust-grid">
-            <article><h3>What a valid record shows</h3><ul><li>Which version of the delegation was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
-            <article><h3>What it does not show on its own</h3><ul><li>That your delegation was correct or lawful.</li><li>That every route to a system goes through the enforcement point.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
+            <article><h3>What a valid record shows</h3><ul><li>Which version of the the limits set by the business was used.</li><li>Which request was checked.</li><li>What the check decided.</li><li>Which outcome was recorded for that decision.</li><li>That the record has not been changed since it was signed.</li></ul></article>
+            <article><h3>What it does not show on its own</h3><ul><li>That your the limits set by the business was correct or lawful.</li><li>That every route to a system goes through the check before the action.</li><li>That the real-world outcome happened as intended.</li><li>That the agent is safe from every attack.</li><li>That information the agent gave us was true.</li></ul></article>
           </div>
         </div>
       </section>
