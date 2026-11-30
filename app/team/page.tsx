@@ -16,7 +16,7 @@ const team = [
   {
     name: "Pavan Dev Singh Charak",
     role: "Founder and Product Lead",
-    text: "Leads the product and its design. Built the first version of the system that checks and enforces AI limits.",
+    text: "Leads the product and its design. Built the first version of the system that checks what AI agents are allowed to do.",
     github: "https://github.com/pavancharak",
   },
   {
