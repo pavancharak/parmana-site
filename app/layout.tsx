@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteName = "Parmana";
-const tagline = "Infrastructure for delegating business authority to AI agents";
+const tagline = "Give AI agents authority. Keep control of every action.";
 const description =
-  "Humans delegate. Agents act. Parmana enforces the delegation and proves what happened.";
+  "Parmana helps businesses define delegated authority, enforce it before covered actions and verify evidence of decisions and outcomes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parmanasystems.com"),
   title: {
-    default: "Parmana | Infrastructure for delegating business authority to AI agents",
+    default: "Parmana | Give AI agents authority. Keep control of every action.",
     template: "%s | Parmana",
   },
   description,
