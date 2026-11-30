@@ -15,8 +15,8 @@ const cases = [
   { n: "03", category: "PURCHASING", title: "Purchase orders", risk: "The agent places or changes an order that goes past its budget or its approval level.", rule: "The budget, the supplier, the contract terms and the spending limit you gave the agent.", control: "Orders above the limits you set wait for a person's approval." },
   { n: "04", category: "OPERATIONS", title: "Customer and company records", risk: "The agent changes records that have nothing to do with the task it was given.", rule: "Who owns each record, which fields may change, and which steps are allowed.", control: "Changes are limited to the fields and records the task covers." },
   { n: "05", category: "INFRASTRUCTURE", title: "Live system changes", risk: "An agent with access to deploy software tries to make a change outside the approved limits.", rule: "The environment, type of change, system, approved time window, and who must sign off.", control: "Changes outside the approved limits are stopped. Approved changes still need the right sign-off." },
-  { n: "06", category: "MULTI-STEP WORK", title: "Tasks across several systems", risk: "An agent chains several tools together and reaches a result that none of them was delegated to allow on its own.", rule: "The purpose of the task, the total amounts involved, and the order of the steps.", control: "Each step is checked against the same business rules, and the whole process is recorded." },
-  { n: "07", category: "DISPUTES", title: "Dispute management", risk: "The agent settles a customer dispute with a refund or credit above what it was delegated to agree alone, or closes a case without the evidence a person would need.", rule: "The type of dispute, the amount in question, the evidence on file, and the settlement authority delegated to the agent.", control: "Settlements within the limits you set can go ahead, and the decision is recorded. Larger or unclear cases go to a person, with the evidence attached." },
+  { n: "06", category: "MULTI-STEP WORK", title: "Tasks using several systems", risk: "An agent chains several tools together and reaches a result that none of them was delegated to allow on its own.", rule: "The purpose of the task, the total amounts involved, and the order of the steps.", control: "Each step is checked against the same business rules, and the whole process is recorded." },
+  { n: "07", category: "DISPUTES", title: "Dispute management", risk: "The agent offers a refund or credit above the amount it may approve alone, or closes a case without enough information for a person to review.", rule: "The type of dispute, the amount in question, the evidence on file, and the settlement limit the business gave the agent.", control: "Settlements within the limits you set can go ahead, and the decision is recorded. Larger or unclear cases go to a person, with the evidence attached." },
 ];
 
 export default function UseCasesPage() {
@@ -30,7 +30,7 @@ export default function UseCasesPage() {
         <div className="wrap">
           <SectionHeading eyebrow="Real situations" title="Start with the business decision you need to preserve." text="These are examples, not ready made rules. Your organization sets its own limits, conditions, approval roles and exceptions." />
           <div className="usecase-grid">
-            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT YOU DELEGATE</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
+            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT THE AGENT MAY DO</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
           </div>
         </div>
       </section>
@@ -40,7 +40,7 @@ export default function UseCasesPage() {
           <div><p className="eyebrow">For engineering teams</p><h2>Where can the action be stopped or allowed?</h2><p>Identify every route that can trigger the change. Covered routes must pass through the permission check.</p></div>
         </div>
       </section>
-      <CallToAction heading="Pick one workflow to start." text="We can map the rules for one important action and show where Parmana checks it." />
+      <CallToAction heading="Pick one workflow to start." text="We can write down the limits for one important action and show where Parmana checks it." />
       <SiteFooter />
     </main>
   );
