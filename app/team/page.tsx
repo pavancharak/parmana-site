@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Team";
-const description = "The people behind Parmana Systems.";
+const description = "The people behind Parmana.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/team" },
-  openGraph: { title, description, url: "/team", siteName: "Parmana Systems", type: "website" },
+  openGraph: { title, description, url: "/team", siteName: "Parmana", type: "website" },
   twitter: { card: "summary", title, description },
 };
 
@@ -22,7 +22,7 @@ const team = [
   {
     name: "Mohinder Singh Charak",
     role: "Co-Founder and Director",
-    text: "Co-founder and director of Parmana Systems.",
+    text: "Co-founder and director of Parmana.",
   },
   {
     name: "K. Venkata Abhigna",

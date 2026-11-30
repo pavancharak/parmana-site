@@ -2,45 +2,45 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Examples";
-const description = "Everyday situations where an AI should only act within limits you set, and how Parmana keeps it there.";
+const description = "Everyday situations where an agent acts only within the authority you delegate, and how Parmana enforces it.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/use-cases" },
-  openGraph: { title, description, url: "/use-cases", siteName: "Parmana Systems", type: "website" },
+  openGraph: { title, description, url: "/use-cases", siteName: "Parmana", type: "website" },
 };
 
 const cases = [
-  { n: "01", category: "FINANCE", title: "Customer refunds", risk: "The AI can call the refund system, but asks for an amount above what it is allowed to refund alone.", rule: "The refund amount, the customer's status, the reason, and the amount the AI may approve alone.", control: "Refunds within the limit go through. Anything above it waits for a person to approve." },
-  { n: "02", category: "PAYMENTS", title: "Supplier payments", risk: "The AI starts a payment to a supplier or account that has not been approved for this kind of payment.", rule: "Whether the supplier is approved, the amount, the currency and the purpose of the payment.", control: "Payments go ahead only when the supplier and the payment meet your rules." },
-  { n: "03", category: "PURCHASING", title: "Purchase orders", risk: "The AI places or changes an order that goes past its budget or its approval level.", rule: "The budget, the supplier, the contract terms and the spending limit for the AI.", control: "Orders above the limit go to a person before anything is committed." },
-  { n: "04", category: "OPERATIONS", title: "Customer and company records", risk: "The AI changes records that have nothing to do with the task it was given.", rule: "Who owns each record, which fields may change, and which steps are allowed.", control: "Changes are limited to the fields and records the task covers." },
-  { n: "05", category: "INFRASTRUCTURE", title: "Live system changes", risk: "An AI with access to deploy software tries to make a change outside the approved scope.", rule: "The environment, type of change, system, approved time window, and who must sign off.", control: "Changes outside the approved scope are blocked. Approved changes still need the right sign-off." },
-  { n: "06", category: "MULTI-STEP WORK", title: "Tasks across several systems", risk: "An AI chains several tools together and reaches a result that none of them was meant to allow on its own.", rule: "The purpose of the task, the total amounts involved, and the order of the steps.", control: "Each step is checked against the same limits, and the whole chain is recorded." },
-  { n: "07", category: "DISPUTES", title: "Dispute management", risk: "The AI settles a customer dispute with a refund or credit above what it is allowed to agree to alone, or closes a case without the evidence a person would need.", rule: "The type of dispute, the amount in question, the evidence on file, and the settlement limit for the AI.", control: "Settlements within the limit go through, with the evidence recorded. Larger or unclear cases go to a person, with the evidence attached." },
+  { n: "01", category: "FINANCE", title: "Customer refunds", risk: "The agent can call the refund system, but asks for an amount above what it was delegated to refund alone.", rule: "The refund amount, the customer's status, the reason, and the amount the agent may approve alone.", control: "Refunds within the delegation go through. Anything above it waits for a person to approve." },
+  { n: "02", category: "PAYMENTS", title: "Supplier payments", risk: "The agent starts a payment to a supplier or account that has not been approved for this kind of payment.", rule: "Whether the supplier is approved, the amount, the currency and the purpose of the payment.", control: "Payments go ahead only when the supplier and the payment meet your rules." },
+  { n: "03", category: "PURCHASING", title: "Purchase orders", risk: "The agent places or changes an order that goes past its budget or its approval level.", rule: "The budget, the supplier, the contract terms and the spending authority delegated to the agent.", control: "Orders above the delegated authority go to a person before anything is committed." },
+  { n: "04", category: "OPERATIONS", title: "Customer and company records", risk: "The agent changes records that have nothing to do with the task it was given.", rule: "Who owns each record, which fields may change, and which steps are allowed.", control: "Changes are limited to the fields and records the task covers." },
+  { n: "05", category: "INFRASTRUCTURE", title: "Live system changes", risk: "An agent with access to deploy software tries to make a change outside the approved scope.", rule: "The environment, type of change, system, approved time window, and who must sign off.", control: "Changes outside the approved scope are blocked. Approved changes still need the right sign-off." },
+  { n: "06", category: "MULTI-STEP WORK", title: "Tasks across several systems", risk: "An agent chains several tools together and reaches a result that none of them was delegated to allow on its own.", rule: "The purpose of the task, the total amounts involved, and the order of the steps.", control: "Each step is checked against the same delegation, and the whole chain is recorded." },
+  { n: "07", category: "DISPUTES", title: "Dispute management", risk: "The agent settles a customer dispute with a refund or credit above what it was delegated to agree alone, or closes a case without the evidence a person would need.", rule: "The type of dispute, the amount in question, the evidence on file, and the settlement authority delegated to the agent.", control: "Settlements within the delegation go through, with the evidence recorded. Larger or unclear cases go to a person, with the evidence attached." },
 ];
 
 export default function UseCasesPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Examples" title="Wherever an AI can change something that matters, it needs clear limits.">
-        <p>Parmana works on the actions that change money, records and systems. Your organization sets the limits. Parmana checks each action before it happens and keeps a record of the decision.</p>
+      <PageIntro eyebrow="Examples" title="Wherever an agent can change something that matters, it needs a clear delegation.">
+        <p>Parmana works on the actions that change money, records and systems. Your organization sets the authority. Parmana enforces it before each action and keeps a record of the decision.</p>
       </PageIntro>
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Real situations" title="Start with the action, not the AI." text="These examples show the kinds of limits an organization might set. Your actual rules depend on your business." />
+          <SectionHeading eyebrow="Real situations" title="Start with the action, not the agent." text="These examples show the kinds of delegation an organization might set. Your actual rules depend on your business." />
           <div className="usecase-grid">
-            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT YOU SET</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
+            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT YOU DELEGATE</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
           </div>
         </div>
       </section>
       <section className="block block-soft">
         <div className="wrap usecase-bottom">
-          <div><p className="eyebrow">For business teams</p><h2>Which action should an AI never take without approval?</h2><p>Name the action and the harm you need to prevent.</p></div>
-          <div><p className="eyebrow">For engineering teams</p><h2>Where does that action happen?</h2><p>Find the step where the AI reaches the system, and put the check there.</p></div>
+          <div><p className="eyebrow">For business teams</p><h2>Which action should an agent never take without approval?</h2><p>Name the action and the harm you need to prevent.</p></div>
+          <div><p className="eyebrow">For engineering teams</p><h2>Where does that action happen?</h2><p>Find the step where the agent reaches the system, and put the check there.</p></div>
         </div>
       </section>
-      <CallToAction heading="Pick one workflow to start." text="We can map the limits and the checkpoint for one important action, before you extend it to other workflows." />
+      <CallToAction heading="Pick one workflow to start." text="We can map the delegation and the enforcement point for one important action, before you extend it to other workflows." />
       <SiteFooter />
     </main>
   );

@@ -16,9 +16,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="wordmark" href="/" aria-label="Parmana Systems home">
+        <a className="wordmark" href="/" aria-label="Parmana home">
           <img src="/logo-mark.svg" alt="" width={30} height={30} />
-          <span>parmana<span className="wordmark-systems">systems</span></span>
+          <span>parmana</span>
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           {navItems.map((item) => (
@@ -39,19 +39,19 @@ export function SiteFooter() {
           <div className="footer-brand">
             <a className="wordmark" href="/">
               <img src="/logo-mark.svg" alt="" width={28} height={28} />
-              <span>parmana<span className="wordmark-systems">systems</span></span>
+              <span>parmana</span>
             </a>
-            <p>Independent evidence that AI followed your policies.</p>
+            <p>Humans delegate. Agents act. Parmana enforces the delegation and proves what happened.</p>
           </div>
           <div className="footer-links">
             <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a></div>
-            <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Our vision</a><a href="/license">License</a></div>
+            <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Vision</a><a href="/license">License</a></div>
             <div><strong>Developers</strong><a href={docs} target="_blank" rel="noopener noreferrer">Developer guide ↗</a><a href={github} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a><a href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a></div>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Parmana Systems</span>
-          <span>Check before it happens. Prove it afterwards.</span>
+          <span>© {new Date().getFullYear()} Parmana. Apache 2.0.</span>
+          <span>Prototype stage.</span>
         </div>
       </div>
     </footer>
@@ -74,7 +74,7 @@ export function CallToAction({ heading, text }: { heading: string; text: string 
   return (
     <section className="closing">
       <div className="wrap closing-inner">
-        <p className="eyebrow">Parmana Systems</p>
+        <p className="eyebrow">Parmana</p>
         <h2>{heading}</h2>
         <p className="closing-copy">{text}</p>
         <div className="cta-row">

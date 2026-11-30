@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/license" },
-  openGraph: { title, description, url: "/license", siteName: "Parmana Systems", type: "website" },
+  openGraph: { title, description, url: "/license", siteName: "Parmana", type: "website" },
   twitter: { card: "summary", title, description },
 };
 

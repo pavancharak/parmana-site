@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteName = "Parmana Systems";
+const siteName = "Parmana";
+const tagline = "Infrastructure for delegating business authority to AI agents";
 const description =
-  "Parmana independently checks whether AI agents stayed within the limits your business set, and keeps tamper-proof evidence of what they actually did.";
+  "Humans delegate. Agents act. Parmana enforces the delegation and proves what happened.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parmanasystems.com"),
   title: {
-    default: "Parmana Systems | Independent evidence that AI followed your policies",
-    template: "%s | Parmana Systems",
+    default: "Parmana | Infrastructure for delegating business authority to AI agents",
+    template: "%s | Parmana",
   },
   description,
   manifest: "/site.webmanifest",
@@ -17,23 +18,23 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "AI oversight",
-    "AI agent limits",
+    "AI agent delegation",
+    "AI authority",
     "AI approvals",
     "independent verification",
-    "AI compliance evidence",
     "AI audit trail",
+    "execution evidence",
   ],
   robots: { index: true, follow: true },
   openGraph: {
     siteName,
     type: "website",
-    title: "Parmana Systems | Independent evidence that AI followed your policies",
+    title: "Parmana | Infrastructure for delegating business authority to AI agents",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parmana Systems | Independent evidence that AI followed your policies",
+    title: "Parmana | Infrastructure for delegating business authority to AI agents",
     description,
   },
 };
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@type": "Organization",
               name: siteName,
               url: "https://parmanasystems.com",
+              slogan: tagline,
               description,
             }),
           }}
