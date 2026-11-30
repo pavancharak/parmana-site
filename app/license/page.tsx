@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, PageIntro } from "../components/SiteChrome";
 
 const title = "License";
-const description = "Parmana's code, including the main system, the developer tools and the offline checker, is free to use under the Apache 2.0 license.";
+const description = "Parmana code is made available under the Apache License, Version 2.0. The license text defines the permissions, conditions and limitations that apply.";
 const licenseUrl = "https://docs.parmanasystems.com/license";
 
 export const metadata: Metadata = {
