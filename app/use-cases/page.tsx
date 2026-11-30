@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
-const title = "Examples";
-const description = "Everyday situations where an agent acts only within the authority you delegate, and how Parmana enforces it.";
+const title = "Business Actions That Need Delegated Authority";
+const description = "Examples of consequential actions where a business can define an agent’s authority, enforce its limits and retain evidence of authorization.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/use-cases" },
@@ -23,12 +23,12 @@ export default function UseCasesPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Examples" title="Wherever an agent can change something that matters, it needs a clear delegation.">
-        <p>Parmana works on the actions that change money, records and systems. Your organization sets the authority. Parmana enforces it before each action and keeps a record of the decision.</p>
+      <PageIntro eyebrow="Examples" title="Delegate specific actions, not unlimited access.">
+        <p>From refunds and supplier payments to infrastructure changes, the business defines what the agent may do and under which conditions. Parmana checks covered requests before they reach the target system and records the decision and reported outcome.</p>
       </PageIntro>
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="Real situations" title="Start with the action, not the agent." text="These examples show the kinds of delegation an organization might set. Your actual rules depend on your business." />
+          <SectionHeading eyebrow="Real situations" title="Start with the business decision you need to preserve." text="These are illustrative patterns, not preconfigured policies. Your organization defines the relevant limits, conditions, approval roles and exceptions." />
           <div className="usecase-grid">
             {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT YOU DELEGATE</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
           </div>
@@ -36,8 +36,8 @@ export default function UseCasesPage() {
       </section>
       <section className="block block-soft">
         <div className="wrap usecase-bottom">
-          <div><p className="eyebrow">For business teams</p><h2>Which action should an agent never take without approval?</h2><p>Name the action and the harm you need to prevent.</p></div>
-          <div><p className="eyebrow">For engineering teams</p><h2>Where does that action happen?</h2><p>Find the step where the agent reaches the system, and put the check there.</p></div>
+          <div><p className="eyebrow">For business teams</p><h2>Which action should remain with a person?</h2><p>Identify the business consequence, the boundary and the conditions that require human judgment.</p></div>
+          <div><p className="eyebrow">For engineering teams</p><h2>Where can the action be enforced?</h2><p>Identify every route that can trigger the change. Covered routes must pass through the authorization check.</p></div>
         </div>
       </section>
       <CallToAction heading="Pick one workflow to start." text="We can map the delegation and the enforcement point for one important action, before you extend it to other workflows." />

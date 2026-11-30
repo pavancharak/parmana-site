@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Our Vision";
-const description = "Humans delegate. Agents act. Our vision is a world where the authority given to AI agents is written down before they act, enforced before each action, and provable afterwards by anyone.";
+const description = "A future where organizations can delegate work to AI agents without losing control of the authority behind consequential actions.";
 
 export const metadata: Metadata = {
   title,
@@ -37,9 +37,9 @@ export default function VisionPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Our vision" title="Humans delegate. Agents act. Parmana proves what happened.">
+      <PageIntro eyebrow="Our vision" title="Let agents act. Keep business authority clear.">
         <p>
-          AI agents are now taking actions that change money, records and systems. The real question is not only whether an agent can act. It is whether every action was delegated to it, and whether anyone can prove that afterwards.
+          As AI agents move from answering questions to changing business systems, organizations need more than confidence in an agent’s behavior. They need a clear record of what authority was delegated, how each covered request was evaluated and what the target system reported.
         </p>
       </PageIntro>
 
@@ -47,8 +47,8 @@ export default function VisionPage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we believe"
-            title="Three ideas behind Parmana."
-            text="These are the ideas the product is built on. It delivers them today in the areas described on our status page."
+            title="Three principles guide our work."
+            text="These principles guide the product and the way we describe its current capabilities and limitations."
           />
           <div className="grid-3" style={{ marginTop: 0 }}>
             {beliefs.map((item, i) => (
@@ -66,8 +66,8 @@ export default function VisionPage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we do not rely on"
-            title="Trust should not depend on the agent's word."
-            text="Each of these fails when the agent is wrong, misled or compromised. Our approach does not depend on any of them."
+            title="Authority should not be decided by the agent."
+            text="The agent may be mistaken, manipulated or compromised. Delegated authority must therefore be evaluated outside the agent, at the point where the action can be controlled."
           />
           <ul className="checklist">
             {refusals.map((r) => <li key={r}>{r}</li>)}
@@ -92,7 +92,7 @@ export default function VisionPage() {
       </section>
 
       <CallToAction
-        heading="Help build this."
+        heading="Help shape accountable autonomous systems."
         text="If you work on permissions, audit or AI oversight, we would like to hear from you."
       />
       <SiteFooter />

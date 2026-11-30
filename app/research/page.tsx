@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Our research on how to prove that an AI agent acted within the authority delegated to it.";
+  "Research into explicit delegation, deterministic authorization and independently verifiable evidence for AI agent actions.";
 
 export const metadata: Metadata = {
   title,
@@ -65,11 +65,10 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="One question: how do you prove an agent acted within the authority delegated to it?"
+        title="How can delegated authority be represented, enforced and independently checked?"
       >
         <p>
-          Our research looks at the gap between what an agent can do and what it has
-          been delegated to do, and how to check that difference afterwards.
+          We study how organizations can express the authority they delegate to AI agents, evaluate proposed actions against that authority, and preserve evidence that can be checked independently.
         </p>
       </PageIntro>
 
@@ -136,7 +135,7 @@ export default function ResearchPage() {
       </section>
 
       <CallToAction
-        heading="Talk about the research."
+        heading="Discuss the open questions."
         text="If you work on permissions, audit or AI oversight, we would be glad to discuss the papers and the open questions."
       />
       <SiteFooter />

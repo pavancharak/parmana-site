@@ -41,7 +41,7 @@ export function SiteFooter() {
               <img src="/logo-mark.svg" alt="" width={28} height={28} />
               <span>parmana</span>
             </a>
-            <p>Humans delegate. Agents act. Parmana enforces the delegation and proves what happened.</p>
+            <p>Parmana helps businesses delegate authority to AI agents, enforce boundaries before covered actions and verify the resulting evidence.</p>
           </div>
           <div className="footer-links">
             <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/problems">The problem</a></div>
