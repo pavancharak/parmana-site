@@ -31,7 +31,7 @@ const papers = [
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
-      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked by something other than the AI, enforced before the action happens, and recorded so they can be checked later.",
+      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked outside the AI before the action happens, and recorded so someone else can review it later.",
   },
   {
     title:
