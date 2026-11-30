@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Research into explicit delegation, deterministic authorization and independently verifiable evidence for AI agent actions.";
+  "Research into clear limits for AI agents, consistent checks and records that others can review.";
 
 export const metadata: Metadata = {
   title,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
 const papers = [
   {
     title:
-      "The Gap Between Ability and Permission: Why Autonomous AI Needs Limits It Cannot Overrule",
+      "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
-      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked by something other than the AI, enforced before the action happens, and recorded so they can be checked later.",
+      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked outside the AI before the action happens, and recorded so someone else can review it later.",
   },
   {
     title:
-      "Beyond Trust But Verify: Why Autonomous AI Needs Proof It Can Be Checked",
+      "Beyond Trust But Verify: How Others Can Check What an AI Agent Did",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
@@ -44,15 +44,15 @@ const papers = [
   {
     title:
       "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
-    status: "Research draft v0.1, not peer-reviewed",
+    status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
-      "A way to describe the limits given to an AI as a clear, bounded and revocable permission. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. The method is proposed, not yet tested.",
+      "A way to write down what an AI agent may do, set clear limits and withdraw that permission when needed. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. This approach is proposed and has not yet been tested.",
   },
   {
     title:
       "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
-    status: "Research draft v0.1, not peer-reviewed",
+    status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/agentic-commerce-thumb.png",
     summary:
       "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
@@ -65,10 +65,10 @@ export default function ResearchPage() {
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="How can delegated authority be represented, enforced and independently checked?"
+        title="How can a business set clear limits for an AI agent and check what it does?"
       >
         <p>
-          We study how organizations can express the authority they delegate to AI agents, evaluate proposed actions against that authority, and preserve evidence that can be checked independently.
+          We study how organizations can set limits for AI agents, check the actions they want to take, and keep records that others can review.
         </p>
       </PageIntro>
 
@@ -136,7 +136,7 @@ export default function ResearchPage() {
 
       <CallToAction
         heading="Discuss the open questions."
-        text="If you work on permissions, audit or AI oversight, we would be glad to discuss the papers and the open questions."
+        text="If you work on access, record keeping or human review, we would be glad to discuss the papers and the open questions."
       />
       <SiteFooter />
     </main>

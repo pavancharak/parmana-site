@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Why Access and Monitoring Are Not Enough";
-const description = "Understand the gap between technical access, instructions, business delegated authority and proof of execution.";
+const description = "Understand the gap between technical access, instructions, business what the business allows the agent to do and proof of action.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/problems" },
@@ -14,13 +14,13 @@ const approaches = [
     n: "01",
     name: "Access controls",
     answers: "Can this agent reach this system?",
-    problem: "They are a yes or no on access. They cannot tell whether a particular payment, refund or change was delegated, so an agent with valid access can still act beyond its authority.",
+    problem: "They decide whether an agent can enter a system. They do not decide whether a particular payment, refund or change is allowed.",
   },
   {
     n: "02",
     name: "Written instructions and prompts",
     answers: "Did we tell the agent what to do?",
-    problem: "A rule written in a prompt depends on the agent reading and following it. It is not enforced at the point of action, and it leaves no independent record that the rule was applied.",
+    problem: "A rule in a prompt depends on the agent following it. It cannot stop an action, and it does not show that the business rule was checked.",
   },
   {
     n: "03",
@@ -37,10 +37,10 @@ const approaches = [
 ];
 
 const gaps = [
-  "Nothing checks each action against the delegation before it runs.",
+  "Nothing checks each action against the business rules before it happens.",
   "The record of the decision is not independent of the system that made it.",
   "An approval cannot be shown to match the exact action that was executed.",
-  "Nothing shows, later, that the delegation was followed in each case.",
+  "Nothing shows later whether each action followed the business rules.",
 ];
 
 export default function ProblemsPage() {
@@ -48,12 +48,12 @@ export default function ProblemsPage() {
     <main>
       <SiteHeader />
       <PageIntro eyebrow="The problem" title="Can the agent reach it? That is not the same as being authorized to do it.">
-        <p>Organizations already use identity systems, permissions, workflow rules, prompts, approvals and logs. Each serves a purpose. The missing question is whether this exact action is within the authority the business delegated, at the moment it is about to happen.</p>
+        <p>Organizations already use sign in systems, access settings, working rules, prompts, approvals and activity records. Each has a purpose. The missing question is simple: did the business allow this exact action before it happened?</p>
       </PageIntro>
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="What teams use today" title="Existing controls solve different problems." text="These tools are not substitutes for one another. Parmana is designed to add an action level delegation check, not replace identity, access management, workflow systems or monitoring." />
+          <SectionHeading eyebrow="What teams use today" title="Existing controls solve different problems." text="These tools are not substitutes for one another. Parmana adds a check to see whether each action follows the business rules. It does not replace sign in systems, access settings, workflow tools or activity records." />
           <div className="usecase-grid">
             {approaches.map((a) => (
               <article key={a.n} className="usecase-card">
@@ -68,7 +68,7 @@ export default function ProblemsPage() {
 
       <section className="block block-dark">
         <div className="wrap">
-          <SectionHeading eyebrow="The gap" title="The missing connection is between delegated authority and the exact action." text="Parmana is designed to connect the business defined delegation, the specific request, the authorization decision and the downstream outcome." />
+          <SectionHeading eyebrow="The gap" title="The missing link is between the rules your business sets and the action the agent wants to take." text="Parmana is designed to connect the business rules set by the company, the specific request, the decision and the reported result." />
           <ul className="checklist">
             {gaps.map((g) => <li key={g}>{g}</li>)}
           </ul>
@@ -77,11 +77,11 @@ export default function ProblemsPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHeading eyebrow="How Parmana differs" title="Enforce the boundary before execution. Retain evidence afterwards." text="Parmana evaluates covered requests against delegated authority before forwarding them to connected systems. It complements access controls and logs. It does not protect routes that bypass the enforcement point." />
+          <SectionHeading eyebrow="How Parmana differs" title="Check each action before it happens. Keep a record afterwards." text="Parmana checks covered requests against the rules your business set before sending them to connected systems. It complements access controls and logs. It does not protect routes that bypass the check before the action." />
         </div>
       </section>
 
-      <CallToAction heading="See where the gap is in your organization." text="Bring one agent workflow. We will show where the existing controls stop and what a delegation check would add." />
+      <CallToAction heading="See where the gap is in your organization." text="Bring one agent workflow. We will show where the existing controls stop and what a check against the business rules would add." />
       <SiteFooter />
     </main>
   );

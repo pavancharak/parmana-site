@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Our Vision";
-const description = "A future where organizations can delegate work to AI agents without losing control of the authority behind consequential actions.";
+const description = "A future where businesses can give work to AI agents without losing control over what those agents can do.";
 
 export const metadata: Metadata = {
   title,
@@ -14,32 +14,32 @@ export const metadata: Metadata = {
 
 const beliefs = [
   {
-    title: "Delegation is written down first",
+    title: "The rules are written down first",
     text: "What each agent may do, how far it can go, and when a person must approve are decided in advance, not left to the agent to work out.",
   },
   {
     title: "Every action is checked",
-    text: "Each important action is compared with the delegation before it happens, and stopped if no rule grants it.",
+    text: "Each important action is checked against your business rules before it happens. If the rules do not allow it, the action is stopped.",
   },
   {
     title: "Anyone can check the result",
-    text: "The record of each decision can be checked by someone outside the system that made it, without having to trust that system or the people who run it.",
+    text: "Someone outside the system can check the record of each decision without relying on the system owner's word.",
   },
 ];
 
 const refusals = [
   "Trusting the agent's intentions. Safe behavior should not depend on the agent choosing to behave.",
   "Trusting a log the system wrote about itself. A record the agent could change is just the agent's own account.",
-  "Treating access as authority. Being able to use a tool does not mean an action was delegated.",
+  "Treating access as what the agent is allowed to do. Being able to use a tool does not mean an action was given permission.",
 ];
 
 export default function VisionPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Our vision" title="Let agents act. Keep business authority clear.">
+      <PageIntro eyebrow="Our vision" title="Let agents act. Keep your business in control.">
         <p>
-          As AI agents move from answering questions to changing business systems, organizations need more than confidence in an agent’s behavior. They need a clear record of what authority was delegated, how each covered request was evaluated and what the target system reported.
+          As AI agents move from answering questions to changing business systems, organizations need more than confidence in an agent’s behavior. They need a clear record of what the agent was allowed to do, how each covered request was checked and what the connected system reported.
         </p>
       </PageIntro>
 
@@ -66,8 +66,8 @@ export default function VisionPage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we do not rely on"
-            title="Authority should not be decided by the agent."
-            text="The agent may be mistaken, manipulated or compromised. Delegated authority must therefore be evaluated outside the agent, at the point where the action can be controlled."
+            title="The agent should not decide what it is allowed to do."
+            text="The agent may be mistaken, manipulated or compromised. The rules must therefore be checked outside the agent, before the action can happen."
           />
           <ul className="checklist">
             {refusals.map((r) => <li key={r}>{r}</li>)}
@@ -83,7 +83,7 @@ export default function VisionPage() {
             text="This is a direction, not a description of Parmana today. It does not assume that any organization will adopt it."
           />
           <p className="body">
-            We would like important agent actions in regulated organizations to come with evidence that they were delegated, and to be checkable by an auditor, regulator or customer who never had access to the system that acted.
+            We want important actions taken by AI agents to come with a record showing what the business allowed. An auditor, regulator or customer should be able to review that record without needing access to the system.
           </p>
           <p className="body">
             We hope the rules for giving AI limits will be written by many organizations, regulators and auditors, not by a single company. Parmana is open-source software under the Apache 2.0 license, so the foundation can be shared, examined and improved in the open.
@@ -92,8 +92,8 @@ export default function VisionPage() {
       </section>
 
       <CallToAction
-        heading="Help shape accountable autonomous systems."
-        text="If you work on permissions, audit or AI oversight, we would like to hear from you."
+        heading="Help shape AI agents that act within business rules."
+        text="If you work on access, record keeping or human review, we would like to hear from you."
       />
       <SiteFooter />
     </main>

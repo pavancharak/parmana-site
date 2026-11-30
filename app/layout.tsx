@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteName = "Parmana";
-const tagline = "Give AI agents authority. Keep control of every action.";
+const tagline = "Let AI agents work for your business. Keep control of what they can do.";
 const description =
-  "Parmana helps businesses define delegated authority, enforce it before covered actions and verify evidence of decisions and outcomes.";
+  "Parmana helps businesses set clear limits for AI agents, check actions before they happen and keep records of the decisions and reported results.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parmanasystems.com"),
   title: {
-    default: "Parmana | Give AI agents authority. Keep control of every action.",
+    default: "Parmana | Let AI agents work for your business. Keep control of what they can do.",
     template: "%s | Parmana",
   },
   description,
@@ -18,23 +18,23 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "AI agent delegation",
-    "AI authority",
+    "AI agent business rules",
+    "AI agent limits",
     "AI approvals",
-    "independent verification",
+    "records others can check",
     "AI audit trail",
-    "execution evidence",
+    "records of what happened",
   ],
   robots: { index: true, follow: true },
   openGraph: {
     siteName,
     type: "website",
-    title: "Parmana | Infrastructure for delegating business authority to AI agents",
+    title: "Parmana | A way to keep control as AI agents act for your business",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parmana | Infrastructure for delegating business authority to AI agents",
+    title: "Parmana | A way to keep control as AI agents act for your business",
     description,
   },
 };
