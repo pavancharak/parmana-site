@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CallToAction, PageIntro, SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 const title = "Team";
-const description = "A team helping businesses stay in control as AI agents act.";
+const description = "The people building Parmana, and why the company exists.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +16,7 @@ const team = [
   {
     name: "Pavan Dev Singh Charak",
     role: "Founder and Product Lead",
-    text: "Leads the product and its design. Built the first version of the system that checks what AI agents are allowed to do.",
+    text: "Leads the product and its design. Built the first version of the system that checks what AI agents may do.",
     github: "https://github.com/pavancharak",
   },
   {
@@ -27,7 +27,7 @@ const team = [
   {
     name: "K. Venkata Abhigna",
     role: "Partnerships",
-    text: "Works with organizations that use AI automation in regulated industries.",
+    text: "Works with organizations that use AI to automate work in regulated industries.",
   },
 ];
 
@@ -35,11 +35,22 @@ export default function TeamPage() {
   return (
     <main>
       <SiteHeader />
-      <PageIntro eyebrow="Team" title="A team helping businesses stay in control as AI agents act.">
-        <p>We are building practical ways for organizations to give work to AI agents while keeping clear limits on what they can do.</p>
+      <PageIntro eyebrow="Team" title="The people building Parmana.">
+        <p>Parmana is a team building practical ways for businesses to hand work to AI while keeping clear limits on what it can do.</p>
       </PageIntro>
 
       <section className="block">
+        <div className="wrap narrow">
+          <SectionHeading eyebrow="Our story" title="Why Parmana exists." />
+          <div className="business-prose">
+            <p>AI tools are getting better at taking actions, not only answering questions. They can issue refunds, pay suppliers and change systems. Most businesses still control these tools with access settings, written instructions and reports written after the fact.</p>
+            <p>Pavan Dev Singh Charak started Parmana in February 2024. It started with a vision. Businesses need to be able to define their rules for AI agents precisely, in a way that always produces the same result. Until they can, it is not safe to work alongside automated systems. Automated systems act the way they were instructed, and no more.</p>
+            <p>The missing layer is authority. Someone has to establish, clearly and in advance, what each automated system is allowed to do. That is the layer Parmana is building. We are clear about what is finished and what is not. Parmana is an early stage project.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="block block-soft">
         <div className="wrap">
           <div className="grid-3" style={{ marginTop: 0 }}>
             {team.map((person) => (
