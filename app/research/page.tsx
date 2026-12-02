@@ -28,6 +28,7 @@ const papers = [
   {
     title:
       "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
+    plain: "Being able to act is not the same as being allowed to",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
@@ -36,6 +37,7 @@ const papers = [
   {
     title:
       "Beyond Trust But Verify: How Others Can Check What an AI Agent Did",
+    plain: "How others can check what an AI did",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
@@ -44,6 +46,7 @@ const papers = [
   {
     title:
       "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
+    plain: "Setting limits for AI that others can check",
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
@@ -52,6 +55,7 @@ const papers = [
   {
     title:
       "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
+    plain: "Limits and checks for AI buying and paying",
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/agentic-commerce-thumb.png",
     summary:
@@ -99,7 +103,10 @@ export default function ResearchPage() {
                   />
                 )}
                 <p className="eyebrow">{paper.status}</p>
-                <h2 style={{ fontSize: "1.4rem" }}>{paper.title}</h2>
+                <h2 style={{ fontSize: "1.4rem" }}>{paper.plain}</h2>
+                <p className="body" style={{ marginTop: 8, fontSize: "0.9rem" }}>
+                  Published title: {paper.title}
+                </p>
                 <p className="body" style={{ marginTop: 14 }}>
                   {paper.summary}
                 </p>
