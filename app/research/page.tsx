@@ -158,6 +158,10 @@ export default function ResearchPage() {
       <CallToAction
         heading="Discuss the open questions."
         text="If you work on access, record keeping or human review, we would be glad to talk through the papers and the open questions."
+        secondary={{
+          href: "https://parmanasystems.substack.com/survey/8509970?token=",
+          label: "Ask your questions here ↗",
+        }}
       />
       <SiteFooter />
     </main>
