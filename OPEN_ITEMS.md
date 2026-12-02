@@ -1,24 +1,25 @@
 # Open items for the plain-language website update
 
-These items are not finished. Each needs input from the owner or a reviewer before the change goes live.
+## Done
 
-## 1. Founder story (team page)
+### Founder story (team page)
 
 - **Page:** `/team` (`app/team/page.tsx`)
-- **Status:** Waiting for input.
-- **Current state:** The page has no founding date, origin event or founder history. It uses only facts already on the site.
-- **Needed:** A short account of how Parmana started, who started it and roughly when.
+- **Status:** Done.
+- **What was added:** Pavan Dev Singh Charak started Parmana in February 2024. The page also gives the founding vision in plain language.
 
-## 2. Research paper titles
+### Research paper titles
 
 - **Page:** `/research` (`app/research/page.tsx`)
-- **Status:** Decision needed.
-- **Current state:** The published titles are kept so they match the PDFs and thumbnails.
-- **Needed:** Decide whether to use plainer titles. If so, rename the PDFs and the thumbnail files in `public/research/` to match.
+- **Status:** Done.
+- **What was done:** Each paper has a plain-English heading. The published title stays beneath it, so it matches the thumbnail images.
+- **Not done:** The thumbnail files in `public/research/` were not renamed. They show the published titles in the image, so renaming them would not change what they show.
 
-## 3. License summary (license page)
+## Still open
+
+### License summary (license page)
 
 - **Page:** `/license` (`app/license/page.tsx`)
 - **Status:** Legal review needed before the page goes live.
-- **Current state:** The plain-terms summary was written from the Apache License, Version 2.0 text. It has not been reviewed by a lawyer or another reviewer.
-- **Needed:** A review of the summary by someone qualified to check it.
+- **Current state:** The plain-terms summary was written from the Apache License, Version 2.0 text. It has not been reviewed by a lawyer or another qualified reviewer.
+- **Needed:** A review of the summary by someone qualified to check it, and a "reviewed by" note once that is done.
