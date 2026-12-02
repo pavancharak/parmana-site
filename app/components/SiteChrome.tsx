@@ -41,7 +41,7 @@ export function SiteFooter() {
               <img src="/logo-mark.svg" alt="" width={28} height={28} />
               <span>parmana</span>
             </a>
-            <p>Parmana helps businesses set clear limits for AI agents, check actions before they happen and keep records others can review.</p>
+            <p>Parmana lets businesses set limits for what AI can do, check each action before it happens and keep records others can review.</p>
           </div>
           <div className="footer-links">
             <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/problems">The problem</a></div>

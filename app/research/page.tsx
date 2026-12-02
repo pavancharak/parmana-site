@@ -8,7 +8,7 @@ import {
 
 const title = "Research";
 const description =
-  "Research into clear limits for AI agents, consistent checks and records that others can review.";
+  "Research on setting clear limits for AI, checking each action and keeping records that others can review.";
 
 export const metadata: Metadata = {
   title,
@@ -31,7 +31,7 @@ const papers = [
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
     summary:
-      "An AI can be able to do something without being allowed to do it. The paper argues that the limits should be written down in advance, checked outside the AI before the action happens, and recorded so someone else can review it later.",
+      "An AI can be able to do something without being allowed to do it. The paper argues that limits should be written down in advance, checked before each action, and recorded so someone can review them later.",
   },
   {
     title:
@@ -39,7 +39,7 @@ const papers = [
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
     summary:
-      "Checking how an AI usually behaves is not the same as controlling what it is allowed to do in a real system. The paper suggests keeping these two questions apart, and keeping proof that others can check.",
+      "Checking how an AI usually behaves is not the same as controlling what it is allowed to do in a real system. The paper keeps these two questions apart and keeps proof that others can check.",
   },
   {
     title:
@@ -47,7 +47,7 @@ const papers = [
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
     summary:
-      "A way to write down what an AI agent may do, set clear limits and withdraw that permission when needed. Each important action is checked against it before it happens, and the approval is tied to that exact action so the result can be checked. This approach is proposed and has not yet been tested.",
+      "A way to write down what an AI may do, set clear limits and take that permission back when needed. Each important action is checked against those limits before it happens. The approval is tied to that exact action, so the result can be checked. This approach is proposed and has not been tested yet.",
   },
   {
     title:
@@ -59,16 +59,29 @@ const papers = [
   },
 ];
 
+const meaning = [
+  "Being able to do something is not the same as being allowed to do it. Write the limit down.",
+  "Check each important action against the limit before it happens, not only after.",
+  "Keep a record that someone outside the system can check.",
+];
+
+const limits = [
+  "A record shows what was checked. It does not show that the rules behind the check were right.",
+  "These papers are drafts for discussion. No outside body has endorsed them.",
+  "This is one way to design control. It does not protect against every risk from AI.",
+  "The drafts describe tests that have not been run yet. They report no results.",
+];
+
 export default function ResearchPage() {
   return (
     <main>
       <SiteHeader />
       <PageIntro
         eyebrow="Research"
-        title="How can a business set clear limits for an AI agent and check what it does?"
+        title="How can a business set clear limits for AI and check what it does?"
       >
         <p>
-          We study how organizations can set limits for AI agents, check the actions they want to take, and keep records that others can review.
+          We write papers on how a business can set limits for AI, check each action before it happens and keep records that others can review. Some of these are drafts. They are shared to invite discussion, not as settled findings.
         </p>
       </PageIntro>
 
@@ -110,33 +123,34 @@ export default function ResearchPage() {
       <section className="block soft">
         <div className="wrap split-text">
           <div>
+            <p className="eyebrow">For business readers</p>
+            <h2>What this research means for your business</h2>
+          </div>
+          <ul className="checklist">
+            {meaning.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="block soft">
+        <div className="wrap split-text">
+          <div>
             <p className="eyebrow">Limits</p>
             <h2>What the research does not claim</h2>
           </div>
           <ul className="checklist">
-            <li>
-              A proof record shows what was checked. It does not show that the
-              rules behind it were right.
-            </li>
-            <li>
-              These papers are drafts for discussion. No outside body has
-              endorsed them.
-            </li>
-            <li>
-              This is one way to design control. It does not protect against
-              every risk from AI.
-            </li>
-            <li>
-              The drafts describe tests that have not been run yet. They report
-              no results.
-            </li>
+            {limits.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
           </ul>
         </div>
       </section>
 
       <CallToAction
         heading="Discuss the open questions."
-        text="If you work on access, record keeping or human review, we would be glad to discuss the papers and the open questions."
+        text="If you work on access, record keeping or human review, we would be glad to talk through the papers and the open questions."
       />
       <SiteFooter />
     </main>

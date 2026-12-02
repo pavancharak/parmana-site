@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteName = "Parmana";
-const tagline = "Let AI agents work for your business. Keep control of what they can do.";
+const tagline = "AI can act. You decide what it's allowed to do.";
 const description =
-  "Parmana helps businesses set clear limits for AI agents, check actions before they happen and keep records of the decisions and reported results.";
+  "Parmana lets businesses set limits for what AI can do, checks each action against those limits and keeps a record of what happened.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parmanasystems.com"),
   title: {
-    default: "Parmana | Let AI agents work for your business. Keep control of what they can do.",
+    default: `Parmana | ${tagline}`,
     template: "%s | Parmana",
   },
   description,
@@ -18,23 +18,22 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "AI agent business rules",
-    "AI agent limits",
+    "AI business rules",
+    "AI limits",
     "AI approvals",
     "records others can check",
-    "AI audit trail",
-    "records of what happened",
+    "records of what AI did",
   ],
   robots: { index: true, follow: true },
   openGraph: {
     siteName,
     type: "website",
-    title: "Parmana | A way to keep control as AI agents act for your business",
+    title: `Parmana | ${tagline}`,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parmana | A way to keep control as AI agents act for your business",
+    title: `Parmana | ${tagline}`,
     description,
   },
 };
