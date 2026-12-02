@@ -44,7 +44,8 @@ export default function TeamPage() {
           <SectionHeading eyebrow="Our story" title="Why Parmana exists." />
           <div className="business-prose">
             <p>AI tools are getting better at taking actions, not only answering questions. They can issue refunds, pay suppliers and change systems. Most businesses still control these tools with access settings, written instructions and reports written after the fact.</p>
-            <p>Parmana started from a simple question: how can a business know that an AI acted within the limits it set, and show that later? We are building the answer in the open, and we are clear about what is finished and what is not. Parmana is an early stage project.</p>
+            <p>Parmana started with a vision. Businesses need to be able to define their rules for AI agents precisely, in a way that always produces the same result. Until they can, it is not safe to work alongside automated systems. Automated systems act the way they were instructed, and no more.</p>
+            <p>The missing layer is authority. Someone has to establish, clearly and in advance, what each automated system is allowed to do. That is the layer Parmana is building. We are clear about what is finished and what is not. Parmana is an early stage project.</p>
           </div>
         </div>
       </section>
