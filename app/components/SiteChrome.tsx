@@ -70,7 +70,15 @@ export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title
   );
 }
 
-export function CallToAction({ heading, text }: { heading: string; text: string }) {
+export function CallToAction({
+  heading,
+  text,
+  secondary = { href: docs, label: "Read the developer guide ↗" },
+}: {
+  heading: string;
+  text: string;
+  secondary?: { href: string; label: string };
+}) {
   return (
     <section className="closing">
       <div className="wrap closing-inner">
@@ -79,7 +87,7 @@ export function CallToAction({ heading, text }: { heading: string; text: string 
         <p className="closing-copy">{text}</p>
         <div className="cta-row">
           <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
-          <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Read the developer guide ↗</a>
+          <a className="text-link text-link-light" href={secondary.href} target="_blank" rel="noopener noreferrer">{secondary.label}</a>
         </div>
       </div>
     </section>
