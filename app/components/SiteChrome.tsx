@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { positioning } from "../lib/positioning";
 
 export const booking = "https://cal.com/pavan-charak/";
 export const docs = "https://docs.parmanasystems.com";
@@ -41,7 +42,7 @@ export function SiteFooter() {
               <img src="/logo-mark.svg" alt="" width={28} height={28} />
               <span>parmana</span>
             </a>
-            <p>Parmana is an independent check for API requests. It checks each request against the limits your business set, before the request reaches the system, and keeps records others can review.</p>
+            <p>{positioning.footer}</p>
           </div>
           <div className="footer-links">
             <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/problems">The problem</a></div>

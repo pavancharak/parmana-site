@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, booking, docs } from "./components/SiteChrome";
+import { positioning } from "./lib/positioning";
 
-const title = "AI can act. You decide what it's allowed to do.";
-const description = "Parmana is an independent authority layer for API endpoints. It checks whether each request, from an AI agent, an application or a service, is authorized under the delegation behind it before the request reaches the endpoint, and keeps a record of what happened.";
+const title = positioning.headline;
+const description = positioning.descriptor;
 
 export const metadata: Metadata = {
   title: { absolute: `Parmana | ${title}` },
@@ -38,9 +39,9 @@ export default function Home() {
       <section className="hero hero-home">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow eyebrow-light">Independent authority layer for API endpoints</p>
+            <p className="eyebrow eyebrow-light">{positioning.category}</p>
             <h1>
-              AI can act. <span>You decide what it&apos;s allowed to do.</span>
+              {positioning.headline} <span>{positioning.headlineEmphasis}</span>
             </h1>
             <p className="hero-lede">
               Define what AI can do. Control what it actually does. Keep proof of what happened.
