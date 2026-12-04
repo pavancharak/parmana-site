@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader, booking, docs } from "./components/SiteChrome";
 
 const title = "AI can act. You decide what it's allowed to do.";
-const description = "Parmana lets your business set limits for what AI can do. It checks each action against those limits before it happens and keeps a record of what happened.";
+const description = "Parmana is an independent authority layer for API endpoints. It checks whether each request, from an AI agent, an application or a service, is authorized under the delegation behind it before the request reaches the endpoint, and keeps a record of what happened.";
 
 export const metadata: Metadata = {
   title: { absolute: `Parmana | ${title}` },
@@ -38,7 +38,7 @@ export default function Home() {
       <section className="hero hero-home">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow eyebrow-light">Ask first. Keep a record.</p>
+            <p className="eyebrow eyebrow-light">Independent authority layer for API endpoints</p>
             <h1>
               AI can act. <span>You decide what it&apos;s allowed to do.</span>
             </h1>
@@ -46,7 +46,7 @@ export default function Home() {
               Define what AI can do. Control what it actually does. Keep proof of what happened.
             </p>
             <p className="hero-lede">
-              An AI agent is software that takes actions for your business, such as issuing a refund or making a payment. Parmana checks each action against your rules before it reaches the system it would change.
+              A request can come from an AI agent, an application or any service acting for your business, such as one issuing a refund or making a payment. Parmana sits between that caller and the API endpoint, and checks whether the requested action is authorized, on that resource, under your delegation, before it executes.
             </p>
             <div className="cta-row">
               <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
@@ -143,7 +143,7 @@ export default function Home() {
           <div className="section-heading">
             <p className="eyebrow">How it works</p>
             <h2>Set the rules. Check each action. Keep a record.</h2>
-            <p className="section-copy">Parmana sits between the AI&apos;s request and the system it wants to change. It checks the request against your rules before anything happens.</p>
+            <p className="section-copy">Parmana sits between the caller and the endpoint. An API gateway manages traffic, authentication and rate limits. Parmana answers a different question: is this requester authorized to perform this action, on this resource, under this delegation? Requests that go through Parmana are checked before anything happens.</p>
           </div>
           <div className="pillar-grid">
             {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}

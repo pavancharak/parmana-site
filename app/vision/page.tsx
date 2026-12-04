@@ -19,7 +19,7 @@ const beliefs = [
   },
   {
     title: "Every action is checked",
-    text: "Each important action is checked against your rules before it happens. If the rules do not allow it, the action is stopped.",
+    text: "Each important action that goes through Parmana is checked against your rules before it happens. If the rules do not allow it, the action is stopped.",
   },
   {
     title: "Anyone can check the record",

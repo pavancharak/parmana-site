@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader, docs } from "../components/SiteChrome";
 
-const title = "Check AI Actions Before They Happen";
-const description = "Add a check between an AI agent and your business software. Keep records of each decision and the result the system reports.";
+const title = "Check Requests Before They Reach Your Systems";
+const description = "Put an independent check in front of your API endpoints. Each request, from an AI agent, an application or a service, is checked against the limits behind it. Records of each decision are kept.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/engineering" },
@@ -23,7 +23,7 @@ const principles = [
   { title: "One fixed format", text: "Requests and records use one standard format. The same details under the same rules give the same answer." },
   { title: "Sealed records", text: "Each record is signed with a secret key and linked to the record before it. A later check shows if a record was changed or removed." },
   { title: "If unsure, say no", text: "A missing rule, a bad signature or an unclear approval never counts as permission to act." },
-  { title: "Checked without the original system", text: "Anyone can check the records without using the system that made them. They use public keys, which can verify a signature but cannot create one." },
+  { title: "Checked without the original system", text: "Anyone can check the records without using the system that made them. They use a published key that can confirm a record is genuine but cannot create new records." },
   { title: "Separate roles", text: "The agent asks. Your rules decide. Parmana checks the request before the action. Others review the records. These jobs are kept separate." },
 ];
 
@@ -32,7 +32,7 @@ export default function EngineeringPage() {
     <main>
       <SiteHeader />
       <PageIntro eyebrow="For engineers, architects and platform teams" title="Check an AI agent's request before your system makes the change.">
-        <p>Parmana checks each request from an AI agent against the rules your business set. It does this before sending an allowed request to the connected system. The agent does not decide what it is allowed to do. The decision and the result the system reports are saved as separate records.</p>
+        <p>Parmana sits in front of an API endpoint. It checks each request, from an AI agent, an application or a service, against the limits your business set, before sending an allowed request on. The caller does not decide what it is allowed to do. The decision and the result the system reports are saved as separate records.</p>
       </PageIntro>
 
       <section className="block">
