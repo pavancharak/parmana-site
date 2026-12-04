@@ -28,7 +28,7 @@ export default function BusinessPage() {
       <SiteHeader />
       <section className="page-hero page-hero-business">
         <div className="wrap narrow">
-          <p className="eyebrow">Ask first. Keep a record.</p>
+          <p className="eyebrow">Independent limits for AI</p>
           <h1>Give AI work to do. Keep the important decisions with your business.</h1>
           <p className="page-hero-lede">AI agents can take actions in business systems, such as issuing refunds, paying suppliers and changing orders. Your business decides what each agent may do, under what conditions, up to what amount, and when a person must approve. Parmana checks each action that goes through it before the action happens, and keeps a record of the decision.</p>
           <div className="cta-row"><a className="button" href="https://cal.com/pavan-charak/" target="_blank" rel="noopener noreferrer">Talk about your needs</a><a className="text-link" href="/use-cases">See examples →</a></div>
@@ -48,7 +48,7 @@ export default function BusinessPage() {
 
       <section className="block block-soft">
         <div className="wrap">
-          <SectionHeading eyebrow="Delegation" title="Handing work to AI does not mean giving up authority." text="Delegating means giving an AI a specific task with defined limits. You keep the authority to set those limits, to approve anything beyond them and to review what happened." />
+          <SectionHeading eyebrow="Giving AI a task" title="Handing work to AI does not mean giving up control." text="You give an AI a specific task with clear limits. You keep the power to set those limits, to approve anything beyond them and to review what happened." />
           <div className="business-value-grid">
             {delegation.map((d) => <article key={d.n}><span>{d.n}</span><h3>{d.title}</h3><p>{d.text}</p></article>)}
           </div>

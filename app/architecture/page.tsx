@@ -69,7 +69,7 @@ export default function ArchitecturePage() {
           <div className="evidence-model">
             {layers.map(([name, desc], i) => <div className="evidence-layer" key={name}><span>0{i + 1}</span><strong>{name}</strong><p>{desc}</p></div>)}
           </div>
-          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is saved in one standard format and signed with a secret key. A digital signature can only be made with that key, and anyone with the matching public key can check it. Each record also links to the one before it, so a checker can spot later changes or missing records. This depends on keeping the secret keys safe.</p></div>
+          <div className="integrity-callout"><strong>How records are sealed</strong><p>Each record is saved in one standard format and sealed with a secret key that only the system holds. Anyone with the matching published key can check the seal. Each record also links to the one before it, so a checker can spot later changes or missing records. This depends on keeping the secret keys safe.</p></div>
         </div>
       </section>
 
