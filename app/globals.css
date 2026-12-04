@@ -76,7 +76,7 @@ p { margin-bottom: 0; }
 .hero-home { position: relative; overflow: hidden; padding: clamp(78px, 9vw, 130px) 0 96px; background: var(--navy); color: #e3e8ee; }
 .hero-home::before { position: absolute; inset: 0; content: ""; opacity: .55; background: radial-gradient(ellipse at 86% 12%, rgba(99,91,255,.35), transparent 38%), radial-gradient(ellipse at 14% 100%, rgba(72,147,166,.14), transparent 36%); pointer-events: none; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); align-items: center; gap: clamp(48px, 7vw, 100px); }
-.hero-copy h1 { max-width: 780px; color: #fff; font-size: clamp(2.9rem, 5.2vw, 5.35rem); line-height: 1.04; letter-spacing: -.03em; }
+.hero-copy h1 { max-width: 780px; color: #fff; font-size: clamp(2.4rem, 4.2vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
 .hero-copy h1 span { color: #c4c1ff; }
 .hero-lede { max-width: 680px; margin-top: 28px; color: #c4cfdf; font-size: clamp(1.07rem, 1.4vw, 1.22rem); line-height: 1.8; }
 .hero-caption { margin-top: 24px; color: #8e9db1; font-size: .83rem; }
