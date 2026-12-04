@@ -45,7 +45,7 @@ export function SiteFooter() {
             <p>{positioning.footer}</p>
           </div>
           <div className="footer-links">
-            <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/problems">The problem</a></div>
+            <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/authority">What an authority layer is</a><a href="/problems">The problem</a></div>
             <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Vision</a><a href="/license">License</a></div>
             <div><strong>Developers</strong><a href={docs} target="_blank" rel="noopener noreferrer">Developer guide ↗</a><a href={github} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a><a href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a></div>
           </div>
