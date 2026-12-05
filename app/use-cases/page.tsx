@@ -3,7 +3,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Use cases",
-  "Six delegated-action use cases: refunds, payments, vendor payments, customer account operations, enterprise workflows and agent access to business APIs.",
+  "Six delegated-action use cases showing where Parmana enforces human authority: refunds, payments, vendor bank changes, customer accounts, enterprise workflows and agent API access.",
   "/use-cases",
 );
 
@@ -19,6 +19,7 @@ type UseCase = {
   evidence: string;
 };
 
+// Illustrative cases. Each organization sets its own limits, amounts and approval rules.
 const cases: UseCase[] = [
   {
     id: "refunds",
@@ -93,16 +94,16 @@ export default function UseCasesPage() {
     <>
       <Hero
         eyebrow="Use cases"
-        title="Delegated action, checked before it runs."
+        title="Where human authority has to hold at the moment an agent acts."
         actions={
           <>
-            <a className="button button-primary" href="/how-it-works">How the check works</a>
+            <a className="button button-primary" href="/how-it-works">How enforcement works</a>
             <a className="button button-ghost" href="/contact">Discuss your workflow</a>
           </>
         }
       >
         <p>
-          Each example follows the same structure: the scenario, the human intent, the authority that was delegated, the constraints, where Parmana enforces, how the execution is verified and what evidence is produced.
+          Each case follows one structure: the scenario, the human intent, the authority delegated, the constraints, the point where Parmana enforces, how the release is verified, and the evidence produced.
         </p>
         <p>These are illustrative examples. Each organization sets its own limits, amounts and approval rules.</p>
       </Hero>
