@@ -1,7 +1,7 @@
 // Core public wording for Parmana Systems. Change wording here, not in individual pages.
 
 export const positioning = {
-  tagline: "Human authority, enforced before every action runs.",
+  tagline: "We ensure human authority is enforceable in AI systems.",
   principle: "Human approval is only meaningful when the system enforces it.",
   summary:
     "AI agents now act for businesses: issuing refunds, paying suppliers, changing records. Parmana makes sure each of those actions stays within the authority, limits and approvals the business granted, and that the action that runs is the one that was approved.",
