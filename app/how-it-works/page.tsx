@@ -4,65 +4,62 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "How it works",
-  "How Parmana enforces human authority from written rules through a single-use grant to a signed record of what ran.",
+  "How Parmana checks AI actions against your rules and approvals before they run, and keeps a record anyone can check.",
   "/how-it-works",
 );
 
 const lifecycle = [
-  { label: "Authority", text: "The business writes who may grant what, and up to what limit." },
-  { label: "Request", text: "An agent or system proposes an action with its parameters." },
-  { label: "Policy check", text: "Rules are applied to the request. No matching rule means refusal." },
-  { label: "Grant", text: "If a rule needs a person, a named approver grants access for this action." },
-  { label: "Enforcement", text: "Before release, the action is compared with the grant. Any difference is refused." },
-  { label: "Release", text: "Only the approved action is released, once, through the gateway." },
-  { label: "Evidence", text: "A signed record of the decision and the release is kept for independent checking." },
+  { label: "Your rules", text: "Your business writes who may approve what, and up to what limit." },
+  { label: "A request", text: "An AI system or program asks to do something, with its details." },
+  { label: "Rule check", text: "The request is checked against your rules. If no rule covers it, it is stopped." },
+  { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
+  { label: "Final check", text: "Just before it runs, the action is compared with the approval. Anything different is stopped." },
+  { label: "Action", text: "Only the approved action runs, once, through Parmana." },
+  { label: "Record", text: "A tamper-proof record of the decision and the result is kept, for anyone to check." },
 ];
 
 const steps = [
   {
-    title: "Write the authority",
-    text: "Each rule names the action, what it may do, the amount or scope it allows, and which person or role may grant it. Rules are versioned, so a change is visible.",
+    title: "Write your rules",
+    text: "Each rule names the action, what it may do, the amount or scope it allows, and who may approve it. Rules are dated, so every change is visible.",
   },
   {
-    title: "Check each request against the rules",
-    text: "Every proposed action is evaluated against the rules on every call. If no rule matches, the action is refused. An agent’s own statement is not treated as a business fact.",
+    title: "Check every request against the rules",
+    text: "Every request is checked on every run. If no rule covers it, it is stopped. What an AI system says about itself is not treated as a fact.",
   },
   {
-    title: "Bind the grant to the action",
-    text: "A rule that needs a person waits for a signed grant from a trusted approver. The grant covers one action on one resource, and is usable once.",
+    title: "Get a named approval for one action",
+    text: "If a rule needs a person, a trusted person approves that one action on one item. The approval can be used once.",
   },
   {
-    title: "Enforce at release",
-    text: "Immediately before execution, the gateway compares the action with the grant. Changed amounts, accounts or resources are refused and must be granted again.",
+    title: "Check again just before it runs",
+    text: "Right before the action runs, Parmana compares it with the approval. A changed amount, account or item is stopped and must be approved again.",
   },
   {
-    title: "Record and verify",
-    text: "The decision and the release are written as signed records. Anyone can verify them offline, using the public key they choose to trust.",
+    title: "Keep a record anyone can check",
+    text: "The decision and the result are saved in a tamper-proof record. Anyone can check it without relying on Parmana.",
   },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero
-        eyebrow="How it works"
-        title="From written authority to a record anyone can check."
-      >
+      <Hero eyebrow="How it works" title="From your rules to a record anyone can check.">
         <p>
-          Parmana sits between the caller and the systems it acts on. It does not decide what an agent should do. It decides whether the agent was allowed to do it, and records that decision.
+          Parmana sits between the AI system and the business systems it acts on. It does not decide what the AI should do. It decides whether the AI was allowed to do it, and keeps a record of that decision.
         </p>
       </Hero>
 
-      <Section tone="light" label="The lifecycle">
+      <Section tone="light" label="The full path">
         <LifecycleFlow
           steps={lifecycle}
-          highlight={[3, 5]}
-          caption="Highlighted: the grant is bound to one action, and enforcement happens immediately before release."
+          highlight={[2, 4]}
+          caption="Highlighted: the rule check and the final check, which stop anything that is not allowed."
         />
       </Section>
 
       <Section tone="soft" label="The five steps">
-        <SectionHeading eyebrow="In detail" title="What each step does, and what it refuses." />
+        <SectionHeading eyebrow="In detail" title="What each step does, and what it stops." />
         <ol className="steps-ordered">
           {steps.map((s) => (
             <li key={s.title}>
@@ -73,17 +70,17 @@ export default function HowItWorksPage() {
         </ol>
       </Section>
 
-      <Section tone="light" label="Where it sits">
+      <Section tone="light" label="Where it fits">
         <SectionHeading
-          eyebrow="Scope"
-          title="In front of the actions an agent takes, not around them."
-          text="Parmana is not an AI model or an agent. It does not replace identity and access management, AI security or AI governance. It sits after them, in front of the actions the agent performs."
+          eyebrow="Where it fits"
+          title="In front of the actions an AI system takes."
+          text="Parmana is not an AI model or an AI system. It does not replace your security, your identity checks or your AI governance. It works alongside them, at the point where an AI action would happen."
         />
       </Section>
 
       <CallToAction
-        heading="See one workflow through all five steps."
-        text="Bring a workflow where an agent would act. We will show where the rules, the grant and the enforcement point would sit."
+        heading="See one task through all five steps."
+        text="Bring a task where an AI system would act. We will show where the rules, the approval and the check would sit."
       />
     </>
   );
