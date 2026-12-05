@@ -41,7 +41,7 @@ const failures = [
     title: "A record that proves little",
     text: "The log shows an approval happened. It cannot show that what ran matched it.",
     example:
-      "The audit trail says “approved”. Nothing in it says the released refund was $5,000 to a new account.",
+      "The audit trail says “approved”. Nothing in it says the released refund was ₹4,00,000 to a new account.",
   },
 ];
 

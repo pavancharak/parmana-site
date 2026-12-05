@@ -153,7 +153,7 @@ export default function HomePage() {
             lines: [
               "Action: refund",
               "Resource: order 1842",
-              "Amount: up to $500, original payment method",
+              "Amount: up to ₹40,000, original payment method",
               "Reason: damaged on arrival, photos on file",
             ],
           }}
@@ -162,7 +162,7 @@ export default function HomePage() {
             lines: [
               "Action: refund",
               "Resource: order 1842",
-              "Amount: $5,000",
+              "Amount: ₹4,00,000",
               "Method: a new bank account",
             ],
           }}
