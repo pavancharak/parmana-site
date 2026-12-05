@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Lifecycle from human intent to evidence. Shown on the homepage and on How it works.
+// Steps from your rules to a record. Shown on the homepage and on How it works.
 // Rendered as an ordered list so screen readers and small screens get the same content.
 export function LifecycleFlow({
   steps,
@@ -21,7 +21,7 @@ export function LifecycleFlow({
               <span className="flow-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span className="flow-label">{step.label}</span>
               <span className="flow-text">{step.text}</span>
-              {isHighlighted ? <span className="flow-badge">Parmana enforces here</span> : null}
+              {isHighlighted ? <span className="flow-badge">Parmana checks here</span> : null}
             </li>
           );
         })}
@@ -31,7 +31,7 @@ export function LifecycleFlow({
   );
 }
 
-// Side by side: what the approval record says, and what actually ran.
+// Side by side: what was approved, and what the system tried to do.
 export function ApprovalVsExecution({
   approved,
   executed,
@@ -91,40 +91,40 @@ export function ArchitectureDiagram() {
         </div>
         <span className="arch-arrow" aria-hidden="true">→</span>
         <div className="arch-boundary">
-          <p className="arch-kicker arch-kicker-accent">Parmana gateway</p>
+          <p className="arch-kicker arch-kicker-accent">Parmana checkpoint</p>
           <ol className="arch-steps">
-            <li>Reads the request in one fixed format</li>
-            <li>Evaluates the versioned policy. No matching rule means refused</li>
-            <li>Waits for a signed approval for this exact action, where the policy requires one</li>
-            <li>Issues a single-use, time-limited signed authorization</li>
+            <li>Reads the request in one standard format</li>
+            <li>Checks the request against your dated rules. No matching rule means it is stopped</li>
+            <li>Waits for a named person to approve this exact action, where the rules require it</li>
+            <li>Issues a one-time go-ahead that expires</li>
           </ol>
         </div>
         <span className="arch-arrow" aria-hidden="true">→</span>
         <div className="arch-node">
-          <p className="arch-kicker">Connector</p>
-          <p className="arch-title">Releases the approved action</p>
-          <p className="arch-note">Holds connector credentials on supported paths. The caller never receives them.</p>
+          <p className="arch-kicker">Payment or business system link</p>
+          <p className="arch-title">Sends the approved action on</p>
+          <p className="arch-note">Keeps system passwords on supported paths. The AI system never receives them.</p>
         </div>
         <span className="arch-arrow" aria-hidden="true">→</span>
         <div className="arch-node">
           <p className="arch-kicker">Business system</p>
           <p className="arch-title">Payments, records, workflows</p>
-          <p className="arch-note">Carries out the one action that was released.</p>
+          <p className="arch-note">Carries out the one action that was approved.</p>
         </div>
       </div>
       <div className="arch-evidence">
         <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Signed evidence</p>
-          <p className="arch-note">Records the decision, the release and the reported result. Each record is signed.</p>
+          <p className="arch-kicker">Tamper-proof record</p>
+          <p className="arch-note">Keeps the decision, the action and the reported result. Each record is sealed so it cannot be changed unnoticed.</p>
         </div>
         <span className="arch-arrow" aria-hidden="true">→</span>
         <div className="arch-node arch-node-small">
           <p className="arch-kicker">Independent check</p>
-          <p className="arch-note">Anyone with the published public key can verify a record without using Parmana.</p>
+          <p className="arch-note">Anyone can check a record without relying on Parmana.</p>
         </div>
       </div>
       <figcaption className="figure-caption">
-        Parmana sits in front of the paths it is connected to. Actions that reach a system directly, without passing the gateway, are outside this check.
+        Parmana sits in front of the systems it is connected to. Actions that reach a system directly, without passing through Parmana, are outside this check.
       </figcaption>
     </figure>
   );
@@ -146,13 +146,13 @@ export function ApprovalRecordMockup() {
           <div><dt>Action</dt><dd>Refund</dd></div>
           <div><dt>Resource</dt><dd>Order 1842</dd></div>
           <div><dt>Requested amount</dt><dd>₹40,000</dd></div>
-          <div><dt>Limit in policy</dt><dd>Up to ₹40,000, original payment method</dd></div>
-          <div><dt>Approver</dt><dd>Named support lead, signature pending</dd></div>
-          <div><dt>Result after release</dt><dd>Reported by the connector, linked to this record</dd></div>
+          <div><dt>Limit in the rules</dt><dd>Up to ₹40,000, original payment method</dd></div>
+          <div><dt>Approver</dt><dd>Named support lead, approval pending</dd></div>
+          <div><dt>Result after it runs</dt><dd>Reported back by the payment system, linked to this record</dd></div>
         </dl>
       </div>
       <figcaption className="figure-caption">
-        Illustration of the record shape, not a product screenshot. Field names are examples.
+        Illustration of what a record looks like, not a product screenshot. The field names are examples.
       </figcaption>
     </figure>
   );

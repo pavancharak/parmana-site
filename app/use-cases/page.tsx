@@ -3,7 +3,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Use cases",
-  "Six delegated-action use cases showing where Parmana enforces human authority: refunds, payments, vendor bank changes, customer accounts, enterprise workflows and agent API access.",
+  "Six examples of AI acting on money, records and business systems, and how Parmana keeps each action within the approval given.",
   "/use-cases",
 );
 
@@ -19,73 +19,73 @@ type UseCase = {
   evidence: string;
 };
 
-// Illustrative cases. Each organization sets its own limits, amounts and approval rules.
+// Illustrative examples. Each organization sets its own limits, amounts and approval rules.
 const cases: UseCase[] = [
   {
     id: "refunds",
-    title: "AI initiated refunds",
-    scenario: "A support agent receives a request about a delayed order and proposes a refund.",
-    intent: "Compensate the customer for the confirmed delay, to the original payment method.",
-    authority: "Support leads delegate refunds up to ₹12,000 to the support agent. Larger refunds stay with a person.",
-    constraints: "The order is marked delayed. The amount is at most ₹12,000. Only the original payment method. One refund per order.",
-    enforcement: "Before the payment connector receives the refund. A refund above ₹12,000 waits for a signed approval from the support lead, for that refund only.",
-    verification: "The refund that runs matches the approved order, amount and method. A mismatch is refused, not corrected.",
-    evidence: "A decision record, an approval record where one was needed, and a release record linked to the request.",
+    title: "Refunds issued by AI",
+    scenario: "A support assistant receives a message about a delayed order and suggests a refund.",
+    intent: "Compensate the customer for the confirmed delay, back to the original payment method.",
+    authority: "Support leads let the support assistant issue refunds up to ₹12,000. Larger refunds stay with a person.",
+    constraints: "The order is marked as delayed. The amount is at most ₹12,000. Only the original payment method. One refund per order.",
+    enforcement: "Before the payment system receives the refund. A refund above ₹12,000 waits for the support lead to approve that one refund.",
+    verification: "The refund that goes out matches the approved order, amount and payment method. A mismatch is stopped, not fixed up.",
+    evidence: "A record of the decision, the approval where one was needed, and the result reported back by the payment system.",
   },
   {
     id: "payments",
-    title: "AI initiated payments",
-    scenario: "A finance agent prepares a payment to a supplier to settle invoice INV-2291.",
-    intent: "Pay the invoice in full, once the goods have been received.",
-    authority: "The finance controller delegates payments to approved suppliers, up to ₹8,00,000 per invoice.",
-    constraints: "The supplier is on the approved list. The invoice is matched to a goods receipt. The amount is at most ₹8,00,000. The payment date is after receipt.",
-    enforcement: "Before the payment connector releases the payment. A payment to a bank account not on the supplier record is refused until a signed approval covers that change.",
-    verification: "Payee, amount and account in the release match the approved invoice and the approved supplier record.",
-    evidence: "The decision record with the rule used, the approval where needed, and the release record with the result the connector reported.",
+    title: "Supplier payments",
+    scenario: "A finance assistant prepares a payment to a supplier for invoice INV-2291.",
+    intent: "Pay the invoice in full, once the goods have arrived.",
+    authority: "The finance controller lets the assistant pay approved suppliers, up to ₹8,00,000 per invoice.",
+    constraints: "The supplier is on the approved list. The invoice matches a goods receipt. The amount is at most ₹8,00,000. The payment date is after the goods arrived.",
+    enforcement: "Before the payment system sends the money. A payment to a bank account not on the supplier’s record is stopped until someone approves that change.",
+    verification: "The payee, amount and account in the payment match the approved invoice and the approved supplier record.",
+    evidence: "The record of the decision with the rule used, the approval where needed, and the result reported back by the payment system.",
   },
   {
     id: "vendor-payments",
-    title: "Vendor payments",
-    scenario: "A vendor emails a request to change its bank details, and the agent is asked to apply it.",
-    intent: "Apply the change only after the vendor has been confirmed by a call-back to a number already on file.",
-    authority: "Two named people must approve a change to vendor bank details. The agent may prepare the change but not approve it.",
-    constraints: "A verified call-back is recorded. Both approvals are for this vendor and this account. The change expires if not applied within the approved window.",
-    enforcement: "On the vendor master record. A change without both signed approvals is refused. A second, similar vendor record cannot receive the change.",
-    verification: "The applied change matches the approved vendor and the approved account, field by field.",
-    evidence: "Both approval records, the call-back note, the decision record and the record of the change that was applied.",
+    title: "Changing a supplier’s bank details",
+    scenario: "A supplier emails asking to change its bank details, and the assistant is asked to make the change.",
+    intent: "Make the change only after the supplier is confirmed by calling a number already on file.",
+    authority: "Two named people must approve a change to supplier bank details. The assistant may prepare the change but cannot approve it.",
+    constraints: "A confirmation call is recorded. Both approvals are for this supplier and this account. The change expires if it is not made within the approved time.",
+    enforcement: "On the supplier’s record. A change without both approvals is stopped. A second, similar supplier record cannot receive it.",
+    verification: "The change that is made matches the approved supplier and the approved account, field by field.",
+    evidence: "Both approval records, the note of the confirmation call, the record of the decision, and the record of the change that was made.",
   },
   {
     id: "customer-accounts",
-    title: "Customer account operations",
-    scenario: "A support agent helps a customer who has lost access to their account after a verified identity check.",
+    title: "Customer account changes",
+    scenario: "A support assistant helps a customer who has lost access to their account, after checking their identity.",
     intent: "Restore access for the verified customer, without changing anything else on the account.",
-    authority: "The support team may update contact details after identity is verified. Credits above ₹4,000 need a team lead.",
-    constraints: "The identity-verified flag is set. Only the email address and phone number may change. Payment methods and plan are out of scope.",
-    enforcement: "On each field change. A change to a field outside the allowlist is refused, and a credit above ₹4,000 waits for the team lead.",
+    authority: "The support team may update contact details once identity is checked. Credits above ₹4,000 need a team lead.",
+    constraints: "The identity check is marked as done. Only the email address and phone number may change. Payment methods and plan are out of scope.",
+    enforcement: "On each change. A change to any field outside the allowed list is stopped, and a credit above ₹4,000 waits for the team lead.",
     verification: "The record changed only in the approved fields, and the new values match the request.",
-    evidence: "A decision record for each change, with the verification flag used and the approver for any credit.",
+    evidence: "A record of each change, with the identity check used and the approver for any credit.",
   },
   {
     id: "workflows",
-    title: "Enterprise workflow execution",
-    scenario: "An operations agent onboards a contractor: create an account, grant project access and order a laptop.",
-    intent: "Onboard one contractor to one project for 90 days, with the equipment needed for that project.",
-    authority: "HR operations delegates the three steps, but not admin roles, and not equipment above a set price.",
-    constraints: "Access expires at day 90. Equipment is at most ₹1,20,000. No administrator role may be granted.",
-    enforcement: "At each step. An admin role grant is refused whatever the workflow says, and an equipment order above ₹1,20,000 waits for approval.",
-    verification: "Each step’s release matches the approved step: the same contractor, project, expiry and price.",
-    evidence: "One decision record and one release record per step, each traceable to the same onboarding request.",
+    title: "Multi-step business tasks",
+    scenario: "An operations assistant sets up a new contractor: creates an account, gives access to a project and orders a laptop.",
+    intent: "Set up one contractor on one project for 90 days, with the equipment that project needs.",
+    authority: "HR operations lets the assistant do these three steps, but not give administrator roles, and not order equipment above a set price.",
+    constraints: "Access ends after 90 days. Equipment costs at most ₹1,20,000. No administrator role may be given.",
+    enforcement: "At each step. An administrator role is stopped whatever the task says, and an equipment order above ₹1,20,000 waits for approval.",
+    verification: "Each step matches the approved step: the same contractor, project, end date and price.",
+    evidence: "One decision record and one result record for each step, all linked to the same onboarding request.",
   },
   {
     id: "agent-apis",
-    title: "Agent access to business APIs",
-    scenario: "An AI agent calls the company’s internal API to look up orders for support tickets, and to issue refunds.",
-    intent: "Look up orders for open tickets. Issue refunds only as in the refunds use case.",
-    authority: "A per-agent grant names one capability, refunds, with limits and an expiry. Lookups are a separate grant.",
-    constraints: "The grant expires after 30 days. Refund limits apply. Calls must go through the Parmana gateway.",
-    enforcement: "At the gateway, before the request reaches the API. A call outside the granted capability, or after expiry, is refused.",
-    verification: "Releases use credentials held inside the gateway, so the agent never sees them. The released call matches the granted capability.",
-    evidence: "Decision and release records for each call, and the grant that allowed it. Calls made directly to the API are outside this check.",
+    title: "AI systems using your business software",
+    scenario: "An AI system looks up orders for support tickets, and issues refunds through your business software.",
+    intent: "Look up orders for open tickets. Issue refunds only as in the refunds example.",
+    authority: "The AI system gets one permission for refunds, with limits and an end date. Looking up orders is a separate permission.",
+    constraints: "The permission ends after 30 days. The refund limits apply. Requests must go through Parmana.",
+    enforcement: "At Parmana, before the request reaches your software. A request outside the permission, or after it has ended, is stopped.",
+    verification: "Payments and changes use passwords kept inside Parmana, so the AI system never sees them. The request that goes through matches the permission.",
+    evidence: "A decision record and a result record for each request, and the permission that allowed it. Requests sent straight to your software are outside this check.",
   },
 ];
 
@@ -94,23 +94,23 @@ export default function UseCasesPage() {
     <>
       <Hero
         eyebrow="Use cases"
-        title="Where human authority has to hold at the moment an agent acts."
+        title="Where a person’s approval has to hold when an AI system acts."
         actions={
           <>
-            <a className="button button-primary" href="/how-it-works">How enforcement works</a>
-            <a className="button button-ghost" href="/contact">Discuss your workflow</a>
+            <a className="button button-primary" href="/how-it-works">How the check works</a>
+            <a className="button button-ghost" href="/contact">Talk about your task</a>
           </>
         }
       >
         <p>
-          Each case follows one structure: the scenario, the human intent, the authority delegated, the constraints, the point where Parmana enforces, how the release is verified, and the evidence produced.
+          Each example covers the same things: what happened, what the person meant, what they allowed, the limits, where the check happens, how the result is confirmed, and the record kept.
         </p>
-        <p>These are illustrative examples. Each organization sets its own limits, amounts and approval rules.</p>
+        <p>These are examples. Each organization sets its own limits, amounts and approval rules.</p>
       </Hero>
 
-      <Section tone="soft" label="Jump to a use case">
-        <SectionHeading eyebrow="Six use cases" title="Pick the workflow closest to yours." />
-        <nav aria-label="Use case index" className="usecase-jump">
+      <Section tone="soft" label="Jump to an example">
+        <SectionHeading eyebrow="Six examples" title="Pick the one closest to your work." />
+        <nav aria-label="Example index" className="usecase-jump">
           {cases.map((c) => (
             <a key={c.id} href={`#${c.id}`}>{c.title}</a>
           ))}
@@ -122,34 +122,34 @@ export default function UseCasesPage() {
           <article className="usecase">
             <div className="usecase-head">
               <div>
-                <p className="eyebrow">Use case {String(i + 1).padStart(2, "0")}</p>
+                <p className="eyebrow">Example {String(i + 1).padStart(2, "0")}</p>
                 <h2 className="h2">{c.title}</h2>
               </div>
               <p className="section-copy" style={{ marginTop: 0 }}>{c.scenario}</p>
             </div>
             <dl className="usecase-facts">
               <div>
-                <dt>Human intent</dt>
+                <dt>What the person meant</dt>
                 <dd>{c.intent}</dd>
               </div>
               <div>
-                <dt>Delegated authority</dt>
+                <dt>What they allowed</dt>
                 <dd>{c.authority}</dd>
               </div>
               <div>
-                <dt>Constraints</dt>
+                <dt>Limits</dt>
                 <dd>{c.constraints}</dd>
               </div>
               <div className="fact-enforce">
-                <dt>Enforcement point</dt>
+                <dt>Where the check happens</dt>
                 <dd>{c.enforcement}</dd>
               </div>
               <div>
-                <dt>Execution verification</dt>
+                <dt>How the result is confirmed</dt>
                 <dd>{c.verification}</dd>
               </div>
               <div>
-                <dt>Evidence produced</dt>
+                <dt>Record kept</dt>
                 <dd>{c.evidence}</dd>
               </div>
             </dl>
@@ -158,8 +158,8 @@ export default function UseCasesPage() {
       ))}
 
       <CallToAction
-        heading="Start with one workflow."
-        text="Pick the use case closest to the work your agents do. We will walk through its intent, authority, constraints and the record it would leave."
+        heading="Start with one task."
+        text="Pick the example closest to the work your AI systems do. We will walk through who approves it, the limits, and the record it would leave."
       />
     </>
   );
