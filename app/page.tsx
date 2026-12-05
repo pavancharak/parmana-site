@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
 import { ApprovalVsExecution, LifecycleFlow } from "./components/Diagrams";
+import { MermaidDiagram } from "./components/MermaidDiagram";
 import { positioning } from "./lib/positioning";
 import { siteName } from "./lib/site";
 
@@ -24,6 +25,19 @@ export const metadata: Metadata = {
       "Parmana Systems keeps delegated actions within the authority, intent and constraints a business set, and records evidence of what executed.",
   },
 };
+
+const architectureMermaid = `flowchart TB
+  I["Human intent<br/>what should happen, and why"] --> A["Authority<br/>who may delegate what"]
+  A --> C["Constraints<br/>amounts, limits, time windows"]
+  C --> P["Approval<br/>named person, this action only"]
+  P --> E["Enforce before execution<br/>refuse anything that does not match"]
+  E --> X["Execution<br/>released once"]
+  X --> V["Evidence<br/>signed decision and result records"]
+  classDef enforce fill:#e1f0ec,stroke:#0b6e66,stroke-width:2px,color:#084f49
+  class E enforce`;
+
+const architectureFallback =
+  "Human intent, then authority, then constraints, then a named approval for this action. Parmana enforces before execution: anything that does not match the approval is refused. The released action is recorded as signed evidence.";
 
 const lifecycle = [
   { label: "Human intent", text: "What the person wants done, and why." },
@@ -91,6 +105,13 @@ export default function HomePage() {
             <a className="button button-primary" href="/platform">Explore the platform</a>
             <a className="button button-ghost" href="/problem">Understand the problem</a>
           </>
+        }
+        visual={
+          <MermaidDiagram
+            code={architectureMermaid}
+            label="Flowchart: human intent passes through authority, constraints and approval. Parmana enforces before execution, then records signed evidence."
+            fallback={architectureFallback}
+          />
         }
       >
         <p>{positioning.summary}</p>
