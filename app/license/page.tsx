@@ -24,7 +24,7 @@ export default function LicensePage() {
     <>
       <Hero eyebrow="License" title="Parmana is licensed under the Apache 2.0 license.">
         <p>
-          Parmana is open source. Read the license before you use, change or share it. The license text is the legal document that applies, and the summary below is a plain guide to it.
+          Parmana is open source. The license text is the legal document that applies. The summary below is a plain guide to it.
         </p>
       </Hero>
 
@@ -49,7 +49,7 @@ export default function LicensePage() {
         <div className="grid-2">
           <div>
             <p className="eyebrow">In plain terms</p>
-            <h2 className="h2">What the license allows and asks of you</h2>
+            <h2 className="h2">What the license lets you do, and what it asks</h2>
           </div>
           <ul className="checklist">
             {plainTerms.map((t) => (
