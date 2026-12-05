@@ -6,6 +6,7 @@ export const siteUrl = "https://parmanasystems.com";
 
 // Existing public destinations. No other contact details are published here.
 export const bookingUrl = "https://cal.com/pavan-charak/";
+export const inquiryUrl = "https://parmanasystems.substack.com/survey/8509970";
 export const docsUrl = "https://docs.parmanasystems.com";
 export const githubUrl = "https://github.com/pavancharak";
 export const substackSurveyUrl = "https://parmanasystems.substack.com/survey/8509970?token=";

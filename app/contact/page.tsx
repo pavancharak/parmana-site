@@ -1,7 +1,6 @@
 import { Hero, Section, SectionHeading } from "../components/SiteChrome";
-import { ContactForm } from "../components/ContactForm";
 import { pageMetadata } from "../lib/metadata";
-import { bookingUrl } from "../lib/site";
+import { bookingUrl, inquiryUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "Contact",
@@ -38,7 +37,10 @@ export default function ContactPage() {
         title="Talk to Parmana Systems about delegated authority."
         actions={
           <>
-            <a className="button button-primary" href="#inquiry">Start an inquiry</a>
+            <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+              Start an inquiry <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
             <a className="button button-ghost" href={bookingUrl} target="_blank" rel="noopener noreferrer">
               Book a call <span aria-hidden="true">↗</span>
               <span className="visually-hidden"> (opens in a new tab)</span>
@@ -78,7 +80,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section tone="light" id="inquiry" label="Contact form">
+      <Section tone="light" id="inquiry" label="Start an inquiry">
         <div className="contact-layout">
           <div>
             <SectionHeading
@@ -87,14 +89,19 @@ export default function ContactPage() {
               text={
                 <>
                   <p>
-                    The form checks your entries, then opens our booking page with your details filled in, so you can pick a time. Nothing is sent from this page itself.
+                    Use our inquiry survey to describe the workflow. It opens in a new tab.
                   </p>
-                  <p>Do not include customer personal data in the form.</p>
+                  <p>Do not include customer personal data in the survey.</p>
                 </>
               }
             />
           </div>
-          <ContactForm />
+          <div>
+            <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+              Open the inquiry survey <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </Section>
     </>
