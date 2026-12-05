@@ -4,45 +4,45 @@ import { githubUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "About",
-  "Why Parmana Systems exists, what we believe, our mission and the team building it.",
+  "Why Parmana Systems exists, what we believe, and the team building it.",
   "/about",
 );
 
-const principles = [
+const beliefs = [
   {
     title: "An approval covers one action",
-    text: "An approval covers one specific action, on one item, with its limits. It does not cover a general wish for something to happen.",
+    text: "An approval is for one specific action, on one item, within its limits. It isn’t a general go-ahead.",
   },
   {
-    title: "An AI system cannot grant itself power",
-    text: "An AI system cannot have more permission than the person or role that gave it. Permission can only be handed on in smaller pieces.",
+    title: "An AI can’t grant itself more power",
+    text: "An AI can only do what the person or role behind it was allowed to do. Permission can be passed on, but never grown.",
   },
   {
     title: "Checks happen outside the AI",
-    text: "AI can make mistakes, be misled or be taken over. The rules are checked outside the AI system, before the action runs.",
+    text: "AI can make mistakes, be misled or be taken over. The check runs outside the AI, before the action happens.",
   },
   {
-    title: "Records can be checked without trusting us",
-    text: "Someone outside the business should be able to check the record of a decision without relying on the word of the people who run the system.",
+    title: "Records you can check yourself",
+    text: "Someone outside your business should be able to check a record without relying on our word.",
   },
   {
-    title: "We say what is not covered",
-    text: "Every safeguard has limits. We state ours, so no business assumes a task is protected when it is not.",
+    title: "We say what isn’t covered",
+    text: "Every safeguard has limits. We state ours, so you never assume something is protected when it isn’t.",
   },
 ];
 
-const refusals = [
-  "Trusting that the AI means well. Safe behavior should not depend on the AI choosing to behave well.",
-  "Trusting a log the system wrote about itself. A record the AI could change is only the AI’s own account.",
-  "Treating access as permission. Being able to use a tool does not mean an action was allowed.",
-  "Treating a single click as proof. An approval counts only if the system holds the action to it.",
+const notRelied = [
+  "The AI meaning well. Safe behavior shouldn’t depend on that.",
+  "A log the system wrote about itself. A record the AI could change is only its own account.",
+  "Access as permission. Being able to use a tool doesn’t mean an action was allowed.",
+  "A single click as proof. An approval counts only if the action is checked against it.",
 ];
 
 const team = [
   {
     name: "Pavan Dev Singh Charak",
     role: "Founder and Product Lead",
-    text: "Leads the product and its design. Built the first version of the system that checks what AI systems may do.",
+    text: "Leads the product and its design. Built the first version of the system that checks what AI may do.",
     github: githubUrl,
   },
   {
@@ -60,55 +60,38 @@ const team = [
 export default function AboutPage() {
   return (
     <>
-      <Hero eyebrow="About Parmana Systems" title="A person’s approval should still hold when the action happens.">
+      <Hero eyebrow="About" title="Let AI act. Keep your business in control.">
         <p>
-          Parmana Systems keeps AI systems within the limits businesses set. We are an early-stage project, and we say so plainly.
+          We help businesses keep AI within the limits they set. We’re an early-stage company, and we say so plainly.
         </p>
       </Hero>
 
-      <Section tone="light" label="Why Parmana exists">
+      <Section tone="light" label="Why we exist">
         <div className="grid-2">
           <div>
-            <SectionHeading eyebrow="Why Parmana exists" title="The missing piece is a check that holds the approval in place." />
+            <SectionHeading eyebrow="Why we exist" title="AI now acts. The check on it is often missing." />
           </div>
           <div className="prose">
             <p>
-              AI tools are getting better at taking actions, not only answering questions. They can issue refunds, pay suppliers and change systems. Most businesses still control them with access settings, written instructions and reports written afterwards. A person clicking approve is often the only control, and nothing checks the action when it runs.
+              AI is getting better at taking actions, not just answering questions. It can issue refunds, pay suppliers and change records. Most businesses still control it with settings, written instructions and reports written afterwards. Often, the only check is someone clicking approve.
             </p>
             <p>
-              Pavan Dev Singh Charak started Parmana in February 2024, with a simple belief: a business should be able to write its rules for AI precisely, and have the system follow them every time. Until it can, letting automated systems take real actions is not safe.
+              Pavan Dev Singh Charak started Parmana in February 2024, with a simple belief: a business should be able to write its rules for AI clearly, and have them followed every time.
             </p>
             <p>
-              Parmana Systems is building that check. We are clear about what is finished and what is not.
+              That’s what we’re building. We’re clear about what’s finished and what isn’t.
             </p>
           </div>
         </div>
       </Section>
 
-      <Section tone="soft" label="The gap">
-        <div className="grid-2">
-          <div>
-            <SectionHeading eyebrow="The gap" title="An approval often does not follow the action." />
-          </div>
-          <div className="prose">
-            <p>
-              A person decides with the full picture. The task is then handed to a system, the picture gets lost along the way, and the action that runs can differ from what the person meant. The record can show an approval for something the approver never intended, and nothing catches it.
-            </p>
-            <p>
-              <a className="text-link" href="/problem">Read the full problem</a>
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="light" label="What we believe">
+      <Section tone="soft" label="What we believe">
         <SectionHeading
           eyebrow="What we believe"
-          title="Let AI act. Keep the business in control."
-          text="As AI moves from answering questions to changing business systems, a business needs a clear record of what the AI was allowed to do, how each action was checked, and what was actually done."
+          title="Five things we design around."
         />
-        <ol className="principles" aria-label="Principles">
-          {principles.map((p) => (
+        <ol className="principles" aria-label="Beliefs">
+          {beliefs.map((p) => (
             <li key={p.title}>
               <p className="h3">{p.title}</p>
               <p className="body-text section-copy" style={{ marginTop: 0 }}>{p.text}</p>
@@ -117,13 +100,10 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      <Section tone="soft" label="What we do not rely on">
-        <SectionHeading
-          eyebrow="What we do not rely on"
-          title="Good intentions, self-reports and a single click are not safeguards."
-        />
+      <Section tone="light" label="What we don’t rely on">
+        <SectionHeading eyebrow="What we don’t rely on" title="Good intentions and a single click aren’t safeguards." />
         <ul className="checklist">
-          {refusals.map((r) => (
+          {notRelied.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
@@ -132,18 +112,18 @@ export default function AboutPage() {
       <Section tone="dark" label="Mission">
         <p className="eyebrow eyebrow-light">Our mission</p>
         <p className="mission" style={{ color: "var(--color-dark-text)" }}>
-          Make autonomous systems trustworthy by making sure every action they take stays within the authority people gave them.
+          Make sure every action an AI takes stays within the authority people gave it.
         </p>
         <p className="section-copy" style={{ marginTop: "var(--space-6)" }}>
-          Over time, we want important actions taken by AI to come with a record of what the business allowed and what was done. An auditor, regulator or customer should be able to review that record without needing access to the system. We hope the rules for AI will be written by many organizations, regulators and auditors, not by one company.
+          Over time, we want important AI actions to come with a record of what was allowed and what was done. An auditor, regulator or customer should be able to review that record without needing access to the system.
         </p>
         <p className="section-copy">
-          Parmana is open source software under the Apache 2.0 license. Anyone can read it, use it and improve it in the open.
+          Parmana is open source under the Apache 2.0 license. Anyone can read it, use it and improve it in the open.
         </p>
       </Section>
 
-      <Section tone="light" label="Team">
-        <SectionHeading eyebrow="Team" title="The people building Parmana Systems." />
+      <Section tone="soft" label="Team">
+        <SectionHeading eyebrow="Team" title="The people building Parmana." />
         <div className="grid-3 team-grid">
           {team.map((person) => (
             <div className="card team-card" key={person.name}>

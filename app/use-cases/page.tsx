@@ -2,7 +2,7 @@ import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteC
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "Use cases",
+  "Examples",
   "Six examples of AI acting on money, records and business systems, and how Parmana keeps each action within the approval given.",
   "/use-cases",
 );
@@ -23,7 +23,7 @@ type UseCase = {
 const cases: UseCase[] = [
   {
     id: "refunds",
-    title: "Refunds issued by AI",
+    title: "Refunds",
     scenario: "A support assistant receives a message about a delayed order and suggests a refund.",
     intent: "Compensate the customer for the confirmed delay, back to the original payment method.",
     authority: "Support leads let the support assistant issue refunds up to ₹12,000. Larger refunds stay with a person.",
@@ -45,7 +45,7 @@ const cases: UseCase[] = [
   },
   {
     id: "vendor-payments",
-    title: "Changing a supplier’s bank details",
+    title: "Changing a supplier’s bank account",
     scenario: "A supplier emails asking to change its bank details, and the assistant is asked to make the change.",
     intent: "Make the change only after the supplier is confirmed by calling a number already on file.",
     authority: "Two named people must approve a change to supplier bank details. The assistant may prepare the change but cannot approve it.",
@@ -67,7 +67,7 @@ const cases: UseCase[] = [
   },
   {
     id: "workflows",
-    title: "Multi-step business tasks",
+    title: "Multi-step tasks",
     scenario: "An operations assistant sets up a new contractor: creates an account, gives access to a project and orders a laptop.",
     intent: "Set up one contractor on one project for 90 days, with the equipment that project needs.",
     authority: "HR operations lets the assistant do these three steps, but not give administrator roles, and not order equipment above a set price.",
@@ -78,7 +78,7 @@ const cases: UseCase[] = [
   },
   {
     id: "agent-apis",
-    title: "AI systems using your business software",
+    title: "AI using your business software",
     scenario: "An AI system looks up orders for support tickets, and issues refunds through your business software.",
     intent: "Look up orders for open tickets. Issue refunds only as in the refunds example.",
     authority: "The AI system gets one permission for refunds, with limits and an end date. Looking up orders is a separate permission.",
@@ -93,23 +93,23 @@ export default function UseCasesPage() {
   return (
     <>
       <Hero
-        eyebrow="Use cases"
-        title="Where a person’s approval has to hold when an AI system acts."
+        eyebrow="Examples"
+        title="Examples of AI acting within the approval you gave."
         actions={
           <>
-            <a className="button button-primary" href="/how-it-works">How the check works</a>
-            <a className="button button-ghost" href="/contact">Talk about your task</a>
+            <a className="button button-primary" href="/how-it-works">How it works</a>
+            <a className="button button-ghost" href="/contact">Talk to us</a>
           </>
         }
       >
         <p>
-          Each example covers the same things: what happened, what the person meant, what they allowed, the limits, where the check happens, how the result is confirmed, and the record kept.
+          Each example shows what was wanted, what was allowed, the limits, where the check happens, how the result is confirmed, and the record kept.
         </p>
         <p>These are examples. Each organization sets its own limits, amounts and approval rules.</p>
       </Hero>
 
       <Section tone="soft" label="Jump to an example">
-        <SectionHeading eyebrow="Six examples" title="Pick the one closest to your work." />
+        <SectionHeading eyebrow="Six examples" title="Pick the one closest to yours." />
         <nav aria-label="Example index" className="usecase-jump">
           {cases.map((c) => (
             <a key={c.id} href={`#${c.id}`}>{c.title}</a>
@@ -129,11 +129,11 @@ export default function UseCasesPage() {
             </div>
             <dl className="usecase-facts">
               <div>
-                <dt>What the person meant</dt>
+                <dt>What you wanted</dt>
                 <dd>{c.intent}</dd>
               </div>
               <div>
-                <dt>What they allowed</dt>
+                <dt>What you allowed</dt>
                 <dd>{c.authority}</dd>
               </div>
               <div>
@@ -159,7 +159,7 @@ export default function UseCasesPage() {
 
       <CallToAction
         heading="Start with one task."
-        text="Pick the example closest to the work your AI systems do. We will walk through who approves it, the limits, and the record it would leave."
+        text="Pick the example closest to your work. We’ll walk through who approves it, the limits, and the record it would leave."
       />
     </>
   );

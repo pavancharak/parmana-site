@@ -4,65 +4,65 @@ import { docsUrl, githubUrl } from "../lib/site";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "Platform",
-  "What the Parmana platform does today: clear rules, approvals for one action, checks before anything runs, and records anyone can check, with limits stated.",
+  "Product",
+  "What Parmana does today: clear rules, one approval per action, checks before anything runs, and records anyone can check. Limits stated.",
   "/platform",
 );
 
 // Status labels are used consistently: only "Available" items are in the current build.
-const modules = [
+const features = [
   {
     title: "Clear rules",
     status: "Available",
-    text: "Write down what each action may do, up to what amount, and when a named person must approve it. Rules are dated, and a change needs one person to propose it and a different person to approve it.",
+    text: "Write down what each action can do, up to what amount, and who must approve it. Rule changes are dated, and one person proposes them while a different person approves them.",
   },
   {
-    title: "Limited permissions for AI systems",
+    title: "Limited permissions for AI",
     status: "Available, optional",
-    text: "Give one AI system one permission, with limits and an end date. Permissions are optional for each rule, and no sample rule requires one yet.",
+    text: "Give each AI system only the permissions it needs, with limits and an end date. You choose which rules use this.",
   },
   {
-    title: "Checking what was asked",
+    title: "Checks on each request",
     status: "Available",
-    text: "Each request is checked against its rule and the details supplied with it. An AI system cannot get an action allowed just by stating facts. Each check is recorded before the action runs.",
+    text: "Every request is checked against its rule and the details given with it. An AI can’t get an action allowed just by saying so. Each check is recorded before the action runs.",
   },
   {
-    title: "Checks before anything runs",
+    title: "Stopped if unclear",
     status: "Available",
-    text: "Rules are checked in a fixed order, and the first rule that applies decides. A request no rule covers is stopped. If something cannot be checked, it is stopped too.",
+    text: "If no rule covers a request, it is stopped. If something can’t be checked, it is stopped too.",
   },
   {
     title: "Approvals for one action",
     status: "Available",
-    text: "Where a rule needs sign-off, the action waits for a trusted person to approve it. The approval covers one action on one item, and can be used once.",
+    text: "Where a rule needs sign-off, the action waits for a trusted person. The approval covers one action on one item, and can be used once.",
   },
   {
     title: "Controlled release",
     status: "Available",
-    text: "Each approved action gets a single, time-limited go-ahead. Passwords for your business systems stay inside Parmana on the paths it supports. An operator can switch off new actions in an emergency. This is off unless it is turned on.",
+    text: "Each approved action gets a one-time go-ahead that expires. System passwords stay inside Parmana on the paths we support, so the AI never sees them. You can pause all new actions in an emergency.",
   },
   {
     title: "Records anyone can check",
     status: "Available",
-    text: "Records of decisions and actions can be checked with a public key, without relying on Parmana. A replay tool re-runs a recorded decision with the details it was made on.",
+    text: "Records of decisions and actions can be checked without relying on us. You can also re-check a past decision against the details it was made on.",
   },
 ];
 
 const notYet = [
   {
-    title: "AI systems that contact your software directly",
-    text: "Parmana checks only the actions that go through it. An AI system that contacts one of your systems directly is not checked yet.",
+    title: "AI that contacts your software directly",
+    text: "We check only actions that go through Parmana. An AI that contacts one of your systems directly isn’t checked yet.",
   },
   {
-    title: "One shared list of used approvals across several servers",
-    text: "The check that stops an approval being used twice works on one server. Across several servers, they need a shared list, which has to be set up.",
+    title: "Several servers at once",
+    text: "Stopping an approval from being used twice works on one server. Across several servers, it needs a shared list, which has to be set up.",
   },
   {
-    title: "Judging what an AI system writes",
-    text: "Parmana limits what an AI system can do. It does not read or judge the text the system produces.",
+    title: "Judging what an AI writes",
+    text: "Parmana limits what an AI can do. It doesn’t read or judge the text the AI produces.",
   },
   {
-    title: "Protection if the server itself is taken over",
+    title: "A taken-over server",
     text: "Anyone who gets into the server’s settings can still read the passwords for your business systems.",
   },
 ];
@@ -71,8 +71,8 @@ export default function PlatformPage() {
   return (
     <>
       <Hero
-        eyebrow="Platform"
-        title="What Parmana does, and what it does not yet do."
+        eyebrow="Product"
+        title="What Parmana does today, and what it doesn’t yet."
         actions={
           <>
             <a className="button button-primary" href="/contact">Talk to us</a>
@@ -84,14 +84,14 @@ export default function PlatformPage() {
         }
       >
         <p>
-          Clear rules, an approval for each action, a check before anything runs, and a record anyone can check. Each feature shows whether it is available today, and the gaps are listed, so you can plan around them.
+          Clear rules, one approval per action, a check before anything runs, and a record anyone can check. Each feature shows its status, and the gaps are listed, so you can plan around them.
         </p>
       </Hero>
 
       <Section tone="light" label="Features">
         <SectionHeading eyebrow="Features" title="Seven features, each with its status." />
-        <ol className="rule-list" aria-label="Platform features">
-          {modules.map((m) => (
+        <ol className="rule-list" aria-label="Product features">
+          {features.map((m) => (
             <li key={m.title}>
               <div>
                 <p className="rule-item-title">{m.title}</p>
@@ -110,10 +110,10 @@ export default function PlatformPage() {
           <div>
             <SectionHeading
               eyebrow="The record"
-              title="Each action leaves a record that names the approval behind it."
+              title="Each action leaves a record of the approval behind it."
               text={
                 <p>
-                  The record ties together the request, the rule that applied, the approval and the result reported back, so you can see that the approval matches the action that ran.
+                  The record ties together the request, the rule that applied, the approval and the result, so you can see the approval matched the action that ran.
                 </p>
               }
             />
@@ -125,10 +125,10 @@ export default function PlatformPage() {
       <Section tone="dark" label="For developers">
         <SectionHeading
           eyebrow="For developers"
-          title="Documentation, code and tools to connect your systems."
+          title="Guides and code to connect your systems."
           text={
             <p>
-              The platform comes with developer documentation, a library for common programming languages and a command-line tool. The code is open source under the Apache 2.0 license.
+              Our developer guide explains how to connect your systems. The code is open source under the Apache 2.0 license.
             </p>
           }
         />
@@ -146,9 +146,9 @@ export default function PlatformPage() {
 
       <Section tone="light" label="Not yet covered">
         <SectionHeading
-          eyebrow="Limits and gaps"
-          title="What the platform does not cover yet."
-          text="These are stated plainly, so you never assume a path is protected when it is not."
+          eyebrow="Not yet"
+          title="What isn’t covered yet."
+          text="We state these plainly, so you never assume a path is protected when it isn’t."
         />
         <ul className="rule-list">
           {notYet.map((n) => (
@@ -164,8 +164,8 @@ export default function PlatformPage() {
       </Section>
 
       <CallToAction
-        heading="Check your task against the platform, honestly."
-        text="Tell us which paths your AI systems use. We will show which ones pass through Parmana today, and which do not."
+        heading="Check your task against the product, honestly."
+        text="Tell us which paths your AI uses. We’ll show which ones go through Parmana today, and which don’t."
       />
     </>
   );
