@@ -26,10 +26,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "human intent",
+    "human authority",
+    "enforced approval",
     "delegated authority",
     "AI agent authority",
-    "intent enforcement",
+    "pre-execution enforcement",
     "execution evidence",
     "autonomous business systems",
   ],

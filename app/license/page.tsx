@@ -24,7 +24,7 @@ export default function LicensePage() {
     <>
       <Hero eyebrow="License" title="Parmana is licensed under the Apache 2.0 license.">
         <p>
-          Read the license before you use, change or share Parmana. The license text is the legal document that applies. The summary below is a plain guide to it.
+          Parmana is open source. Read the license before you use, change or share it. The license text is the legal document that applies, and the summary below is a plain guide to it.
         </p>
       </Hero>
 
@@ -40,7 +40,7 @@ export default function LicensePage() {
             </p>
           </div>
           <p className="license-statement">
-            The Parmana code is made available under the Apache License, Version 2.0. The license text sets out the permissions, conditions and limits that apply.
+            The Parmana code is available under the Apache License, Version 2.0, which sets out the permissions, conditions and limits that apply.
           </p>
         </div>
       </Section>

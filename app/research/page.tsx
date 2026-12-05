@@ -5,11 +5,12 @@ import { bookingUrl, substackSurveyUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "Research",
-  "Parmana Systems research on delegated authority, verifiable execution and intent preservation, with each paper’s publication status stated.",
+  "Parmana Systems research on enforcing human authority over AI agents, verifiable execution and intent preservation, with each paper’s publication status stated.",
   "/research",
 );
 
-// Papers are reproduced exactly as they were published on the previous site, including their status labels.
+// Papers are reproduced exactly as they were published, including their status labels and titles.
+// The published titles must stay as they are, because the thumbnails show them.
 const papers = [
   {
     title: "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
@@ -44,8 +45,6 @@ const papers = [
       "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
   },
 ];
-
-// Research themes. None of these is presented as a finished result.
 const themes = [
   {
     title: "From delegated authority to verifiable execution",
@@ -70,8 +69,8 @@ const themes = [
 ];
 
 const meaning = [
-  "Being able to do something is not the same as being allowed to do it. Write the limit down.",
-  "Check each important action against the limit before it happens, not only after.",
+  "Human approval should bind to one action. A grant that is not enforced proves little.",
+  "Check each important action against its grant before it runs, not only afterwards.",
   "Keep a record that someone outside the system can check.",
 ];
 
@@ -87,7 +86,7 @@ export default function ResearchPage() {
     <>
       <Hero
         eyebrow="Research"
-        title="How can a business set clear limits for AI and check what it does?"
+        title="How can human authority be enforced when AI agents act?"
         actions={
           <>
             <a className="button button-primary" href="#papers">Read the papers</a>
@@ -96,7 +95,7 @@ export default function ResearchPage() {
         }
       >
         <p>
-          Parmana Systems writes papers on how a business can set limits for AI, check each action before it happens and keep records others can review. Some are drafts. They are shared to invite discussion, not as settled findings.
+          Parmana Systems writes on how a business can enforce human authority over AI agents: writing limits down, binding each approval to one action, checking it before release, and keeping records others can review. Some pieces are drafts, shared to invite discussion rather than as settled findings.
         </p>
       </Hero>
 

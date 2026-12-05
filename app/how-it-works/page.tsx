@@ -1,64 +1,44 @@
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
-import { ArchitectureDiagram, LifecycleFlow } from "../components/Diagrams";
+import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "How it works",
-  "The full lifecycle from human intent to evidence, and exactly where Parmana operates and what it controls.",
+  "How Parmana enforces human authority from written rules through a single-use grant to a signed record of what ran.",
   "/how-it-works",
 );
 
 const lifecycle = [
-  { label: "Human intent", text: "A person decides what should happen and why." },
-  { label: "Authority", text: "The business records who may decide, and what they may delegate." },
-  { label: "Constraints", text: "Limits, amounts, windows and conditions are written down." },
-  { label: "Approval", text: "Where the policy requires one, a named approver signs for this exact action." },
-  { label: "Enforcement", text: "Parmana checks the request against the policy and the approval before it runs." },
-  { label: "Execution", text: "Only the approved action is released, once, to the connected system." },
-  { label: "Evidence", text: "Signed records of the decision and the reported result are kept for later checks." },
+  { label: "Authority", text: "The business writes who may grant what, and up to what limit." },
+  { label: "Request", text: "An agent or system proposes an action with its parameters." },
+  { label: "Policy check", text: "Rules are applied to the request. No matching rule means refusal." },
+  { label: "Grant", text: "If a rule needs a person, a named approver grants access for this action." },
+  { label: "Enforcement", text: "Before release, the action is compared with the grant. Any difference is refused." },
+  { label: "Release", text: "Only the approved action is released, once, through the gateway." },
+  { label: "Evidence", text: "A signed record of the decision and the release is kept for independent checking." },
 ];
 
 const steps = [
   {
-    title: "The caller asks",
-    text: "An AI agent, application or service sends a request in one fixed format. The request names the business it acts for, the action and the resource.",
+    title: "Write the authority",
+    text: "Each rule names the action, what it may do, the amount or scope it allows, and which person or role may grant it. Rules are versioned, so a change is visible.",
   },
   {
-    title: "The policy is evaluated",
-    text: "Parmana applies the business’s versioned rules. Rules are checked in order, and the first matching rule decides. If no rule matches, the action is refused.",
+    title: "Check each request against the rules",
+    text: "Every proposed action is evaluated against the rules on every call. If no rule matches, the action is refused. An agent’s own statement is not treated as a business fact.",
   },
   {
-    title: "A person approves, where required",
-    text: "If the rule needs a person, the request waits for a signed approval from a trusted approver. That approval covers one action and one resource, and can be used once.",
+    title: "Bind the grant to the action",
+    text: "A rule that needs a person waits for a signed grant from a trusted approver. The grant covers one action on one resource, and is usable once.",
   },
   {
-    title: "The release is authorized",
-    text: "An approved request receives a signed authorization that is single-use and valid only for a short window.",
+    title: "Enforce at release",
+    text: "Immediately before execution, the gateway compares the action with the grant. Changed amounts, accounts or resources are refused and must be granted again.",
   },
   {
-    title: "The connector releases the action",
-    text: "On supported paths, the connector holds the credentials and releases only the approved action. The calling agent never receives those credentials.",
+    title: "Record and verify",
+    text: "The decision and the release are written as signed records. Anyone can verify them offline, using the public key they choose to trust.",
   },
-  {
-    title: "The records are kept",
-    text: "The decision and the release are saved as signed records. Anyone with the published public key can check them without using Parmana’s running system.",
-  },
-];
-
-const inScope = [
-  "Actions that leave through the Parmana gateway and reach a connected system.",
-  "Checking each request against the policy and approvals the business has defined.",
-  "Refusing anything that no rule allows, and anything that waits for an approval that has not been given.",
-  "Holding connector credentials away from the calling agent, on supported paths.",
-  "Producing signed records of decisions and releases that can be verified offline.",
-];
-
-const outOfScope = [
-  "Actions that reach a business system directly, without passing the gateway. These are not checked yet.",
-  "The content of what a model writes or says. Parmana limits what an agent can do, not what it says.",
-  "Who a person is outside the approval itself. Identity and access management still matter.",
-  "Code running on the same host that can read the server’s configuration can still reach connector credentials.",
-  "Whether the business’s rules were wise or lawful. Parmana enforces the rules that were written.",
 ];
 
 export default function HowItWorksPage() {
@@ -66,38 +46,23 @@ export default function HowItWorksPage() {
     <>
       <Hero
         eyebrow="How it works"
-        title="From a human decision to verifiable execution."
-        actions={
-          <>
-            <a className="button button-primary" href="/platform">See the platform capabilities</a>
-            <a className="button button-ghost" href="/use-cases">See the use cases</a>
-          </>
-        }
+        title="From written authority to a record anyone can check."
       >
         <p>
-          Human intent moves through authority, constraints and approval. Parmana enforces the approved action before it executes, then records evidence of what happened.
+          Parmana sits between the caller and the systems it acts on. It does not decide what an agent should do. It decides whether the agent was allowed to do it, and records that decision.
         </p>
       </Hero>
 
       <Section tone="light" label="The lifecycle">
-        <SectionHeading
-          eyebrow="The lifecycle"
-          title="Seven stages, one chain."
-          text="Each stage hands the next one a fixed, checkable input. The chain breaks if a stage is missing, so nothing runs by default."
-        />
         <LifecycleFlow
           steps={lifecycle}
-          highlight={[4, 5]}
-          caption="Parmana enforces at the enforcement and execution stages. Authority, constraints and approval are the inputs it checks against."
+          highlight={[3, 5]}
+          caption="Highlighted: the grant is bound to one action, and enforcement happens immediately before release."
         />
       </Section>
 
-      <Section tone="soft" label="Step by step">
-        <SectionHeading
-          eyebrow="Step by step"
-          title="What happens to one request."
-          text="The same steps apply to refunds, payments, record changes and workflow steps."
-        />
+      <Section tone="soft" label="The five steps">
+        <SectionHeading eyebrow="In detail" title="What each step does, and what it refuses." />
         <ol className="steps-ordered">
           {steps.map((s) => (
             <li key={s.title}>
@@ -108,45 +73,17 @@ export default function HowItWorksPage() {
         </ol>
       </Section>
 
-      <Section tone="light" label="Architecture">
+      <Section tone="light" label="Where it sits">
         <SectionHeading
-          eyebrow="Where Parmana operates"
-          title="In front of the systems it is connected to."
-          text={
-            <p>
-              Parmana is not an AI model and does not decide what an agent should do. It decides whether a requested action was allowed, and it records that decision.
-            </p>
-          }
+          eyebrow="Scope"
+          title="In front of the actions an agent takes, not around them."
+          text="Parmana is not an AI model or an agent. It does not replace identity and access management, AI security or AI governance. It sits after them, in front of the actions the agent performs."
         />
-        <ArchitectureDiagram />
-      </Section>
-
-      <Section tone="dark" label="Scope and limits">
-        <div className="grid-2">
-          <div>
-            <p className="eyebrow eyebrow-light">What Parmana controls</p>
-            <h2 className="h3">Actions routed through the gateway</h2>
-            <ul className="checklist" style={{ marginTop: "var(--space-5)" }}>
-              {inScope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow eyebrow-light">What it does not control</p>
-            <h2 className="h3">Limits you should plan around</h2>
-            <ul className="checklist" style={{ marginTop: "var(--space-5)" }}>
-              {outOfScope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </Section>
 
       <CallToAction
-        heading="Map your workflow onto these stages."
-        text="We will go through one workflow step by step: who delegates, what is checked, where the approval sits and what the record would show."
+        heading="See one workflow through all five steps."
+        text="Bring a workflow where an agent would act. We will show where the rules, the grant and the enforcement point would sit."
       />
     </>
   );

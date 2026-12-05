@@ -3,75 +3,45 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "The problem",
-  "Why delegated actions drift from human intent, and why approval records alone do not prove what executed.",
+  "Why human approval alone does not keep AI agents within the authority a business granted.",
   "/problem",
 );
 
 const failures = [
   {
     n: "01",
-    title: "Context loss",
-    text: "The reasons and limits behind a decision stop travelling with the request.",
+    title: "Approval without authority",
+    text: "The person who approved did not hold the power to grant that action, or granted more than their limit.",
     example:
-      "A manager approves a refund after reading that the order arrived damaged and that photos are on file. The agent receives only “refund order 1842”. The reason, the photos and the limit do not come with it.",
+      "An employee approved up to ₹50,000 clicks Approve on a ₹1 lakh payment. The approval looks valid in the record. It is not.",
   },
   {
     n: "02",
-    title: "Intent drift",
-    text: "The action changes meaning as it moves from a person to a process to a system.",
+    title: "Grant not bound to the action",
+    text: "The approval names a general purpose, not the amount, account or conditions it covers.",
     example:
-      "Finance approves paying an invoice once the goods are received. The condition lives in an email. The payment runs on the due date, before the goods arrive.",
+      "A ticket says “approved by Head of Operations”. It names no amount and no account. The same approval is reused for a second refund.",
   },
   {
     n: "03",
-    title: "Ambiguous delegation",
-    text: "A broad instruction is handed to an agent, and nobody defines its edges.",
+    title: "Change after approval",
+    text: "The request changes between approval and execution, and nothing checks it again.",
     example:
-      "“Handle billing issues for enterprise accounts” is given to an AI agent. Nobody has said whether that covers credits, plan changes or account closure.",
+      "A supplier payment is approved for one bank account. Before it runs, the beneficiary is changed. The payment goes to the new account.",
   },
   {
     n: "04",
-    title: "Approval without enforcement",
-    text: "An approval is recorded, but nothing checks the action against it when it runs.",
+    title: "Context lost in delegation",
+    text: "The reasons and limits behind a decision stop travelling with the request.",
     example:
-      "A ticket says “approved by Head of Operations”. It names no amount and no account. The same approval is then reused for a second refund.",
+      "A manager approves a refund because the order arrived damaged and photos are on file. The agent receives only “refund order 1842”.",
   },
   {
     n: "05",
-    title: "Execution mismatch",
-    text: "The executed action differs from the approved action, and the system does not notice.",
+    title: "A record that proves little",
+    text: "The log shows an approval happened. It cannot show that what ran matched it.",
     example:
-      "The approval covers a vendor’s bank change after a verified callback. The change is applied to a different vendor record with a similar name.",
-  },
-  {
-    n: "06",
-    title: "Missing evidence",
-    text: "Logs show that something ran, but not which approval it came from.",
-    example:
-      "Six weeks later an auditor asks who approved a $48,000 credit. The chat says “ok”, the system log shows the credit ran, and nothing links the two.",
-  },
-];
-
-const controls = [
-  {
-    name: "Access controls",
-    answers: "Can this agent reach this system?",
-    stops: "They decide whether an agent can enter a system. They do not decide whether a particular payment, refund or change is allowed.",
-  },
-  {
-    name: "Written instructions",
-    answers: "Did we tell the agent what to do?",
-    stops: "The agent has to follow them. They cannot stop an action, and they do not show that the rules were checked.",
-  },
-  {
-    name: "Logs and monitoring",
-    answers: "What did the system report?",
-    stops: "They record what happened, often from the agent’s own account, and usually after the action has run.",
-  },
-  {
-    name: "Manual approval by email or ticket",
-    answers: "Did someone say yes?",
-    stops: "An approval is not tied to the exact request it covered. It can be reused, forgotten or given without checking the details.",
+      "The audit trail says “approved”. Nothing in it says the released refund was ₹4,00,000 to a new account.",
   },
 ];
 
@@ -80,85 +50,60 @@ export default function ProblemPage() {
     <>
       <Hero
         eyebrow="The problem"
-        title="Approval is not the same as the action it authorized."
-        actions={
-          <>
-            <a className="button button-primary" href="/how-it-works">See how Parmana closes the gap</a>
-            <a className="button button-ghost" href="/platform">Explore the platform</a>
-          </>
-        }
+        title="Approval tells you someone said yes. It does not tell you what ran."
       >
         <p>
-          When a decision moves between people, AI agents, APIs and business applications, its original context can disappear. The system may then run something that looks approved but no longer reflects what the person intended.
+          AI agents now issue refunds, pay suppliers and change business records. Most businesses answer the risk with a person in the loop. That helps only if the person had the authority, the approval covers this exact action, and the system refuses anything that differs when it runs.
         </p>
       </Hero>
 
-      <Section tone="light" label="Six ways delegated action drifts">
+      <Section tone="light" label="Five failure modes">
         <SectionHeading
-          eyebrow="How the gap opens"
-          title="Six places where intent goes missing."
-          text="Each one is ordinary. Together they leave a business unable to show that its systems acted within its authority."
+          eyebrow="Failure modes"
+          title="Five ways a human approval still allows the wrong action."
+          text="Each one passes a simple approval check. Each one is an enforcement problem."
         />
-        <div>
+        <ol className="rule-list" aria-label="Five failure modes">
           {failures.map((f) => (
-            <article key={f.n} className="scenario">
-              <p className="scenario-number">{f.n}</p>
-              <div>
-                <p className="h3">{f.title}</p>
-                <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{f.text}</p>
-              </div>
-              <div className="scenario-example">
-                <strong>Business example</strong>
-                {f.example}
-              </div>
-            </article>
+            <li key={f.n}>
+              <p className="rule-item-title">
+                <span className="visually-hidden">{f.n}. </span>
+                {f.title}
+              </p>
+              <p className="rule-item-text">{f.text}</p>
+              <p className="body-text" style={{ marginTop: "var(--space-2)" }}>
+                <em>Example:</em> {f.example}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
-      <Section tone="dark" label="Why approval alone is not enough">
+      <Section tone="soft" label="What is missing">
         <SectionHeading
-          eyebrow="Approval enforcement versus intent enforcement"
-          title="Approval enforcement asks whether someone said yes. Intent enforcement asks whether the action that ran was the one approved."
+          eyebrow="What is missing"
+          title="Authority that holds at the moment of execution."
+          text="Businesses need three things a confirmation screen cannot provide."
         />
-        <ul className="checklist">
-          <li>Approval enforcement: did someone approve something?</li>
-          <li>Intent enforcement: did the right person approve the right action, for the right reason, under the right constraints, and was that exact action executed?</li>
-          <li>Rationale and constraints must stay attached to the approval, or the approval cannot be checked against what runs.</li>
-        </ul>
-      </Section>
-
-      <Section tone="light" label="What existing controls do">
-        <SectionHeading
-          eyebrow="Existing controls"
-          title="Access, instructions, logs and approvals each answer a different question."
-          text="None of them answers whether this exact action was allowed before it happened. Parmana adds that check. It does not replace these controls."
-        />
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th scope="col">Control</th>
-                <th scope="col">The question it answers</th>
-                <th scope="col">Where it stops</th>
-              </tr>
-            </thead>
-            <tbody>
-              {controls.map((c) => (
-                <tr key={c.name}>
-                  <th scope="row">{c.name}</th>
-                  <td>{c.answers}</td>
-                  <td>{c.stops}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid-3">
+          <div className="card">
+            <p className="h3">Written authority</p>
+            <p className="body-text">Which person or role may grant which action, up to what limit, written down and versioned.</p>
+          </div>
+          <div className="card">
+            <p className="h3">A grant bound to the action</p>
+            <p className="body-text">The approval covers one action on one resource, and is usable once.</p>
+          </div>
+          <div className="card">
+            <p className="h3">Enforcement at execution</p>
+            <p className="body-text">The system checks the action that is about to run, and refuses anything that differs from the grant.</p>
+          </div>
         </div>
       </Section>
 
       <CallToAction
-        heading="See where the gap sits in your organization."
-        text="Bring one workflow where an agent acts. We will show where your existing controls stop and what a check against your approvals would add."
+        heading="Ask one question before the next agent action goes live."
+        text="If the approved action differs from the one that runs, what in your system would catch it? Bring that workflow and we will walk through it."
       />
     </>
   );

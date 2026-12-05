@@ -4,9 +4,9 @@ The site is a Next.js 15 App Router application for Parmana Systems.
 
 ## Positioning
 
-**Independent evidence that AI followed your policies.**
+**We ensure human authority is enforceable in AI systems.**
 
-Parmana independently verifies whether AI agents acted within the authority your business defined, and binds that decision to tamper-evident evidence of what actually executed.
+Human approval is only meaningful when the system enforces it. Parmana checks each action an AI agent takes against the grant behind it, refuses anything that differs, and binds the decision to tamper-evident evidence of what actually executed.
 
 The website serves two audiences with intentionally different language and depth:
 

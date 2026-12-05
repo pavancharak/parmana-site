@@ -145,8 +145,8 @@ export function ApprovalRecordMockup() {
         <dl className="mock-body">
           <div><dt>Action</dt><dd>Refund</dd></div>
           <div><dt>Resource</dt><dd>Order 1842</dd></div>
-          <div><dt>Requested amount</dt><dd>$500.00</dd></div>
-          <div><dt>Limit in policy</dt><dd>Up to $500.00, original payment method</dd></div>
+          <div><dt>Requested amount</dt><dd>₹40,000</dd></div>
+          <div><dt>Limit in policy</dt><dd>Up to ₹40,000, original payment method</dd></div>
           <div><dt>Approver</dt><dd>Named support lead, signature pending</dd></div>
           <div><dt>Result after release</dt><dd>Reported by the connector, linked to this record</dd></div>
         </dl>

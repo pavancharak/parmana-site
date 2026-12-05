@@ -3,7 +3,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Use cases",
-  "Six delegated-action use cases: refunds, payments, vendor payments, customer account operations, enterprise workflows and agent access to business APIs.",
+  "Six delegated-action use cases showing where Parmana enforces human authority: refunds, payments, vendor bank changes, customer accounts, enterprise workflows and agent API access.",
   "/use-cases",
 );
 
@@ -19,15 +19,16 @@ type UseCase = {
   evidence: string;
 };
 
+// Illustrative cases. Each organization sets its own limits, amounts and approval rules.
 const cases: UseCase[] = [
   {
     id: "refunds",
     title: "AI initiated refunds",
     scenario: "A support agent receives a request about a delayed order and proposes a refund.",
     intent: "Compensate the customer for the confirmed delay, to the original payment method.",
-    authority: "Support leads delegate refunds up to $150 to the support agent. Larger refunds stay with a person.",
-    constraints: "The order is marked delayed. The amount is at most $150. Only the original payment method. One refund per order.",
-    enforcement: "Before the payment connector receives the refund. A refund above $150 waits for a signed approval from the support lead, for that refund only.",
+    authority: "Support leads delegate refunds up to ₹12,000 to the support agent. Larger refunds stay with a person.",
+    constraints: "The order is marked delayed. The amount is at most ₹12,000. Only the original payment method. One refund per order.",
+    enforcement: "Before the payment connector receives the refund. A refund above ₹12,000 waits for a signed approval from the support lead, for that refund only.",
     verification: "The refund that runs matches the approved order, amount and method. A mismatch is refused, not corrected.",
     evidence: "A decision record, an approval record where one was needed, and a release record linked to the request.",
   },
@@ -36,8 +37,8 @@ const cases: UseCase[] = [
     title: "AI initiated payments",
     scenario: "A finance agent prepares a payment to a supplier to settle invoice INV-2291.",
     intent: "Pay the invoice in full, once the goods have been received.",
-    authority: "The finance controller delegates payments to approved suppliers, up to $10,000 per invoice.",
-    constraints: "The supplier is on the approved list. The invoice is matched to a goods receipt. The amount is at most $10,000. The payment date is after receipt.",
+    authority: "The finance controller delegates payments to approved suppliers, up to ₹8,00,000 per invoice.",
+    constraints: "The supplier is on the approved list. The invoice is matched to a goods receipt. The amount is at most ₹8,00,000. The payment date is after receipt.",
     enforcement: "Before the payment connector releases the payment. A payment to a bank account not on the supplier record is refused until a signed approval covers that change.",
     verification: "Payee, amount and account in the release match the approved invoice and the approved supplier record.",
     evidence: "The decision record with the rule used, the approval where needed, and the release record with the result the connector reported.",
@@ -58,9 +59,9 @@ const cases: UseCase[] = [
     title: "Customer account operations",
     scenario: "A support agent helps a customer who has lost access to their account after a verified identity check.",
     intent: "Restore access for the verified customer, without changing anything else on the account.",
-    authority: "The support team may update contact details after identity is verified. Credits above $50 need a team lead.",
+    authority: "The support team may update contact details after identity is verified. Credits above ₹4,000 need a team lead.",
     constraints: "The identity-verified flag is set. Only the email address and phone number may change. Payment methods and plan are out of scope.",
-    enforcement: "On each field change. A change to a field outside the allowlist is refused, and a credit above $50 waits for the team lead.",
+    enforcement: "On each field change. A change to a field outside the allowlist is refused, and a credit above ₹4,000 waits for the team lead.",
     verification: "The record changed only in the approved fields, and the new values match the request.",
     evidence: "A decision record for each change, with the verification flag used and the approver for any credit.",
   },
@@ -70,8 +71,8 @@ const cases: UseCase[] = [
     scenario: "An operations agent onboards a contractor: create an account, grant project access and order a laptop.",
     intent: "Onboard one contractor to one project for 90 days, with the equipment needed for that project.",
     authority: "HR operations delegates the three steps, but not admin roles, and not equipment above a set price.",
-    constraints: "Access expires at day 90. Equipment is at most $1,500. No administrator role may be granted.",
-    enforcement: "At each step. An admin role grant is refused whatever the workflow says, and an equipment order above $1,500 waits for approval.",
+    constraints: "Access expires at day 90. Equipment is at most ₹1,20,000. No administrator role may be granted.",
+    enforcement: "At each step. An admin role grant is refused whatever the workflow says, and an equipment order above ₹1,20,000 waits for approval.",
     verification: "Each step’s release matches the approved step: the same contractor, project, expiry and price.",
     evidence: "One decision record and one release record per step, each traceable to the same onboarding request.",
   },
@@ -93,16 +94,16 @@ export default function UseCasesPage() {
     <>
       <Hero
         eyebrow="Use cases"
-        title="Delegated action, checked before it runs."
+        title="Where human authority has to hold at the moment an agent acts."
         actions={
           <>
-            <a className="button button-primary" href="/how-it-works">How the check works</a>
+            <a className="button button-primary" href="/how-it-works">How enforcement works</a>
             <a className="button button-ghost" href="/contact">Discuss your workflow</a>
           </>
         }
       >
         <p>
-          Each example follows the same structure: the scenario, the human intent, the authority that was delegated, the constraints, where Parmana enforces, how the execution is verified and what evidence is produced.
+          Each case follows one structure: the scenario, the human intent, the authority delegated, the constraints, the point where Parmana enforces, how the release is verified, and the evidence produced.
         </p>
         <p>These are illustrative examples. Each organization sets its own limits, amounts and approval rules.</p>
       </Hero>

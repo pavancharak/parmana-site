@@ -5,39 +5,39 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Platform",
-  "Parmana Systems platform capabilities for authority, delegation, intent evaluation, enforcement, evidence and verification, with status and limits stated.",
+  "Parmana Systems platform for enforcing human authority: written rules, single-use grants, enforcement at the gateway and verifiable evidence, with status and limits stated.",
   "/platform",
 );
 
 // Status labels are used consistently: only "Available" items are in the current build.
 const modules = [
   {
-    title: "Authority management",
+    title: "Authority rules",
     status: "Available",
-    text: "Write the rules that say what each action may do, up to what amount, and when a named person must approve it. Rules are versioned, and a change needs a proposer and a different approver.",
+    text: "Write the rules that say what each action may do, up to what amount, and when a named person must grant it. Rules are versioned, and a change needs a proposer and a different approver.",
   },
   {
-    title: "Delegation",
+    title: "Per-agent grants",
     status: "Available, opt-in",
     text: "Grant one named agent one capability, with optional limits and an expiry. Grants are optional per policy, and no shipped policy requires one yet.",
   },
   {
     title: "Intent evaluation",
     status: "Available",
-    text: "Each request is evaluated against its policy and the facts supplied with it. An agent cannot authorize an action just by declaring facts; declared facts are not treated as business facts. Intents are recorded as signed evidence before release.",
+    text: "Each request is evaluated against its policy and the facts supplied with it. An agent cannot authorize an action just by declaring facts. Intents are recorded as signed evidence before release.",
   },
   {
-    title: "Policy enforcement",
+    title: "Enforcement at the gateway",
     status: "Available",
     text: "Rules are evaluated in a fixed order, and the first match decides. A request with no matching rule is refused, and anything that cannot be checked fails closed.",
   },
   {
-    title: "Human approval",
+    title: "Single-use human grants",
     status: "Available",
-    text: "Where a policy requires sign-off, the action waits for a signed approval from a trusted approver. The approval covers one action and one resource, and can be used once.",
+    text: "Where a policy requires sign-off, the action waits for a signed grant from a trusted approver. The grant covers one action and one resource, and can be used once.",
   },
   {
-    title: "Execution control",
+    title: "Release control",
     status: "Available",
     text: "Each approved request gets a signed, single-use, time-limited authorization. Connector credentials stay inside the gateway on supported paths. An operator can stop new execution with a kill switch, which is off unless enabled.",
   },
@@ -72,7 +72,7 @@ export default function PlatformPage() {
     <>
       <Hero
         eyebrow="Platform"
-        title="The platform that connects authority to execution."
+        title="The platform that enforces human authority at the point of action."
         actions={
           <>
             <a className="button button-primary" href="/contact">Contact Parmana Systems</a>
@@ -84,21 +84,18 @@ export default function PlatformPage() {
         }
       >
         <p>
-          Each capability below is labelled with its status. Parmana describes what the current build does and what it does not yet cover, so you can plan around it.
+          Written authority, a grant bound to one action, enforcement before release and signed evidence. Each capability is labelled with its status, and the gaps are stated, so you can plan around what the current build does.
         </p>
       </Hero>
 
       <Section tone="light" label="Capabilities">
-        <SectionHeading
-          eyebrow="Capabilities"
-          title="Seven capabilities, each with its status."
-        />
+        <SectionHeading eyebrow="Capabilities" title="Seven capabilities, each with its status." />
         <ol className="rule-list" aria-label="Platform capabilities">
           {modules.map((m) => (
             <li key={m.title}>
               <div>
                 <p className="rule-item-title">{m.title}</p>
-                <span className={m.status === "Available" ? "tag" : "tag tag-muted"} style={{ marginTop: "var(--space-3)" }}>
+                <span className={m.status.startsWith("Available") ? "tag" : "tag tag-muted"} style={{ marginTop: "var(--space-3)" }}>
                   {m.status}
                 </span>
               </div>
@@ -112,11 +109,11 @@ export default function PlatformPage() {
         <div className="grid-2" style={{ alignItems: "center" }}>
           <div>
             <SectionHeading
-              eyebrow="Interface"
-              title="Each action leaves a record that names the approval behind it."
+              eyebrow="Evidence"
+              title="Each action leaves a record that names the grant behind it."
               text={
                 <p>
-                  The record ties the request, the policy decision, the approval and the reported result together, so an approval can be shown to match the action that ran.
+                  The record ties the request, the policy decision, the approval and the reported result together, so the grant can be shown to match the action that ran.
                 </p>
               }
             />
