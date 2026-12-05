@@ -1,69 +1,97 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { positioning } from "./lib/positioning";
+import { githubUrl, siteName, siteUrl } from "./lib/site";
 
-const siteName = "Parmana";
-const tagline = "AI can act. You decide what it's allowed to do.";
-const description =
-  "Parmana lets businesses set limits for what AI can do, checks each action against those limits and keeps a record of what happened.";
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://parmanasystems.com"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `Parmana | ${tagline}`,
-    template: "%s | Parmana",
+    default: `${siteName} | ${positioning.tagline}`,
+    template: `%s | ${siteName}`,
   },
-  description,
+  description: positioning.summary,
+  applicationName: siteName,
   manifest: "/site.webmanifest",
   icons: {
+    icon: "/icon.svg",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "AI business rules",
-    "AI limits",
-    "AI approvals",
-    "records others can check",
-    "records of what AI did",
+    "human intent",
+    "delegated authority",
+    "AI agent authority",
+    "intent enforcement",
+    "execution evidence",
+    "autonomous business systems",
   ],
+  authors: [{ name: siteName }],
   robots: { index: true, follow: true },
   openGraph: {
     siteName,
     type: "website",
-    title: `Parmana | ${tagline}`,
-    description,
+    title: `${siteName} | ${positioning.tagline}`,
+    description: positioning.summary,
+    url: siteUrl,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `Parmana | ${tagline}`,
-    description,
+    title: `${siteName} | ${positioning.tagline}`,
+    description: positioning.summary,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0E1116",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteName,
+  url: siteUrl,
+  logo: `${siteUrl}/logo-mark.svg`,
+  description: positioning.summary,
+  sameAs: [githubUrl],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl,
+  description: positioning.summary,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        />
-      </head>
-      <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: siteName,
-              url: "https://parmanasystems.com",
-              slogan: tagline,
-              description,
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+      </head>
+      <body className={inter.className}>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

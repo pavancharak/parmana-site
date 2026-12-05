@@ -1,32 +1,31 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { MobileNav } from "./MobileNav";
 import { positioning } from "../lib/positioning";
-
-export const booking = "https://cal.com/pavan-charak/";
-export const docs = "https://docs.parmanasystems.com";
-export const github = "https://github.com/pavancharak";
-
-const navItems = [
-  { href: "/business", label: "For business" },
-  { href: "/engineering", label: "For engineers" },
-  { href: "/architecture", label: "How it works" },
-  { href: "/use-cases", label: "Examples" },
-  { href: "/research", label: "Research" },
-];
+import { bookingUrl, externalLinks, footerGroups, primaryNav, siteName } from "../lib/site";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="wordmark" href="/" aria-label="Parmana home">
-          <img src="/logo-mark.svg" alt="" width={30} height={30} />
-          <span>parmana</span>
-        </a>
+        <Link className="wordmark" href="/" aria-label={`${siteName} home`}>
+          <Image src="/logo-mark.svg" alt="" width={28} height={28} unoptimized />
+          <span>{siteName}</span>
+        </Link>
         <nav className="site-nav" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
-          ))}
-          <a className="button button-small" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
+          <ul>
+            {primaryNav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
         </nav>
+        <div className="header-actions">
+          <a className="button button-primary button-small" href="/contact">Contact</a>
+          <MobileNav items={primaryNav} bookingHref={bookingUrl} />
+        </div>
       </div>
     </header>
   );
@@ -38,69 +37,150 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footer-main">
           <div className="footer-brand">
-            <a className="wordmark" href="/">
-              <img src="/logo-mark.svg" alt="" width={28} height={28} />
-              <span>parmana</span>
-            </a>
+            <Link className="wordmark" href="/" aria-label={`${siteName} home`}>
+              <Image src="/logo-mark.svg" alt="" width={28} height={28} unoptimized />
+              <span>{siteName}</span>
+            </Link>
             <p>{positioning.footer}</p>
+            <p className="footer-principle">{positioning.principle}</p>
           </div>
-          <div className="footer-links">
-            <div><strong>Explore</strong><a href="/business">For business</a><a href="/engineering">For engineers</a><a href="/architecture">How it works</a><a href="/use-cases">Examples</a><a href="/authority">What an authority layer is</a><a href="/problems">The problem</a></div>
-            <div><strong>Company</strong><a href="/research">Research</a><a href="/team">Team</a><a href="/vision">Vision</a><a href="/license">License</a></div>
-            <div><strong>Developers</strong><a href={docs} target="_blank" rel="noopener noreferrer">Developer guide ↗</a><a href={github} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a><a href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a></div>
-          </div>
+          <nav className="footer-links" aria-label="Footer navigation">
+            {footerGroups.map((group) => (
+              <div key={group.title}>
+                <p className="footer-heading">{group.title}</p>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <p className="footer-heading">Resources</p>
+              <ul>
+                {externalLinks.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label} <span aria-hidden="true">↗</span>
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                    Book a call <span aria-hidden="true">↗</span>
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Parmana. Apache 2.0.</span>
-          <span>Prototype stage.</span>
+          <span>© {new Date().getFullYear()} {siteName}. Licensed under Apache 2.0.</span>
+          <span>Early stage. Read the limits before you rely on any control.</span>
         </div>
       </div>
     </footer>
   );
 }
 
-export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
+export function Hero({
+  eyebrow,
+  title,
+  children,
+  actions,
+  tone = "light",
+}: {
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
+  actions?: ReactNode;
+  tone?: "light" | "dark";
+}) {
   return (
-    <section className="page-intro">
-      <div className="wrap narrow">
+    <section className={`hero hero-${tone}`}>
+      <div className="wrap hero-inner">
         <p className="eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-        <div className="page-lede">{children}</div>
+        <h1 className="display">{title}</h1>
+        {children ? <div className="lede">{children}</div> : null}
+        {actions ? <div className="cta-row">{actions}</div> : null}
       </div>
     </section>
+  );
+}
+
+export function Section({
+  id,
+  tone = "light",
+  children,
+  label,
+}: {
+  id?: string;
+  tone?: "light" | "soft" | "dark";
+  children: ReactNode;
+  label?: string;
+}) {
+  return (
+    <section id={id} className={`section section-${tone}`} aria-label={label}>
+      <div className="wrap">{children}</div>
+    </section>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  text,
+  id,
+  align = "start",
+}: {
+  eyebrow?: string;
+  title: string;
+  text?: ReactNode;
+  id?: string;
+  align?: "start" | "center";
+}) {
+  return (
+    <div className={`section-heading section-heading-${align}`}>
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+      <h2 id={id} className="h2">{title}</h2>
+      {text ? <div className="section-copy">{text}</div> : null}
+    </div>
   );
 }
 
 export function CallToAction({
   heading,
   text,
-  secondary = { href: docs, label: "Read the developer guide ↗" },
+  primary = { href: "/contact", label: "Contact Parmana Systems" },
+  secondary = { href: bookingUrl, label: "Book a call", external: true },
 }: {
   heading: string;
   text: string;
-  secondary?: { href: string; label: string };
+  primary?: { href: string; label: string };
+  secondary?: { href: string; label: string; external?: boolean };
 }) {
   return (
-    <section className="closing">
+    <section className="section section-dark closing">
       <div className="wrap closing-inner">
-        <p className="eyebrow">Parmana</p>
-        <h2>{heading}</h2>
+        <p className="eyebrow eyebrow-light">Parmana Systems</p>
+        <h2 className="h2 h2-light">{heading}</h2>
         <p className="closing-copy">{text}</p>
         <div className="cta-row">
-          <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
-          <a className="text-link text-link-light" href={secondary.href} target="_blank" rel="noopener noreferrer">{secondary.label}</a>
+          <a className="button button-light" href={primary.href}>{primary.label}</a>
+          <a
+            className="button button-ghost-light"
+            href={secondary.href}
+            {...(secondary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {secondary.label}
+            {secondary.external ? <span aria-hidden="true"> ↗</span> : null}
+          </a>
         </div>
       </div>
     </section>
-  );
-}
-
-export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return (
-    <div className="section-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {text ? <p className="section-copy">{text}</p> : null}
-    </div>
   );
 }

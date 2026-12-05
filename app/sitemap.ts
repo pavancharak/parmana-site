@@ -1,19 +1,22 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "./lib/site";
 
-const base = "https://parmanasystems.com";
-
+// Only public, indexable pages. Legacy routes redirect and are not listed.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: base, changeFrequency: "monthly", priority: 1 },
-    { url: base + "/business", changeFrequency: "monthly", priority: 0.9 },
-    { url: base + "/engineering", changeFrequency: "monthly", priority: 0.9 },
-    { url: base + "/architecture", changeFrequency: "monthly", priority: 0.85 },
-    { url: base + "/use-cases", changeFrequency: "monthly", priority: 0.85 },
-    { url: base + "/authority", changeFrequency: "monthly", priority: 0.85 },
-    { url: base + "/problems", changeFrequency: "monthly", priority: 0.8 },
-    { url: base + "/research", changeFrequency: "monthly", priority: 0.7 },
-    { url: base + "/team", changeFrequency: "monthly", priority: 0.5 },
-    { url: base + "/vision", changeFrequency: "monthly", priority: 0.4 },
-    { url: base + "/license", changeFrequency: "yearly", priority: 0.3 },
+  const routes: { path: string; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
+    { path: "", priority: 1, changeFrequency: "monthly" },
+    { path: "/problem", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/platform", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/use-cases", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/research", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/license", priority: 0.3, changeFrequency: "yearly" },
   ];
+  return routes.map((r) => ({
+    url: `${siteUrl}${r.path}`,
+    changeFrequency: r.changeFrequency,
+    priority: r.priority,
+  }));
 }

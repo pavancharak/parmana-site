@@ -1,33 +1,18 @@
-import type { Metadata } from "next";
-import {
-  CallToAction,
-  PageIntro,
-  SiteFooter,
-  SiteHeader,
-} from "../components/SiteChrome";
+import Image from "next/image";
+import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
+import { pageMetadata } from "../lib/metadata";
+import { bookingUrl, substackSurveyUrl } from "../lib/site";
 
-const title = "Research";
-const description =
-  "Research on setting clear limits for AI, checking each action and keeping records that others can review.";
+export const metadata = pageMetadata(
+  "Research",
+  "Parmana Systems research on delegated authority, verifiable execution and intent preservation, with each paper’s publication status stated.",
+  "/research",
+);
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/research" },
-  openGraph: {
-    title,
-    description,
-    url: "/research",
-    siteName: "Parmana",
-    type: "website",
-  },
-  twitter: { card: "summary", title, description },
-};
-
+// Papers are reproduced exactly as they were published on the previous site, including their status labels.
 const papers = [
   {
-    title:
-      "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
+    title: "The Gap Between Ability and Permission: Why AI Agents Need Clear Limits",
     plain: "Being able to act is not the same as being allowed to",
     status: "Discussion draft, November 2026",
     thumb: "/research/authority-gap-thumb.png",
@@ -35,8 +20,7 @@ const papers = [
       "An AI can be able to do something without being allowed to do it. The paper argues that limits should be written down in advance, checked before each action, and recorded so someone can review them later.",
   },
   {
-    title:
-      "Beyond Trust But Verify: How Others Can Check What an AI Agent Did",
+    title: "Beyond Trust But Verify: How Others Can Check What an AI Agent Did",
     plain: "How others can check what an AI did",
     status: "Research paper, November 2026",
     thumb: "/research/beyond-trust-thumb.png",
@@ -44,8 +28,7 @@ const papers = [
       "Checking how an AI usually behaves is not the same as controlling what it is allowed to do in a real system. The paper keeps these two questions apart and keeps proof that others can check.",
   },
   {
-    title:
-      "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
+    title: "Giving AI Agents Clear Limits: A Model Whose Results Can Be Checked",
     plain: "Setting limits for AI that others can check",
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/from-delegated-authority-thumb.png",
@@ -53,13 +36,36 @@ const papers = [
       "A way to write down what an AI may do, set clear limits and take that permission back when needed. Each important action is checked against those limits before it happens. The approval is tied to that exact action, so the result can be checked. This approach is proposed and has not been tested yet.",
   },
   {
-    title:
-      "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
+    title: "Beyond Valid Credentials: Clear Limits and Checkable Actions for AI Buying and Paying",
     plain: "Limits and checks for AI buying and paying",
     status: "Research draft v0.1, not reviewed by other researchers",
     thumb: "/research/agentic-commerce-thumb.png",
     summary:
       "A valid login shows that an AI may use a service. It does not show that a particular purchase, supplier payment or refund was allowed. This draft applies the same approach to AI buying and paying. The proposed test has not been run.",
+  },
+];
+
+// Research themes. None of these is presented as a finished result.
+const themes = [
+  {
+    title: "From delegated authority to verifiable execution",
+    text: "How authority passes from a person to an agent and then to a system, and how the final action can be checked against the authority that was delegated.",
+    status: "Research theme",
+  },
+  {
+    title: "Cryptographic evidence for business-system execution",
+    text: "Signed, tamper-evident records of what was decided and what was released, that someone outside the system can check.",
+    status: "Research theme",
+  },
+  {
+    title: "Monotonic fusion of deterministic and probabilistic assessments",
+    text: "How fixed rules and probabilistic assessments can be combined so that an uncertain assessment cannot widen what an action is allowed to do. It only narrows it.",
+    status: "Research direction. No paper or result on this theme is published here yet.",
+  },
+  {
+    title: "Intent preservation across autonomous systems",
+    text: "How the purpose and constraints of a human decision can stay attached as an instruction passes through agents, APIs and applications.",
+    status: "Research direction. No paper or result on this theme is published here yet.",
   },
 ];
 
@@ -78,60 +84,77 @@ const limits = [
 
 export default function ResearchPage() {
   return (
-    <main>
-      <SiteHeader />
-      <PageIntro
+    <>
+      <Hero
         eyebrow="Research"
         title="How can a business set clear limits for AI and check what it does?"
+        actions={
+          <>
+            <a className="button button-primary" href="#papers">Read the papers</a>
+            <a className="button button-ghost" href="#themes">See the research themes</a>
+          </>
+        }
       >
         <p>
-          We write papers on how a business can set limits for AI, check each action before it happens and keep records that others can review. Some of these are drafts. They are shared to invite discussion, not as settled findings.
+          Parmana Systems writes papers on how a business can set limits for AI, check each action before it happens and keep records others can review. Some are drafts. They are shared to invite discussion, not as settled findings.
         </p>
-      </PageIntro>
+      </Hero>
 
-      <section className="block">
-        <div className="wrap">
-          <div className="grid-2" style={{ marginTop: 0 }}>
-            {papers.map((paper) => (
-              <article className="card" key={paper.title}>
-                {paper.thumb && (
-                  <img
-                    className="paper-thumb"
-                    src={paper.thumb}
-                    alt={`First page of ${paper.title}`}
-                    width={640}
-                  />
-                )}
-                <p className="eyebrow">{paper.status}</p>
-                <h2 style={{ fontSize: "1.4rem" }}>{paper.plain}</h2>
-                <p className="body" style={{ marginTop: 8, fontSize: "0.9rem" }}>
-                  Published title: {paper.title}
-                </p>
-                <p className="body" style={{ marginTop: 14 }}>
-                  {paper.summary}
-                </p>
-                <p className="body" style={{ marginTop: 14 }}>
-                  Full text on request:{" "}
-                  <a
-                    href="https://cal.com/pavan-charak/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    book a call
-                  </a>
-                  .
-                </p>
-              </article>
-            ))}
-          </div>
+      <Section tone="light" id="papers" label="Papers">
+        <SectionHeading
+          eyebrow="Papers"
+          title="Four papers and drafts."
+          text="Each entry gives its status as published. Drafts have not been reviewed by other researchers."
+        />
+        <div className="grid-2">
+          {papers.map((paper) => (
+            <article className="card paper" key={paper.title}>
+              <Image
+                className="paper-thumb"
+                src={paper.thumb}
+                alt={`First page of the paper: ${paper.title}`}
+                width={640}
+                height={480}
+                unoptimized
+              />
+              <p className="tag tag-muted" style={{ justifySelf: "start" }}>{paper.status}</p>
+              <h2 className="paper-title">{paper.plain}</h2>
+              <p className="paper-published">Published title: {paper.title}</p>
+              <p className="body-text">{paper.summary}</p>
+              <p className="small">
+                Full text on request:{" "}
+                <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                  book a call<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="block soft">
-        <div className="wrap split-text">
+      <Section tone="soft" id="themes" label="Research themes">
+        <SectionHeading
+          eyebrow="Research themes"
+          title="The questions behind the work."
+          text="Some themes are research directions. Each one states whether it has a published result."
+        />
+        <ul className="theme-list rule-list">
+          {themes.map((t) => (
+            <li key={t.title}>
+              <p className="rule-item-title">{t.title}</p>
+              <p className="rule-item-text">{t.text}</p>
+              <p><span className="tag tag-muted">{t.status}</span></p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="light" label="For business readers">
+        <div className="grid-2">
           <div>
             <p className="eyebrow">For business readers</p>
-            <h2>What this research means for your business</h2>
+            <h2 className="h2">What this research means for your business</h2>
           </div>
           <ul className="checklist">
             {meaning.map((m) => (
@@ -139,13 +162,13 @@ export default function ResearchPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section className="block soft">
-        <div className="wrap split-text">
+      <Section tone="soft" label="What the research does not claim">
+        <div className="grid-2">
           <div>
             <p className="eyebrow">Limits</p>
-            <h2>What the research does not claim</h2>
+            <h2 className="h2">What the research does not claim</h2>
           </div>
           <ul className="checklist">
             {limits.map((l) => (
@@ -153,17 +176,14 @@ export default function ResearchPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
       <CallToAction
         heading="Discuss the open questions."
         text="If you work on access, record keeping or human review, we would be glad to talk through the papers and the open questions."
-        secondary={{
-          href: "https://parmanasystems.substack.com/survey/8509970?token=",
-          label: "Ask your questions here ↗",
-        }}
+        primary={{ href: "/contact", label: "Propose a research collaboration" }}
+        secondary={{ href: substackSurveyUrl, label: "Ask your questions here", external: true }}
       />
-      <SiteFooter />
-    </main>
+    </>
   );
 }

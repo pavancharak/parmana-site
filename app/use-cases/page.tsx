@@ -1,47 +1,165 @@
-import type { Metadata } from "next";
-import { CallToAction, PageIntro, SectionHeading, SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
+import { pageMetadata } from "../lib/metadata";
 
-const title = "Examples of Clear Limits for AI";
-const description = "Examples of important actions where your business can set limits for AI and keep a record of each decision.";
+export const metadata = pageMetadata(
+  "Use cases",
+  "Six delegated-action use cases: refunds, payments, vendor payments, customer account operations, enterprise workflows and agent access to business APIs.",
+  "/use-cases",
+);
 
-export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/use-cases" },
-  openGraph: { title, description, url: "/use-cases", siteName: "Parmana", type: "website" },
+type UseCase = {
+  id: string;
+  title: string;
+  scenario: string;
+  intent: string;
+  authority: string;
+  constraints: string;
+  enforcement: string;
+  verification: string;
+  evidence: string;
 };
 
-const cases = [
-  { n: "01", category: "FINANCE", title: "Customer refunds", risk: "The AI asks for a refund above the amount it may approve alone.", rule: "The refund amount, the customer's status, the reason and the amount the AI may approve alone.", control: "Refunds within your limits can go ahead. Anything above them waits for a person to approve." },
-  { n: "02", category: "PAYMENTS", title: "Supplier payments", risk: "The AI starts a payment to a supplier or account that is not approved for this kind of payment.", rule: "Whether the supplier is approved, the amount, the currency and the purpose of the payment.", control: "Payments go ahead only when the supplier and the payment meet your rules." },
-  { n: "03", category: "PURCHASING", title: "Purchase orders", risk: "The AI places or changes an order that goes past its budget or its approval level.", rule: "The budget, the supplier, the contract terms and the spending limit you set.", control: "Orders above your limits wait for a person's approval." },
-  { n: "04", category: "OPERATIONS", title: "Customer and company records", risk: "The AI changes records that have nothing to do with the task it was given.", rule: "Who owns each record, which fields may change and which steps are allowed.", control: "Changes are limited to the fields and records the task covers." },
-  { n: "05", category: "INFRASTRUCTURE", title: "Live system changes", risk: "An AI with access to change software systems tries to make a change outside the approved limits.", rule: "The system, the type of change, the approved time window and who must sign off.", control: "Changes outside the approved limits are stopped. Approved changes still need the right sign-off." },
-  { n: "06", category: "SEVERAL STEPS", title: "Tasks across several systems", risk: "The AI uses several tools in a row and ends up doing something your business did not allow.", rule: "The purpose of the task, the total amounts involved and the order of the steps.", control: "Each step is checked against the same rules, and the whole process is recorded." },
-  { n: "07", category: "DISPUTES", title: "Dispute management", risk: "The AI offers a refund or credit above what it may approve alone, or closes a case without enough information for a person to review.", rule: "The type of dispute, the amount in question, the evidence on file and the settlement limit you set.", control: "Settlements within your limits can go ahead and are recorded. Larger or unclear cases go to a person, with the evidence attached." },
+const cases: UseCase[] = [
+  {
+    id: "refunds",
+    title: "AI initiated refunds",
+    scenario: "A support agent receives a request about a delayed order and proposes a refund.",
+    intent: "Compensate the customer for the confirmed delay, to the original payment method.",
+    authority: "Support leads delegate refunds up to $150 to the support agent. Larger refunds stay with a person.",
+    constraints: "The order is marked delayed. The amount is at most $150. Only the original payment method. One refund per order.",
+    enforcement: "Before the payment connector receives the refund. A refund above $150 waits for a signed approval from the support lead, for that refund only.",
+    verification: "The refund that runs matches the approved order, amount and method. A mismatch is refused, not corrected.",
+    evidence: "A decision record, an approval record where one was needed, and a release record linked to the request.",
+  },
+  {
+    id: "payments",
+    title: "AI initiated payments",
+    scenario: "A finance agent prepares a payment to a supplier to settle invoice INV-2291.",
+    intent: "Pay the invoice in full, once the goods have been received.",
+    authority: "The finance controller delegates payments to approved suppliers, up to $10,000 per invoice.",
+    constraints: "The supplier is on the approved list. The invoice is matched to a goods receipt. The amount is at most $10,000. The payment date is after receipt.",
+    enforcement: "Before the payment connector releases the payment. A payment to a bank account not on the supplier record is refused until a signed approval covers that change.",
+    verification: "Payee, amount and account in the release match the approved invoice and the approved supplier record.",
+    evidence: "The decision record with the rule used, the approval where needed, and the release record with the result the connector reported.",
+  },
+  {
+    id: "vendor-payments",
+    title: "Vendor payments",
+    scenario: "A vendor emails a request to change its bank details, and the agent is asked to apply it.",
+    intent: "Apply the change only after the vendor has been confirmed by a call-back to a number already on file.",
+    authority: "Two named people must approve a change to vendor bank details. The agent may prepare the change but not approve it.",
+    constraints: "A verified call-back is recorded. Both approvals are for this vendor and this account. The change expires if not applied within the approved window.",
+    enforcement: "On the vendor master record. A change without both signed approvals is refused. A second, similar vendor record cannot receive the change.",
+    verification: "The applied change matches the approved vendor and the approved account, field by field.",
+    evidence: "Both approval records, the call-back note, the decision record and the record of the change that was applied.",
+  },
+  {
+    id: "customer-accounts",
+    title: "Customer account operations",
+    scenario: "A support agent helps a customer who has lost access to their account after a verified identity check.",
+    intent: "Restore access for the verified customer, without changing anything else on the account.",
+    authority: "The support team may update contact details after identity is verified. Credits above $50 need a team lead.",
+    constraints: "The identity-verified flag is set. Only the email address and phone number may change. Payment methods and plan are out of scope.",
+    enforcement: "On each field change. A change to a field outside the allowlist is refused, and a credit above $50 waits for the team lead.",
+    verification: "The record changed only in the approved fields, and the new values match the request.",
+    evidence: "A decision record for each change, with the verification flag used and the approver for any credit.",
+  },
+  {
+    id: "workflows",
+    title: "Enterprise workflow execution",
+    scenario: "An operations agent onboards a contractor: create an account, grant project access and order a laptop.",
+    intent: "Onboard one contractor to one project for 90 days, with the equipment needed for that project.",
+    authority: "HR operations delegates the three steps, but not admin roles, and not equipment above a set price.",
+    constraints: "Access expires at day 90. Equipment is at most $1,500. No administrator role may be granted.",
+    enforcement: "At each step. An admin role grant is refused whatever the workflow says, and an equipment order above $1,500 waits for approval.",
+    verification: "Each step’s release matches the approved step: the same contractor, project, expiry and price.",
+    evidence: "One decision record and one release record per step, each traceable to the same onboarding request.",
+  },
+  {
+    id: "agent-apis",
+    title: "Agent access to business APIs",
+    scenario: "An AI agent calls the company’s internal API to look up orders for support tickets, and to issue refunds.",
+    intent: "Look up orders for open tickets. Issue refunds only as in the refunds use case.",
+    authority: "A per-agent grant names one capability, refunds, with limits and an expiry. Lookups are a separate grant.",
+    constraints: "The grant expires after 30 days. Refund limits apply. Calls must go through the Parmana gateway.",
+    enforcement: "At the gateway, before the request reaches the API. A call outside the granted capability, or after expiry, is refused.",
+    verification: "Releases use credentials held inside the gateway, so the agent never sees them. The released call matches the granted capability.",
+    evidence: "Decision and release records for each call, and the grant that allowed it. Calls made directly to the API are outside this check.",
+  },
 ];
 
 export default function UseCasesPage() {
   return (
-    <main>
-      <SiteHeader />
-      <PageIntro eyebrow="Examples" title="Give AI specific tasks, not unlimited access.">
-        <p>From refunds and supplier payments to infrastructure changes, your business defines what AI may do and under which conditions. Parmana checks each action that goes through it and records the decision and the reported result.</p>
-      </PageIntro>
-      <section className="block">
-        <div className="wrap">
-          <SectionHeading eyebrow="Real situations" title="Start with the business decision you need to keep." text="These are examples, not ready made rules. Your organization sets its own limits, conditions, approvers and exceptions." />
-          <div className="usecase-grid">
-            {cases.map((c) => <article key={c.n} className="usecase-card"><div className="usecase-top"><span>{c.n}</span><span>{c.category}</span></div><h2>{c.title}</h2><div><small>THE PROBLEM</small><p>{c.risk}</p></div><div><small>WHAT THE AI MAY DO</small><p>{c.rule}</p></div><div><small>WHAT HAPPENS</small><p>{c.control}</p></div></article>)}
-          </div>
-        </div>
-      </section>
-      <section className="block block-soft">
-        <div className="wrap usecase-bottom">
-          <div><p className="eyebrow">For business teams</p><h2>Which action should stay with a person?</h2><p>Identify the business consequence, the limit and the conditions that need human judgment.</p></div>
-          <div><p className="eyebrow">For engineering teams</p><h2>Where can the action be stopped or allowed?</h2><p>Find every route that can make the change. Each covered route must pass the check.</p></div>
-        </div>
-      </section>
-      <CallToAction heading="Pick one workflow to start." text="We can write down the limits for one important action and show where Parmana checks it." />
-      <SiteFooter />
-    </main>
+    <>
+      <Hero
+        eyebrow="Use cases"
+        title="Delegated action, checked before it runs."
+        actions={
+          <>
+            <a className="button button-primary" href="/how-it-works">How the check works</a>
+            <a className="button button-ghost" href="/contact">Discuss your workflow</a>
+          </>
+        }
+      >
+        <p>
+          Each example follows the same structure: the scenario, the human intent, the authority that was delegated, the constraints, where Parmana enforces, how the execution is verified and what evidence is produced.
+        </p>
+        <p>These are illustrative examples. Each organization sets its own limits, amounts and approval rules.</p>
+      </Hero>
+
+      <Section tone="soft" label="Jump to a use case">
+        <SectionHeading eyebrow="Six use cases" title="Pick the workflow closest to yours." />
+        <nav aria-label="Use case index" className="usecase-jump">
+          {cases.map((c) => (
+            <a key={c.id} href={`#${c.id}`}>{c.title}</a>
+          ))}
+        </nav>
+      </Section>
+
+      {cases.map((c, i) => (
+        <Section key={c.id} id={c.id} tone="light" label={c.title}>
+          <article className="usecase">
+            <div className="usecase-head">
+              <div>
+                <p className="eyebrow">Use case {String(i + 1).padStart(2, "0")}</p>
+                <h2 className="h2">{c.title}</h2>
+              </div>
+              <p className="section-copy" style={{ marginTop: 0 }}>{c.scenario}</p>
+            </div>
+            <dl className="usecase-facts">
+              <div>
+                <dt>Human intent</dt>
+                <dd>{c.intent}</dd>
+              </div>
+              <div>
+                <dt>Delegated authority</dt>
+                <dd>{c.authority}</dd>
+              </div>
+              <div>
+                <dt>Constraints</dt>
+                <dd>{c.constraints}</dd>
+              </div>
+              <div className="fact-enforce">
+                <dt>Enforcement point</dt>
+                <dd>{c.enforcement}</dd>
+              </div>
+              <div>
+                <dt>Execution verification</dt>
+                <dd>{c.verification}</dd>
+              </div>
+              <div>
+                <dt>Evidence produced</dt>
+                <dd>{c.evidence}</dd>
+              </div>
+            </dl>
+          </article>
+        </Section>
+      ))}
+
+      <CallToAction
+        heading="Start with one workflow."
+        text="Pick the use case closest to the work your agents do. We will walk through its intent, authority, constraints and the record it would leave."
+      />
+    </>
   );
 }
