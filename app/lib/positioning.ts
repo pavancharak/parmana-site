@@ -1,14 +1,14 @@
 // Core public wording for Parmana Systems. Change wording here, not in individual pages.
 
 export const positioning = {
-  tagline: "Keep human intent intact when AI acts for your business.",
-  principle: "No execution without enforceable intent.",
+  tagline: "Human authority, enforced before every action runs.",
+  principle: "Human approval is only meaningful when the system enforces it.",
   summary:
-    "People make decisions. AI agents and software carry them out. Parmana Systems makes sure each delegated action stays within the authority, intent and constraints your business set, and that the action that runs is the one that was approved.",
+    "AI agents now act for businesses: issuing refunds, paying suppliers, changing records. Parmana makes sure each of those actions stays within the authority, limits and approvals the business granted, and that the action that runs is the one that was approved.",
   footer:
-    "Parmana Systems builds intent enforcement for autonomous business systems. It checks each delegated action against the authority, intent and constraints behind it, before execution, and keeps evidence of what happened.",
-  // The core distinction the whole site is built around.
-  approvalQuestion: "Did someone approve something?",
+    "Parmana Systems enforces human authority over autonomous business systems. It checks each action against the grant behind it before execution, and keeps signed evidence of what ran.",
+  // The distinction the whole site is built around.
+  approvalQuestion: "Did a person approve something?",
   enforcementQuestion:
-    "Did the right person approve the right action, for the right reason, under the right constraints, and was that exact action executed?",
+    "Did the approver have the authority to grant it, is the grant bound to this exact action, and did the system refuse anything that differed when it ran?",
 } as const;
