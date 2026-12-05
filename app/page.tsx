@@ -1,186 +1,279 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader, booking, docs } from "./components/SiteChrome";
+import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
+import { ApprovalVsExecution, LifecycleFlow } from "./components/Diagrams";
 import { positioning } from "./lib/positioning";
-
-const title = positioning.headline;
-const description = positioning.descriptor;
+import { siteName } from "./lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `Parmana | ${title}` },
-  description,
+  title: { absolute: `${siteName} | Keep human intent intact when AI acts for your business` },
+  description:
+    "Parmana Systems keeps delegated actions within the authority, intent and constraints a business set, and records evidence of what executed.",
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: "Parmana", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: {
+    title: `${siteName} | Keep human intent intact when AI acts for your business`,
+    description:
+      "Parmana Systems keeps delegated actions within the authority, intent and constraints a business set, and records evidence of what executed.",
+    url: "/",
+    siteName,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} | Keep human intent intact when AI acts for your business`,
+    description:
+      "Parmana Systems keeps delegated actions within the authority, intent and constraints a business set, and records evidence of what executed.",
+  },
 };
 
-const pillars = [
-  { n: "01", title: "Set the rules", text: "Write down what AI may do, how much it may spend or refund, when it may act, and when a person must approve." },
-  { n: "02", title: "Check each action", text: "Parmana checks each action that goes through it against your rules before the action happens. If the rules do not allow it, the action is stopped." },
-  { n: "03", title: "Keep a record", text: "Each decision and the result the system reports are saved in a record. The record is sealed, so anyone can tell if it was changed later." },
+const lifecycle = [
+  { label: "Human intent", text: "What the person wants done, and why." },
+  { label: "Authority", text: "Who holds the power to decide, and what they may delegate." },
+  { label: "Constraints", text: "Amounts, limits, time windows and conditions." },
+  { label: "Approval", text: "A named person signs off on this exact action." },
+  { label: "Enforcement", text: "The check before execution. Anything that does not match is refused." },
+  { label: "Execution", text: "The action the system carries out, released once." },
+  { label: "Evidence", text: "Signed records of the decision and the result." },
 ];
 
-const gaps = [
-  { n: "01", title: "Access controls", text: "They decide whether an AI can enter a system. They do not show whether your business approved a particular payment or refund." },
-  { n: "02", title: "Written instructions", text: "They depend on the AI following them. They cannot stop the AI when it ignores them." },
-  { n: "03", title: "Logs and monitoring", text: "They record what happened, often from the AI's own account, and usually after the action is done." },
-  { n: "04", title: "Manual approvals", text: "An approval in an email or ticket may not be tied to the exact request it covered, so it can be reused or misapplied." },
+const driftSteps = [
+  "A person decides with the full context in front of them.",
+  "The decision is delegated to an agent, a workflow or a system.",
+  "Part of the context drops out as the instruction passes along.",
+  "The instruction is interpreted in a way the person did not mean.",
+  "An approval is recorded, so the process looks complete.",
+  "The action that runs is not the one that was intended, and nobody can show it.",
 ];
 
-const scenarios = [
-  { label: "Refunds", headline: "Being able to issue refunds does not mean a refund is approved.", detail: "The AI can reach the refund system. Your business still decides how much it may refund alone, and above what amount a named person must sign off." },
-  { label: "Payments", headline: "Being able to make payments does not mean every payment is approved.", detail: "A payment can be checked against whether the supplier is approved, the amount limit and the approval rules that apply to it." },
-  { label: "Infrastructure", headline: "Being able to change software systems does not mean an AI may change a live system.", detail: "Changes can be limited by the system they touch, such as a test or live system, by the type of change, and by an approved time window." },
+const approach = [
+  { name: "Authority", text: "The business decides who may authorize what, and records it in writing." },
+  { name: "Intent", text: "The purpose behind the decision travels with the request." },
+  { name: "Constraints", text: "The limits attached to the approval stay attached, from amount to time window." },
+  { name: "Approval", text: "A named approver signs for one action, on one resource, usable once." },
+  { name: "Enforcement", text: "Parmana checks each action against that approval before it runs." },
+  { name: "Execution", text: "Only the approved action is released to the connected system." },
+  { name: "Evidence", text: "Signed records show what was decided and what the system reported." },
 ];
 
-export default function Home() {
+const howSteps = [
+  { title: "Define the intended action", text: "Name the action, the resource it touches and the result the person wants." },
+  { title: "Establish the responsible authority", text: "Show which person or role delegated the power to act, and the limits of that power." },
+  { title: "Check constraints", text: "Apply the written rules to the request. No matching rule means the action is refused." },
+  { title: "Enforce before execution", text: "Hold anything that needs approval, and release only what matches the approval." },
+  { title: "Capture evidence", text: "Save signed records of the decision and the result, so someone else can check them later." },
+];
+
+const capabilities = [
+  { title: "Authority definition", text: "Versioned rules that say what each action may do, up to what amount, and who must approve it." },
+  { title: "Delegation and scope", text: "Named grants for a specific agent, with one capability, optional limits and an expiry." },
+  { title: "Intent and policy evaluation", text: "Each request is judged against its policy. An agent's own statement of facts is not treated as a business fact." },
+  { title: "Execution enforcement", text: "Single-use, time-limited authorizations, and connector credentials kept inside the gateway on supported paths." },
+  { title: "Decision and execution evidence", text: "Signed records of the decision and the released action, linked to the request." },
+  { title: "Independent verification", text: "Records can be checked with a published public key, without relying on the system that acted." },
+];
+
+const useCases = [
+  { title: "Payments and refunds", text: "An agent issues a refund or pays a supplier only within the limits and approvals the business set." },
+  { title: "Financial operations", text: "Purchase orders, credits and adjustments are checked against budgets and approval levels before they run." },
+  { title: "Customer account changes", text: "Updates to contact details, access or billing are limited to the fields and steps the task covers." },
+  { title: "Enterprise workflow automation", text: "Multi-step workflows check every step against the same rules, with one record per step." },
+  { title: "AI agents operating business applications", text: "An agent calling business APIs can act only through the capabilities and expiry its grant names." },
+];
+
+export default function HomePage() {
   return (
-    <main>
-      <SiteHeader />
-      <section className="hero hero-home">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow eyebrow-light">{positioning.category}</p>
-            <h1>
-              {positioning.headline} <span>{positioning.headlineEmphasis}</span>
-            </h1>
-            <p className="hero-lede">
-              Define what AI can do. Control what it actually does. Keep proof of what happened.
+    <>
+      {/* 1. Hero */}
+      <Hero
+        eyebrow="Intent enforcement for autonomous business systems"
+        title={positioning.tagline}
+        actions={
+          <>
+            <a className="button button-primary" href="/platform">Explore the platform</a>
+            <a className="button button-ghost" href="/problem">Understand the problem</a>
+          </>
+        }
+      >
+        <p>{positioning.summary}</p>
+        <p>
+          Human approval only matters when the system enforces what was approved. Parmana checks the action that is about to run against that approval, then records what happened.
+        </p>
+      </Hero>
+      <Section tone="light" label="How intent flows through Parmana">
+        <LifecycleFlow
+          steps={lifecycle}
+          highlight={[4]}
+          caption="Human intent passes through authority, constraints and approval. Parmana enforces the approved action before execution, then records evidence of the result."
+        />
+      </Section>
+
+      {/* 2. The trust deficit */}
+      <Section tone="soft" label="The trust deficit">
+        <div className="rule-list">
+          <div className="rule-item">
+            <SectionHeading
+              eyebrow="The trust deficit"
+              title="Context does not survive delegation."
+            />
+            <div className="prose">
+              <p>
+                Decisions are made with context: the customer’s history, the reason for the change, the limit that applies. When the decision is delegated, that context can be left behind. Approval does not guarantee faithful execution, and organizations cannot easily show whether the executed action matches the intended action.
+              </p>
+              <ol className="checklist" style={{ marginTop: "var(--space-5)" }}>
+                {driftSteps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* 3. Approval is not enforcement */}
+      <Section tone="light" label="Approval is not enforcement">
+        <SectionHeading
+          eyebrow="Approval is not enforcement"
+          title="An approval record shows that someone said yes. It does not show what ran."
+          text={
+            <>
+              <p>
+                <strong>Approval enforcement</strong> asks: {positioning.approvalQuestion}
+              </p>
+              <p>
+                <strong>Intent enforcement</strong> asks: {positioning.enforcementQuestion}
+              </p>
+            </>
+          }
+        />
+        <ApprovalVsExecution
+          approved={{
+            title: "What was approved",
+            lines: [
+              "Action: refund",
+              "Resource: order 1842",
+              "Amount: up to $500, original payment method",
+              "Reason: damaged on arrival, photos on file",
+            ],
+          }}
+          executed={{
+            title: "What the system executed",
+            lines: [
+              "Action: refund",
+              "Resource: order 1842",
+              "Amount: $5,000",
+              "Method: a new bank account",
+            ],
+          }}
+          mismatch="The approval record says yes. The executed refund is a different amount to a different account. Without intent enforcement, nothing in the process catches this."
+        />
+        <p className="section-copy" style={{ marginTop: "var(--space-6)" }}>
+          The rationale and the constraints must stay attached to the approval. Parmana keeps them bound to one action, so the system can check the release against exactly what was approved.
+        </p>
+      </Section>
+
+      {/* 4. The Parmana approach */}
+      <Section tone="dark" label="The Parmana approach">
+        <SectionHeading
+          eyebrow="The Parmana approach"
+          title="Seven elements keep a decision intact from intent to evidence."
+          text="Each element is a step a business can point to. Parmana binds them together, so the approved action is the action that runs."
+        />
+        <ol className="rule-list" aria-label="Seven elements of the Parmana approach">
+          {approach.map((a, i) => (
+            <li key={a.name}>
+              <p className="rule-item-title">
+                <span className="visually-hidden">{i + 1}. </span>
+                {a.name}
+              </p>
+              <p className="rule-item-text">{a.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 5. How it works */}
+      <Section tone="light" label="How it works">
+        <SectionHeading
+          eyebrow="How it works"
+          title="Five steps, from the decision to the record."
+          text={
+            <p>
+              Parmana sits in front of the paths it is connected to. It applies the business’s written rules before anything runs, and keeps records afterwards.
             </p>
-            <p className="hero-lede">
-              A request can come from an AI agent, an application or any service acting for your business, such as one issuing a refund or making a payment. Parmana sits between that caller and the API endpoint, and checks whether the requested action is authorized, on that resource, under your delegation, before it executes.
-            </p>
-            <div className="cta-row">
-              <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
-              <a className="text-link text-link-light" href="/architecture">See how it works <span aria-hidden="true">↗</span></a>
+          }
+        />
+        <ol className="steps-ordered">
+          {howSteps.map((s) => (
+            <li key={s.title}>
+              <p className="h3">{s.title}</p>
+              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p style={{ marginTop: "var(--space-7)" }}>
+          <a className="text-link" href="/how-it-works">See the full lifecycle and where Parmana operates</a>
+        </p>
+      </Section>
+
+      {/* 6. Product capabilities */}
+      <Section tone="soft" label="Product capabilities">
+        <SectionHeading
+          eyebrow="Product capabilities"
+          title="What the platform does today."
+          text="Each capability is described with what it does. Limits are on the platform page."
+        />
+        <div className="grid-2">
+          {capabilities.map((c) => (
+            <div key={c.title} className="card">
+              <p className="h3">{c.title}</p>
+              <p className="body-text">{c.text}</p>
             </div>
-            <p className="hero-caption">For business leaders who set the rules. For engineers who make sure actions follow them.</p>
-          </div>
-          <div className="hero-visual" aria-label="Illustration of an AI request checked against business rules">
-            <div className="visual-topline"><span className="pulse" /> CHECKING AN AI ACTION</div>
-            <div className="visual-request">
-              <div className="visual-label">AI ASKS FOR</div>
-              <div className="visual-amount">₹48,000</div>
-              <p>Refund a customer</p>
-              <div className="visual-meta"><span>Refund limit without approval</span><b className="status-warn">UP TO ₹5,000</b></div>
-            </div>
-            <div className="visual-down">↓</div>
-            <div className="visual-engine">
-              <div className="engine-mark">P</div>
-              <div><strong>Parmana</strong><small>Checks your rules before the action</small></div>
-              <span className="engine-state">CHECKING</span>
-            </div>
-            <div className="visual-decision">
-              <span className="decision-symbol">!</span>
-              <div><strong>Approval needed</strong><small>The amount is above the limit, so a person must approve it</small></div>
-            </div>
-            <div className="visual-foot">Illustration. Your organization sets the rules.</div>
-          </div>
+          ))}
         </div>
-        <div className="hero-gridline" aria-hidden="true" />
-      </section>
+        <p style={{ marginTop: "var(--space-6)" }}>
+          <a className="text-link" href="/platform">Read the platform overview, including what is not yet covered</a>
+        </p>
+      </Section>
 
-      <section className="audience-section block">
-        <div className="wrap">
-          <div className="section-heading">
-            <p className="eyebrow">For business leaders and engineers</p>
-            <h2>Your business sets the rules. Parmana checks each action.</h2>
-            <p className="section-copy">Parmana turns your rules into checks. Each check runs before an action reaches the system it would change.</p>
-          </div>
-          <div className="audience-grid">
-            <a className="audience-card audience-business" href="/business">
-              <div className="audience-top"><span>01 / BUSINESS LEADERS</span><span className="audience-arrow">↗</span></div>
-              <div className="audience-symbol">B</div>
-              <h3>Decide what AI can do for you.</h3>
-              <p>Set the limits, choose which actions need a person&apos;s approval, and stay in charge as AI acts.</p>
-              <span className="audience-link">See the business view <b>→</b></span>
-            </a>
-            <a className="audience-card audience-engineering" href="/engineering">
-              <div className="audience-top"><span>02 / ENGINEERS</span><span className="audience-arrow">↗</span></div>
-              <div className="audience-symbol">E</div>
-              <h3>Check each action before it runs.</h3>
-              <p>See how each request is checked, and how others can review the records.</p>
-              <span className="audience-link">See the engineering view <b>→</b></span>
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 7. Use cases */}
+      <Section tone="light" label="Use cases">
+        <SectionHeading eyebrow="Use cases" title="Where delegated action meets real money, records and systems." />
+        <ul className="rule-list">
+          {useCases.map((u) => (
+            <li key={u.title}>
+              <p className="rule-item-title">{u.title}</p>
+              <p className="rule-item-text">{u.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p style={{ marginTop: "var(--space-6)" }}>
+          <a className="text-link" href="/use-cases">See each use case with its intent, constraints and evidence</a>
+        </p>
+      </Section>
 
-      <section className="problem-section block block-dark">
-        <div className="wrap problem-grid">
-          <div>
-            <p className="eyebrow eyebrow-light">The difference</p>
-            <h2>Access says which systems AI can reach.<br /><span>Your rules say what it may do.</span></h2>
+      {/* 8. Why now */}
+      <Section tone="soft" label="Why now">
+        <SectionHeading eyebrow="Why now" title="Agents are moving from suggesting to acting." />
+        <div className="grid-3">
+          <div className="card">
+            <p className="h3">Recommendations are becoming actions</p>
+            <p className="body-text">AI agents now issue refunds, change records and call partners’ systems, not only draft replies.</p>
           </div>
-          <div className="problem-copy">
-            <p>Login and permission settings control who can get into a system. A person, a service or an AI can have that access.</p>
-            <p>Access to a payment system does not mean every payment is approved. An AI may still be barred from paying a particular supplier, spending above a set amount or skipping an approval.</p>
-            <p>Your business should decide what is allowed. That decision should not depend on the AI reading its instructions correctly.</p>
-            <p>A rule written only in the AI&apos;s instructions depends on the AI following it. A separate check can stop an action even when the AI ignores those instructions.</p>
+          <div className="card">
+            <p className="h3">Approval processes were built for people</p>
+            <p className="body-text">Email approvals and tickets were designed for human workflows. They rarely bind to the exact action that follows.</p>
+          </div>
+          <div className="card">
+            <p className="h3">Authority has to be enforceable</p>
+            <p className="body-text">Businesses need the authority they delegate to hold at execution, including when an agent is the one acting.</p>
           </div>
         </div>
-        <div className="wrap distinction-table">
-          <div><span>CAN IT REACH THIS?</span><strong>Can this AI get into the system at all?</strong></div>
-          <div><span>IS IT ALLOWED?</span><strong>Has our business approved this specific action?</strong></div>
-          <div><span>CAN WE PROVE IT?</span><strong>Can we show what was decided and what happened?</strong></div>
-        </div>
-      </section>
+      </Section>
 
-      <section className="block">
-        <div className="wrap">
-          <div className="section-heading">
-            <p className="eyebrow">The problem</p>
-            <h2>Access is not approval. Written instructions cannot stop an action.</h2>
-            <p className="section-copy">Access controls decide what an AI can reach. Written instructions say what it should do. Logs record what happened. Parmana checks whether a specific action follows the rules your business set, before the action reaches the system.</p>
-          </div>
-          <div className="pillar-grid">
-            {gaps.map((g) => <article className="pillar-card" key={g.n}><span>{g.n}</span><h3>{g.title}</h3><p>{g.text}</p></article>)}
-          </div>
-          <div className="section-bottom-link"><a className="text-link" href="/problems">Read the full comparison <span>→</span></a></div>
-        </div>
-      </section>
-
-      <section className="block">
-        <div className="wrap">
-          <div className="section-heading">
-            <p className="eyebrow">How it works</p>
-            <h2>Set the rules. Check each action. Keep a record.</h2>
-            <p className="section-copy">Parmana sits between the caller and the endpoint. An API gateway manages traffic, authentication and rate limits. Parmana answers a different question: is this requester authorized to perform this action, on this resource, under this delegation? Requests that go through Parmana are checked before anything happens.</p>
-          </div>
-          <div className="pillar-grid">
-            {pillars.map((p) => <article className="pillar-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}
-          </div>
-          <div className="flow-strip" aria-label="Your rules, decision, action and record">
-            <span>YOUR RULES</span><b>→</b><span>DECISION</span><b>→</b><span>ACTION</span><b>→</b><span>RECORD</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="block block-soft">
-        <div className="wrap">
-          <div className="section-heading">
-            <p className="eyebrow">Where it matters</p>
-            <h2>Important actions need clear rules.</h2>
-            <p className="section-copy">This matters wherever an AI can change something important in your business.</p>
-          </div>
-          <div className="scenario-grid">
-            {scenarios.map((s) => <article className="scenario-card" key={s.label}><span>{s.label}</span><h3>{s.headline}</h3><p>{s.detail}</p></article>)}
-          </div>
-          <div className="section-bottom-link"><a className="text-link" href="/use-cases">See more examples <span>→</span></a></div>
-        </div>
-      </section>
-
-      <section className="closing closing-home">
-        <div className="wrap closing-inner">
-          <p className="eyebrow eyebrow-light">Parmana</p>
-          <h2>Let AI do the work. Keep control with your business.</h2>
-          <p className="closing-copy">Pick one real action your AI needs to take. We will show how to set its limits, check the action and keep a record of what happened.</p>
-          <div className="cta-row">
-            <a className="button button-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call</a>
-            <a className="text-link text-link-light" href={docs} target="_blank" rel="noopener noreferrer">Technical guide ↗</a>
-          </div>
-        </div>
-      </section>
-      <SiteFooter />
-    </main>
+      {/* 9. Final CTA */}
+      <CallToAction
+        heading="A human decision has value only when the system preserves its intent and enforces it through execution."
+        text="Bring one workflow where an agent or a system would act. We will talk through where its authority, limits and approvals sit today."
+      />
+    </>
   );
 }

@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
-import { SiteFooter, SiteHeader, PageIntro } from "../components/SiteChrome";
+import { Hero, Section, SectionHeading } from "../components/SiteChrome";
+import { pageMetadata } from "../lib/metadata";
 
-const title = "License";
-const description = "How you may use, change and share Parmana under the Apache 2.0 license, in plain terms.";
+export const metadata = pageMetadata(
+  "License",
+  "How you may use, change and share Parmana Systems software under the Apache 2.0 license, in plain terms.",
+  "/license",
+);
+
 const licenseUrl = "https://docs.parmanasystems.com/license";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/license" },
-  openGraph: { title, description, url: "/license", siteName: "Parmana", type: "website" },
-  twitter: { card: "summary", title, description },
-};
 
 const plainTerms = [
   "You may use Parmana for any purpose, including inside a business.",
@@ -25,44 +21,51 @@ const plainTerms = [
 
 export default function LicensePage() {
   return (
-    <main>
-      <SiteHeader />
-      <PageIntro eyebrow="License" title="Parmana is licensed under the Apache 2.0 license.">
-        <p>Read the license before you use, change or share Parmana. The license text is the legal document that applies. The summary below is a plain guide to it.</p>
-      </PageIntro>
+    <>
+      <Hero eyebrow="License" title="Parmana is licensed under the Apache 2.0 license.">
+        <p>
+          Read the license before you use, change or share Parmana. The license text is the legal document that applies. The summary below is a plain guide to it.
+        </p>
+      </Hero>
 
-      <section className="block">
-        <div className="wrap">
-          <div className="license-highlight" role="note">
-            <p className="license-statement">
-              The Parmana code is made available under the Apache License, Version 2.0. The license text sets out the permissions, conditions and limits that apply.
+      <Section tone="light" label="The license">
+        <div className="grid-2">
+          <div>
+            <SectionHeading eyebrow="The license text" title="The Apache License, Version 2.0." />
+            <p className="cta-row" style={{ marginTop: "var(--space-5)" }}>
+              <a className="button button-primary" href={licenseUrl} target="_blank" rel="noopener noreferrer">
+                Read the license <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </p>
-            <div className="cta-row">
-              <a className="button" href={licenseUrl} target="_blank" rel="noopener noreferrer">Read the license</a>
-            </div>
           </div>
+          <p className="license-statement">
+            The Parmana code is made available under the Apache License, Version 2.0. The license text sets out the permissions, conditions and limits that apply.
+          </p>
         </div>
-      </section>
+      </Section>
 
-      <section className="block block-soft">
-        <div className="wrap split-text">
+      <Section tone="soft" label="In plain terms">
+        <div className="grid-2">
           <div>
             <p className="eyebrow">In plain terms</p>
-            <h2>What the license allows and asks of you</h2>
+            <h2 className="h2">What the license allows and asks of you</h2>
           </div>
           <ul className="checklist">
-            {plainTerms.map((t) => <li key={t}>{t}</li>)}
+            {plainTerms.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section className="block">
-        <div className="wrap">
-          <p className="body">This page is a summary, not legal advice. If you need certainty for your use, read the full license or ask a lawyer.</p>
+      <Section tone="light" label="Status of this summary">
+        <div className="notice" role="note">
+          <p>
+            <strong>This summary is awaiting legal review.</strong> It was written from the Apache License, Version 2.0 text and has not yet been reviewed by a lawyer or another qualified reviewer. It is not legal advice. If you need certainty for your use, read the full license or ask a lawyer.
+          </p>
         </div>
-      </section>
-
-      <SiteFooter />
-    </main>
+      </Section>
+    </>
   );
 }

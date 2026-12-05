@@ -1,12 +1,14 @@
-// Single source of truth for Parmana's public positioning.
-// Change wording here, not in individual pages.
+// Core public wording for Parmana Systems. Change wording here, not in individual pages.
 
 export const positioning = {
-  category: "Independent authority layer for API endpoints",
-  descriptor:
-    "Parmana is an independent authority layer for API endpoints. It checks whether each request is authorized under the authority behind it before the request reaches the endpoint.",
-  headline: "Requests from people and machines are checked against your authority.",
-  headlineEmphasis: "Before they reach your system.",
+  tagline: "Keep human intent intact when AI acts for your business.",
+  principle: "No execution without enforceable intent.",
+  summary:
+    "People make decisions. AI agents and software carry them out. Parmana Systems makes sure each delegated action stays within the authority, intent and constraints your business set, and that the action that runs is the one that was approved.",
   footer:
-    "Parmana is an independent authority layer for API endpoints. It checks each request against the limits your business set, before the request reaches the system, and keeps records others can review.",
+    "Parmana Systems builds intent enforcement for autonomous business systems. It checks each delegated action against the authority, intent and constraints behind it, before execution, and keeps evidence of what happened.",
+  // The core distinction the whole site is built around.
+  approvalQuestion: "Did someone approve something?",
+  enforcementQuestion:
+    "Did the right person approve the right action, for the right reason, under the right constraints, and was that exact action executed?",
 } as const;
