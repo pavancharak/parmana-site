@@ -8,6 +8,7 @@ export const siteUrl = "https://parmanasystems.com";
 export const bookingUrl = "https://cal.com/pavan-charak/";
 export const docsUrl = "https://docs.parmanasystems.com";
 export const githubUrl = "https://github.com/pavancharak";
+export const substackUrl = "https://parmanasystems.substack.com/";
 export const substackSurveyUrl = "https://parmanasystems.substack.com/survey/8509970?token=";
 
 export const primaryNav = [
@@ -43,4 +44,5 @@ export const footerGroups = [
 export const externalLinks = [
   { href: docsUrl, label: "Developer guide" },
   { href: githubUrl, label: "Code on GitHub" },
+  { href: substackUrl, label: "Substack" },
 ];
