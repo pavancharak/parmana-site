@@ -95,12 +95,12 @@ export default function ContactPage() {
                 </>
               }
             />
-          </div>
-          <div>
-            <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Open the inquiry survey <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            <p>
+              <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+                Open the inquiry survey <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
         </div>
       </Section>
