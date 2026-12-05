@@ -92,21 +92,26 @@ export function Hero({
   title,
   children,
   actions,
+  visual,
   tone = "light",
 }: {
   eyebrow: string;
   title: string;
   children?: ReactNode;
   actions?: ReactNode;
+  visual?: ReactNode;
   tone?: "light" | "dark";
 }) {
   return (
     <section className={`hero hero-${tone}`}>
-      <div className="wrap hero-inner">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display">{title}</h1>
-        {children ? <div className="lede">{children}</div> : null}
-        {actions ? <div className="cta-row">{actions}</div> : null}
+      <div className={`wrap hero-inner${visual ? " hero-split" : ""}`}>
+        <div className="hero-copy">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="display">{title}</h1>
+          {children ? <div className="lede">{children}</div> : null}
+          {actions ? <div className="cta-row">{actions}</div> : null}
+        </div>
+        {visual ? <div className="hero-visual">{visual}</div> : null}
       </div>
     </section>
   );
