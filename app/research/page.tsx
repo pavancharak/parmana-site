@@ -137,7 +137,7 @@ export default function ResearchPage() {
       <Section tone="soft" id="themes" label="Research themes">
         <SectionHeading
           eyebrow="Themes"
-          title="The questions behind the work."
+          title="What are we still working out?"
           text="Each theme says whether it has a published result."
         />
         <ul className="theme-list rule-list">

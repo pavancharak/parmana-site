@@ -33,7 +33,7 @@ const failures = [
 export default function ProblemPage() {
   return (
     <>
-      <Hero eyebrow="Why approvals aren’t enough" title="An approval says someone agreed. It doesn’t say what happened.">
+      <Hero eyebrow="Why approvals aren’t enough" title="Did someone approve the action that actually ran?">
         <p>
           AI now issues refunds, pays suppliers and changes records. Most businesses rely on a person to approve each action. That only works if the approval matches the action that actually runs, and anything different is stopped.
         </p>
@@ -42,7 +42,7 @@ export default function ProblemPage() {
       <Section tone="light" label="Five ways approvals fail">
         <SectionHeading
           eyebrow="Five ways it goes wrong"
-          title="Each one passes a quick check. Each one is a gap."
+          title="Which of these could happen in your business this week?"
         />
         <ol className="rule-list" aria-label="Five ways approvals fail">
           {failures.map((f, i) => (
@@ -60,7 +60,7 @@ export default function ProblemPage() {
       <Section tone="soft" label="What is missing">
         <SectionHeading
           eyebrow="What is missing"
-          title="A check that still holds when the action happens."
+          title="What would have to be true for an approval to hold?"
         />
         <div className="grid-3">
           <div className="card">

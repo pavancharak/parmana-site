@@ -44,7 +44,7 @@ const steps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="From your rules to a record anyone can check.">
+      <Hero eyebrow="How it works" title="What stands between a yes and the action that runs?">
         <p>
           Parmana sits between the AI and the systems it acts on. It doesn’t decide what the AI should do. It decides whether the AI was allowed to do it, and keeps a record of that decision.
         </p>
@@ -59,7 +59,7 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section tone="soft" label="Five steps">
-        <SectionHeading eyebrow="In detail" title="What each step does." />
+        <SectionHeading eyebrow="In detail" title="What happens at each step, and what would stop it?" />
         <ol className="steps-ordered">
           {steps.map((s) => (
             <li key={s.title}>
@@ -73,7 +73,7 @@ export default function HowItWorksPage() {
       <Section tone="light" label="Where it fits">
         <SectionHeading
           eyebrow="Where it fits"
-          title="Alongside your security and your AI policies."
+          title="Where does this fit with what you already have?"
           text="Parmana isn’t an AI model, and it doesn’t replace your security, identity checks or AI policies. It works at the point where an AI action would happen."
         />
       </Section>
