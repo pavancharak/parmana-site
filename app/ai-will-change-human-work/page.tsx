@@ -169,6 +169,10 @@ export default function AiWillChangeHumanWorkPage() {
             building organizations where technology makes human capability more valuable.
           </p>
           <p><strong>And where human judgment remains irreplaceable.</strong></p>
+          <p>
+            We support AI capability and human accountability. Both can co-exist. The aim is not to choose between
+            them, but to let organizations use AI widely while keeping clear human authority over what it may do.
+          </p>
         </article>
       </Section>
 
