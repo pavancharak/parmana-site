@@ -33,7 +33,7 @@ const failures = [
 export default function ProblemPage() {
   return (
     <>
-      <Hero eyebrow="Why approvals aren’t enough" title="An approval says someone agreed. It doesn’t say what happened.">
+      <Hero eyebrow="Why approvals aren’t enough" title="Did someone approve the action that actually ran?">
         <p>
           AI now issues refunds, pays suppliers and changes records. Most businesses rely on a person to approve each action. That only works if the approval matches the action that actually runs, and anything different is stopped.
         </p>

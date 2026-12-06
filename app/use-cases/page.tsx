@@ -94,7 +94,7 @@ export default function UseCasesPage() {
     <>
       <Hero
         eyebrow="Examples"
-        title="Examples of AI acting within the approval you gave."
+        title="Which AI action in your business would you least want to run unchecked?"
         actions={
           <>
             <a className="button button-primary" href="/how-it-works">How it works</a>

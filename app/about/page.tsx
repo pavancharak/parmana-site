@@ -60,7 +60,7 @@ const team = [
 export default function AboutPage() {
   return (
     <>
-      <Hero eyebrow="About" title="Let AI act. Keep your business in control.">
+      <Hero eyebrow="About" title="Who should decide what AI is allowed to do?">
         <p>
           We help businesses keep AI within the limits they set. We’re an early-stage company, and we say so plainly.
         </p>

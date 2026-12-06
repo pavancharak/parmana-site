@@ -44,7 +44,7 @@ const steps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="From your rules to a record anyone can check.">
+      <Hero eyebrow="How it works" title="What stands between a yes and the action that runs?">
         <p>
           Parmana sits between the AI and the systems it acts on. It doesn’t decide what the AI should do. It decides whether the AI was allowed to do it, and keeps a record of that decision.
         </p>

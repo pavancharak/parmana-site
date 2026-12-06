@@ -34,7 +34,7 @@ export default function ContactPage() {
     <>
       <Hero
         eyebrow="Contact"
-        title="Talk to us about your AI."
+        title="What is one action your AI takes that you want to check?"
         actions={
           <>
             <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">

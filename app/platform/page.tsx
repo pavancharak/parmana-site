@@ -72,7 +72,7 @@ export default function PlatformPage() {
     <>
       <Hero
         eyebrow="Product"
-        title="What Parmana does today, and what it doesn’t yet."
+        title="What should happen when an action no longer matches the approval?"
         actions={
           <>
             <a className="button button-primary" href="/contact">Talk to us</a>
