@@ -30,7 +30,7 @@ const diagramFallback =
   "You approve one action. Pre-execution control checks it before it runs. If it matches, it runs once. If anything differs, it is stopped. Post-execution evidence keeps a signed record either way.";
 
 const team = [
-  { name: "Pavan Charak", role: "Son", photo: "/team/pavan-charak.png", linkedin: "https://www.linkedin.com/in/pavancharak/" },
+  { name: "Pavan Dev Singh Charak", role: "Son", photo: "/team/pavan-charak.png", linkedin: "https://www.linkedin.com/in/pavancharak/" },
   { name: "Mohinder Singh Charak", role: "Father", photo: "/team/mohinder-singh-charak.png", linkedin: "https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" },
 ];
 
@@ -179,7 +179,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Team"
           title="The team behind Parmana"
-          text="Parmana is built by a father and son team: Mohinder Singh Charak, father, and Pavan Charak, son. They are working on the execution trust problem in autonomous systems."
+          text="Parmana is built by a father and son team: Mohinder Singh Charak, father, and Pavan Dev Singh Charak, son. They are working on the execution trust problem in autonomous systems."
         />
         <div className="grid-2">
           {team.map((m) => (
