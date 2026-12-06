@@ -24,6 +24,7 @@ export const footerGroups = [
     links: [
       { href: "/problem", label: "Control and evidence" },
       { href: "/how-it-works", label: "How it works" },
+      { href: "/ai-will-change-human-work", label: "AI and human judgment" },
     ],
   },
   {
