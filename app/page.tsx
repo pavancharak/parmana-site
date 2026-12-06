@@ -175,7 +175,7 @@ export default function HomePage() {
         </ul>
       </Section>
 
-      <Section tone="light" label="The team behind Parmana">
+      <Section id="team" tone="light" label="The team behind Parmana">
         <SectionHeading
           eyebrow="Team"
           title="The team behind Parmana"
