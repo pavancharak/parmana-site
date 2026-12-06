@@ -1760,7 +1760,7 @@ a:hover {
 }
 
 .hero .display {
-  font-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 3.75rem);
   max-width: 16ch;
 }
 
