@@ -4,23 +4,22 @@ The site is a Next.js 15 App Router application for Parmana Systems.
 
 ## Positioning
 
-**We make sure AI follows the authority people give it.**
+**Two themes:** pre-execution control and post-execution evidence.
 
-Parmana checks every action an AI takes against the approval behind it, before the action runs. Anything that doesn’t match is stopped, and every decision is recorded in a way anyone can check.
+- **Pre-execution control.** Every action is checked against a policy a person has approved, right before it runs. Anything that doesn’t match is stopped.
+- **Post-execution evidence.** Each decision and result is recorded in a signed form that anyone can verify independently, without relying on Parmana. For many organisations, keeping this record is a regulatory requirement.
 
 The site is written for business readers first. Technical detail lives in the developer guide.
 
 ## Site map
 
-- `/` — Home: what Parmana does and why
-- `/problem` — Why approvals aren’t enough
-- `/how-it-works` — The path from your rules to a record
-- `/platform` — Product: what works today and what doesn’t yet
-- `/use-cases` — Six examples of AI acting within an approval
-- `/research` — Papers and drafts, with their status
-- `/about` — Why we exist, what we believe, the team
-- `/contact` — Talk to us
-- `/license` — Licensing information
+- `/` — Home: the two themes, how it works, the team
+- `/problem` — Control and evidence: why approvals aren’t enough
+- `/how-it-works` — The path from your rules to a signed record
+- `/ai-will-change-human-work` — Essay: AI will change human work; it will not replace human judgment
+- `/contact` — Talk to us, and the short survey
+
+The team section is on the home page (`/#team`). The footer and the banner above the header link to the essay.
 
 ## Development
 
