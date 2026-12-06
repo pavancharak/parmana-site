@@ -166,12 +166,20 @@ export default function HomePage() {
         />
       </Section>
 
-      <Section tone="dark" label="What you get">
+      <Section tone="dark" label="Two things you get">
         <SectionHeading
-          eyebrow="What you get"
-          title="What could an outsider verify next month, without asking you?"
+          eyebrow="Two themes"
+          title="Control before the action, evidence after it."
         />
-        <ul className="rule-list">
+        <div className="grid-3">
+          {positioning.pillars.map((p) => (
+            <div key={p.title} className="card">
+              <p className="h3">{p.title}</p>
+              <p className="body-text">{p.text}</p>
+            </div>
+          ))}
+        </div>
+        <ul className="rule-list" style={{ marginTop: "var(--space-5)" }}>
           {benefits.map((b) => (
             <li key={b.title}>
               <p className="rule-item-title">{b.title}</p>
