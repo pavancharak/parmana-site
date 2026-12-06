@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 // Stages from declared authority to proven evidence. Shown on the home page and the Platform page.
 // Rendered as an ordered list so screen readers and small screens get the same content.
 export function LifecycleFlow({
@@ -176,39 +174,3 @@ export function ApprovalVsExecution({
   );
 }
 
-// Illustrative record: an approval waiting on a named person. Labelled as an illustration.
-export function ApprovalRecordMockup() {
-  return (
-    <figure className="figure">
-      <div className="mock">
-        <div className="mock-bar">
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-title">Action record</span>
-          <span className="mock-status">Waiting for approval</span>
-        </div>
-        <dl className="mock-body">
-          <div><dt>Action</dt><dd>Refund</dd></div>
-          <div><dt>Resource</dt><dd>Order 1842</dd></div>
-          <div><dt>Requested amount</dt><dd>₹25,000</dd></div>
-          <div><dt>Delegated limit</dt><dd>₹5,000, verified transactions only</dd></div>
-          <div><dt>Approver</dt><dd>Named approver, approval pending</dd></div>
-          <div><dt>Result after it runs</dt><dd>Reported back by the payment system, linked to this record</dd></div>
-        </dl>
-      </div>
-      <figcaption className="figure-caption">
-        Illustration of what a record looks like, not a product screenshot. The field names are examples.
-      </figcaption>
-    </figure>
-  );
-}
-
-export function Stat({ value, label }: { value: string; label: string }): ReactNode {
-  return (
-    <div className="stat">
-      <p className="stat-value">{value}</p>
-      <p className="stat-label">{label}</p>
-    </div>
-  );
-}
