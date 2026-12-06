@@ -105,6 +105,26 @@ export default function PlatformPage() {
         </ol>
       </Section>
 
+      <Section tone="light" label="What counts as approval">
+        <SectionHeading
+          eyebrow="What counts as approval"
+          title="A click is not an approval."
+          text={
+            <p>
+              A yes or no button only records a choice. Parmana accepts an approval only when it does all three of these things:
+            </p>
+          }
+        />
+        <ul className="checklist">
+          <li>It names one exact action: the item, the amount and the account.</li>
+          <li>It comes from a trusted person who is allowed to approve that action.</li>
+          <li>It is checked again when the action runs, and it can be used once.</li>
+        </ul>
+        <p className="section-copy" style={{ marginTop: "var(--space-5)" }}>
+          If the action changes after it was approved, Parmana stops it.
+        </p>
+      </Section>
+
       <Section tone="soft" label="What a record looks like">
         <div className="grid-2" style={{ alignItems: "center" }}>
           <div>
