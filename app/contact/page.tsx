@@ -10,16 +10,20 @@ export const metadata = pageMetadata(
 
 const inquiries = [
   {
-    title: "Enterprise inquiry",
+    title: "Enterprise query",
     text: "You want AI to handle a task, such as refunds, payments or changes to records, and want to know how each action would be controlled and recorded.",
   },
   {
-    title: "Partnership inquiry",
+    title: "Partnership query",
     text: "You build software that AI uses, or work with companies that do, and want to see how Parmana would fit.",
   },
   {
-    title: "Research collaboration",
+    title: "Research query",
     text: "You work on access control, record keeping or human review, and want to discuss pre-execution control and post-execution evidence.",
+  },
+  {
+    title: "Pilot program query",
+    text: "You want to try pre-execution control and post-execution evidence on one real workflow before deciding anything more widely.",
   },
 ];
 
