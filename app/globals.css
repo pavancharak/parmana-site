@@ -1744,3 +1744,96 @@ a:hover {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Layout redesign (question-led). Overrides above; no markup changes.
+   Principle: the question leads, the answer follows, rules replace boxes.
+   ========================================================================== */
+
+/* Hero: a ruled opening with a larger question */
+.hero {
+  border-bottom: var(--border);
+}
+
+.hero-inner {
+  padding-top: var(--space-6);
+}
+
+.hero .display {
+  font-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
+  max-width: 16ch;
+}
+
+/* Cards: editorial columns with a top rule rather than boxes */
+.card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+  border-radius: 0;
+  padding: var(--space-5) 0 0;
+  box-shadow: none;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+}
+
+.section-dark .card {
+  border-top-color: #7fd0c6;
+}
+
+.section-dark .card .body-text {
+  color: var(--color-dark-muted);
+}
+
+/* Section headings: question on the left, the answer on the right */
+.section-heading {
+  row-gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: none;
+}
+
+@media (min-width: 960px) {
+  .section-heading {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--space-7);
+    align-items: end;
+  }
+
+  .section-heading > .eyebrow,
+  .section-heading > .h2 {
+    grid-column: 1;
+  }
+
+  .section-heading > .section-copy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    padding-bottom: 0.35rem;
+  }
+
+  .section-heading:not(:has(.section-copy)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-heading-center {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Two-column grids of cards read as a column of answers, not a set of boxes */
+.grid-2,
+.grid-3 {
+  gap: var(--space-7) var(--space-6);
+}
+
+@media (min-width: 720px) {
+  .grid-3 {
+    gap: var(--space-7) var(--space-6);
+  }
+}
+
+/* Closing call to action: give the paragraph room below its headline */
+.closing-copy {
+  margin-top: var(--space-5);
+}
