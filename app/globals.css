@@ -1837,3 +1837,11 @@ a:hover {
 .closing-copy {
   margin-top: var(--space-5);
 }
+
+/* Phones: a smaller hero question, so the supporting text shows above the fold */
+@media (max-width: 719px) {
+  .hero .display {
+    font-size: 2.125rem;
+    line-height: 1.15;
+  }
+}
