@@ -71,7 +71,7 @@ export default function HomePage() {
     <>
       <Hero
         eyebrow="Parmana"
-        title="If your AI issued a $5,000 refund tonight, could anyone verify it matched your decision, without relying on you or on us?"
+        title="If your AI issued a ₹5,000 refund tonight, could anyone verify it matched your decision, without relying on you or on us?"
         actions={
           <>
             <a className="button button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
