@@ -169,6 +169,20 @@ export default function HomePage() {
         </ul>
       </Section>
 
+      <Section tone="light" label="The team behind Parmana">
+        <SectionHeading
+          eyebrow="Team"
+          title="The team behind Parmana"
+          text="Parmana is built by Pavan Charak."
+        />
+        <p className="body-text">
+          <a href="https://www.linkedin.com/in/pavancharak/" target="_blank" rel="noopener noreferrer">
+            Pavan Charak on LinkedIn <span aria-hidden="true">↗</span>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </Section>
+
       <CallToAction
         heading="Which AI action should you control and record first?"
         text="Tell us about one task where an AI would act. We’ll show you how it would be checked before it runs, and what the signed record would look like."
