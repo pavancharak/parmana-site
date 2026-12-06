@@ -18,6 +18,8 @@ const inquiries = [
     text: "You build software that AI uses, or work with companies that do, and want to see how Parmana would fit.",
   },
   {
+    title: "Research collaboration",
+    text: "You work on access control, record keeping or human review, and want to discuss pre-execution control and post-execution evidence.",
   },
 ];
 
