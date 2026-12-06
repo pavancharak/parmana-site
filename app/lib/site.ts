@@ -14,7 +14,7 @@ export const substackUrl = "https://parmanasystems.substack.com/";
 
 // Site-wide announcement shown above the header. Empty text hides it.
 export const siteBanner = {
-  text: "AI will change human work. It will not replace human judgment.",
+  text: "AI can propose actions. Businesses delegate authority.",
   linkLabel: "Read the essay",
   href: "/ai-will-change-human-work",
 };
@@ -34,7 +34,7 @@ export const footerGroups = [
       { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/evidence", label: "Evidence and trust" },
-      { href: "/ai-will-change-human-work", label: "AI and human judgment" },
+      { href: "/ai-will-change-human-work", label: "Human judgment and AI" },
     ],
   },
   {
