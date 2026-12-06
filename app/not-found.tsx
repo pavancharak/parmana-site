@@ -20,10 +20,6 @@ export default function NotFound() {
           <Link href="/">Home</Link>
           <Link href="/problem">Why approvals aren’t enough</Link>
           <Link href="/how-it-works">How it works</Link>
-          <Link href="/platform">Product</Link>
-          <Link href="/use-cases">Examples</Link>
-          <Link href="/research">Research</Link>
-          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>
       </div>

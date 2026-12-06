@@ -179,9 +179,6 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <p style={{ marginTop: "var(--space-7)" }}>
-          <a className="text-link" href="/platform">See the product and what it covers today</a>
-        </p>
       </Section>
 
       <Section tone="soft" label="Where it helps">
@@ -194,9 +191,6 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <p style={{ marginTop: "var(--space-6)" }}>
-          <a className="text-link" href="/use-cases">See each example in detail</a>
-        </p>
       </Section>
 
       <Section tone="light" label="What it doesn’t do">
