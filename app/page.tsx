@@ -7,7 +7,7 @@ import { bookingUrl, siteName } from "./lib/site";
 
 const homeTitle = `${siteName} | ${positioning.tagline}`;
 const homeDescription =
-  "Parmana checks every AI action against your approval before it runs, and keeps a signed record of what ran that anyone can verify.";
+  "Parmana checks every AI action against your approval before it runs, and keeps signed evidence of what ran, which anyone can verify independently.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -34,7 +34,7 @@ const steps = [
   { label: "You approve", text: "A named person approves that one action, where your rules require it." },
   { label: "Control: check", text: "Right before it runs, the action is compared with the approval." },
   { label: "It runs, once", text: "Only the approved action runs, and only once." },
-  { label: "Evidence: record", text: "A signed record of who approved what, and what happened, is kept for anyone to verify." },
+  { label: "Evidence: record", text: "A signed record of who approved what, and what happened, is kept as evidence anyone can verify independently." },
 ];
 
 const control = [
@@ -45,7 +45,7 @@ const control = [
 
 const evidence = [
   { title: "Signed records", text: "Each decision and result is signed when it happens." },
-  { title: "Checkable without us", text: "Anyone can verify a record with the public key, without trusting Parmana or your AI system." },
+  { title: "Verifiable independently", text: "Anyone can verify the evidence with the public key, without trusting Parmana or your AI system." },
   { title: "Built for regulation", text: "Keeping this record is a regulatory requirement for many businesses. Check which rules apply to you." },
 ];
 
@@ -148,7 +148,7 @@ export default function HomePage() {
       <Section tone="dark" label="Post-execution evidence">
         <SectionHeading
           eyebrow="Evidence"
-          title="What could an outsider verify next month, without asking you?"
+          title="What evidence could an outsider verify independently next month, without asking you?"
         />
         <ul className="rule-list">
           {evidence.map((e) => (

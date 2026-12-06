@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "How it works",
-  "How Parmana controls each AI action before it runs, and keeps a signed record that anyone can verify afterwards.",
+  "How Parmana controls each AI action before it runs, and keeps signed evidence that anyone can verify independently.",
   "/how-it-works",
 );
 
@@ -15,7 +15,7 @@ const path = [
   { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
   { label: "Control: final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
   { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them without relying on us." },
+  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them independently." },
 ];
 
 const control = [
@@ -74,7 +74,7 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section tone="light" label="Post-execution evidence">
-        <SectionHeading eyebrow="Evidence" title="What can someone verify afterwards?" />
+        <SectionHeading eyebrow="Evidence" title="What evidence can anyone verify independently?" />
         <ol className="steps-ordered">
           {evidence.map((s) => (
             <li key={s.title}>

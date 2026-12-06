@@ -31,7 +31,7 @@ const failures = [
   {
     theme: "Evidence",
     title: "The record proves very little",
-    text: "The log says “approved”. It doesn’t show that the refund that went out was ₹4,00,000 to a new account, or that anyone can verify it.",
+    text: "The log says “approved”. It doesn’t show that the refund that went out was ₹4,00,000 to a new account, or that an outsider could verify it independently.",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function ProblemPage() {
           </div>
           <div className="card">
             <p className="h3">Post-execution evidence</p>
-            <p className="body-text">A signed record of what ran, that anyone can verify without trusting us. For many businesses, this is a regulatory requirement.</p>
+            <p className="body-text">Signed evidence of what ran, which anyone can verify independently. For many businesses, this is a regulatory requirement.</p>
           </div>
         </div>
       </Section>
