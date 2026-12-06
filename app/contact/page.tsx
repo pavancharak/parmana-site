@@ -4,28 +4,26 @@ import { bookingUrl, inquiryUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Parmana about keeping AI within approved limits, a partnership or a research collaboration.",
+  "Contact Parmana about pre-execution control and post-execution evidence for AI actions, or a partnership.",
   "/contact",
 );
 
 const inquiries = [
   {
     title: "Enterprise inquiry",
-    text: "You want AI to handle a task, such as refunds, payments or changes to records, and want to know how each action would be checked.",
+    text: "You want AI to handle a task, such as refunds, payments or changes to records, and want to know how each action would be controlled and recorded.",
   },
   {
     title: "Partnership inquiry",
     text: "You build software that AI uses, or work with companies that do, and want to see how Parmana would fit.",
   },
   {
-    title: "Research collaboration",
-    text: "You work on access control, record keeping or human review, and want to discuss our papers.",
   },
 ];
 
 const nextSteps = [
   "Choose the type of inquiry and describe the task.",
-  "Book a call to walk through it: who approves, what is checked, and what the record would show.",
+  "Book a call to walk through it: the control before the action, and the evidence after it.",
   "Leave with a clear view of what is covered today and what isn’t.",
 ];
 
@@ -34,7 +32,7 @@ export default function ContactPage() {
     <>
       <Hero
         eyebrow="Contact"
-        title="What is one action your AI takes that you want to check?"
+        title="Which AI action should be controlled before it runs, and recorded afterwards?"
         actions={
           <>
             <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
@@ -49,7 +47,7 @@ export default function ContactPage() {
         }
       >
         <p>
-          Tell us about one task. We’ll talk about who approves it, what limits apply, and what the record would show.
+          Tell us about one task. We’ll talk about how it would be controlled before it runs, and what the signed record would show.
         </p>
       </Hero>
 

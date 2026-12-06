@@ -14,7 +14,7 @@ export const substackUrl = "https://parmanasystems.substack.com/";
 export const substackSurveyUrl = "https://parmanasystems.substack.com/survey/8509970?token=";
 
 export const primaryNav = [
-  { href: "/problem", label: "Why approvals aren’t enough" },
+  { href: "/problem", label: "Control and evidence" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
@@ -22,7 +22,7 @@ export const footerGroups = [
   {
     title: "Explore",
     links: [
-      { href: "/problem", label: "Why approvals aren’t enough" },
+      { href: "/problem", label: "Control and evidence" },
       { href: "/how-it-works", label: "How it works" },
     ],
   },

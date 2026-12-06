@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "How it works",
-  "How Parmana checks each AI action against your rules and approvals before it runs, and keeps a record anyone can check.",
+  "How Parmana controls each AI action before it runs, and keeps signed evidence that anyone can verify independently.",
   "/how-it-works",
 );
 
@@ -13,55 +13,58 @@ const path = [
   { label: "AI request", text: "An AI system asks to do something, with the details." },
   { label: "Rule check", text: "The request is checked against your rules. If no rule covers it, it is stopped." },
   { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
-  { label: "Final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
+  { label: "Control: final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
   { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Record", text: "The decision and the result are signed, so anyone can check them without relying on us." },
+  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them independently." },
 ];
 
-const steps = [
+const control = [
   {
     title: "Write your rules",
-    text: "Each rule says what an action can do, the amount or scope it allows, and who can approve it. Changes to rules are dated, so you always know what applied.",
+    text: "Each rule says what an action can do, the amount or scope it allows, and who can approve it. Changes to rules are dated.",
   },
   {
     title: "Check every request",
     text: "Every request is checked against your rules. If no rule covers it, it is stopped. What an AI says about itself doesn’t count as proof.",
   },
   {
-    title: "Get approval for one action",
-    text: "When a rule needs a person, a trusted person approves that single action. The approval can be used once.",
-  },
-  {
     title: "Check again just before it runs",
     text: "If the amount, the account or the item has changed, it is stopped and must be approved again.",
   },
+];
+
+const evidence = [
   {
-    title: "Keep a record anyone can check",
-    text: "The decision and the result are signed. Anyone can check them with the public key, without relying on us.",
+    title: "Sign the decision and the result",
+    text: "Each decision and what happened are signed when they occur, so the record can’t be altered quietly afterwards.",
+  },
+  {
+    title: "Verify without trusting us",
+    text: "Anyone can check a record with the public key. They don’t need access to Parmana or your AI system.",
   },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="What stands between a yes and the action that runs?">
+      <Hero eyebrow="How it works" title="What stops an action before it runs, and what proves it afterwards?">
         <p>
-          Parmana sits between the AI and the systems it acts on. It doesn’t decide what the AI should do. It decides whether the AI was allowed to do it, and keeps a record of that decision.
+          Parmana sits between the AI and the systems it acts on. Control decides whether the AI was allowed to act, before it runs. Evidence keeps a signed record of that decision and its result.
         </p>
       </Hero>
 
       <Section tone="light" label="The full path">
         <LifecycleFlow
           steps={path}
-          highlight={[2, 4]}
-          caption="The rule check and the final check are where anything not allowed is stopped."
+          highlight={[4, 6]}
+          caption="The final check is where control stops anything not allowed. The signed record is the evidence."
         />
       </Section>
 
-      <Section tone="soft" label="Five steps">
-        <SectionHeading eyebrow="In detail" title="What happens at each step, and what would stop it?" />
+      <Section tone="soft" label="Pre-execution control">
+        <SectionHeading eyebrow="Control" title="What happens before an action runs?" />
         <ol className="steps-ordered">
-          {steps.map((s) => (
+          {control.map((s) => (
             <li key={s.title}>
               <p className="h3">{s.title}</p>
               <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
@@ -70,17 +73,21 @@ export default function HowItWorksPage() {
         </ol>
       </Section>
 
-      <Section tone="light" label="Where it fits">
-        <SectionHeading
-          eyebrow="Where it fits"
-          title="Where does this fit with what you already have?"
-          text="Parmana isn’t an AI model, and it doesn’t replace your security, identity checks or AI policies. It works at the point where an AI action would happen."
-        />
+      <Section tone="light" label="Post-execution evidence">
+        <SectionHeading eyebrow="Evidence" title="What evidence can anyone verify independently?" />
+        <ol className="steps-ordered">
+          {evidence.map((s) => (
+            <li key={s.title}>
+              <p className="h3">{s.title}</p>
+              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <CallToAction
-        heading="See one task go through all five steps."
-        text="Bring a task where an AI would act. We’ll show where your rules, approvals and checks would sit."
+        heading="See one task go through control and evidence."
+        text="Bring a task where an AI would act. We’ll show where your rules and approvals sit, and what the signed record would show."
       />
     </>
   );
