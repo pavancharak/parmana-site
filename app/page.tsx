@@ -173,14 +173,26 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Team"
           title="The team behind Parmana"
-          text="Parmana is built by Pavan Charak."
+          text="Parmana is built by Pavan Charak and Mohinder Singh Charak."
         />
-        <p className="body-text">
-          <a href="https://www.linkedin.com/in/pavancharak/" target="_blank" rel="noopener noreferrer">
-            Pavan Charak on LinkedIn <span aria-hidden="true">↗</span>
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </p>
+        <ul className="rule-list">
+          <li>
+            <p className="rule-item-title">
+              <a href="https://www.linkedin.com/in/pavancharak/" target="_blank" rel="noopener noreferrer">
+                Pavan Charak on LinkedIn <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </li>
+          <li>
+            <p className="rule-item-title">
+              <a href="https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" target="_blank" rel="noopener noreferrer">
+                Mohinder Singh Charak on LinkedIn <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </li>
+        </ul>
       </Section>
 
       <CallToAction
