@@ -15,7 +15,7 @@ export default function AiWillChangeHumanWorkPage() {
       </Hero>
 
       <Section tone="light" label="Essay">
-        <article className="prose">
+        <article className="essay">
           <p>
             Over the last few years, organizations have been racing to adopt artificial intelligence.
             Some are redesigning their entire operating models around it. Others are restructuring teams,
@@ -36,7 +36,7 @@ export default function AiWillChangeHumanWorkPage() {
           </p>
           <p>And these are not the same things.</p>
 
-          <h2 className="h3">We are confusing automation with intelligence</h2>
+          <h2 className="essay-heading">We are confusing automation with intelligence</h2>
           <p>AI can process enormous amounts of information.</p>
           <p>It can summarize documents, identify patterns, generate reports, write code, analyze transactions and produce recommendations.</p>
           <p>These capabilities are valuable.</p>
@@ -49,7 +49,7 @@ export default function AiWillChangeHumanWorkPage() {
           <p>The problem is not that AI cannot perform useful work.</p>
           <p>The problem is assuming that performing useful work makes human judgment redundant.</p>
 
-          <h2 className="h3">Organizations are eliminating capability, not just cost</h2>
+          <h2 className="essay-heading">Organizations are eliminating capability, not just cost</h2>
           <p>
             When organizations reduce their workforce because AI can perform certain activities, they may be
             optimizing for immediate operational efficiency.
@@ -69,7 +69,7 @@ export default function AiWillChangeHumanWorkPage() {
           </p>
           <p><strong>Automation can replace a process. It does not automatically replace everything a human contributed to that process.</strong></p>
 
-          <h2 className="h3">Human judgment is not another feature waiting to be automated</h2>
+          <h2 className="essay-heading">Human judgment is not another feature waiting to be automated</h2>
           <p>Consider a simple business example.</p>
           <p>An AI system identifies a transaction as suspicious. It produces a risk score, explains the anomaly and recommends blocking the transaction.</p>
           <p>The system may be technically correct according to its available information.</p>
@@ -85,7 +85,7 @@ export default function AiWillChangeHumanWorkPage() {
           </p>
           <p><strong>A recommendation is not judgment. A prediction is not accountability. An answer is not authority.</strong></p>
 
-          <h2 className="h3">The future of work will require different human capabilities</h2>
+          <h2 className="essay-heading">The future of work will require different human capabilities</h2>
           <p>
             I do not believe the future is about preserving every existing job or preventing automation.
           </p>
@@ -108,7 +108,7 @@ export default function AiWillChangeHumanWorkPage() {
           </ul>
           <p>The more capable our machines become, the more important it becomes to understand what should remain under human authority.</p>
 
-          <h2 className="h3">The AI industry is asking the wrong question</h2>
+          <h2 className="essay-heading">The AI industry is asking the wrong question</h2>
           <p>
             Much of the current AI conversation revolves around how much autonomy we can give machines.
           </p>
@@ -125,7 +125,7 @@ export default function AiWillChangeHumanWorkPage() {
           <p>And there is a difference between executing an instruction and being accountable for its consequences.</p>
           <p>These distinctions matter even when AI becomes substantially more capable than it is today.</p>
 
-          <h2 className="h3">Why I am building Parmana Systems</h2>
+          <h2 className="essay-heading">Why I am building Parmana Systems</h2>
           <p>
             Working on Parmana Systems for more than three years has made me think deeply about these questions.
             My perspective has increasingly shifted away from the assumption that AI must eventually make decisions for humans.
@@ -148,7 +148,7 @@ export default function AiWillChangeHumanWorkPage() {
             never acquire authority simply because they have the technical ability to act.
           </p>
 
-          <h2 className="h3">Technology should upgrade human capability, not erase human relevance</h2>
+          <h2 className="essay-heading">Technology should upgrade human capability, not erase human relevance</h2>
           <p>
             We should be careful about celebrating every reduction in human involvement as technological progress.
           </p>

@@ -244,6 +244,53 @@ a:hover {
   color: var(--color-ink-2);
 }
 
+/* Long-form essay: a readable measure, open leading and clear subheadings. */
+.essay {
+  max-width: 66ch;
+  margin: 0 auto;
+  color: var(--color-ink-2);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-feature-settings: "cv11", "ss01";
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.essay p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.essay strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.essay .essay-heading {
+  margin: 2.75em 0 0.9em;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.essay ul {
+  margin: 0 0 1.25em;
+  padding-left: 1.25em;
+}
+
+.essay li {
+  margin: 0.4em 0;
+  padding-left: 0.25em;
+}
+
+.essay li::marker {
+  color: var(--color-muted);
+}
+
 .small {
   font-size: var(--fs-small);
   color: var(--color-muted);
