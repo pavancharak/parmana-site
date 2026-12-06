@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
 import { ApprovalVsExecution, LifecycleFlow } from "./components/Diagrams";
 import { MermaidDiagram } from "./components/MermaidDiagram";
@@ -27,6 +28,11 @@ const diagram = `flowchart LR
 
 const diagramFallback =
   "You approve one action. Pre-execution control checks it before it runs. If it matches, it runs once. If anything differs, it is stopped. Post-execution evidence keeps a signed record either way.";
+
+const team = [
+  { name: "Pavan Charak", photo: "/team/pavan-charak.png", linkedin: "https://www.linkedin.com/in/pavancharak/" },
+  { name: "Mohinder Singh Charak", photo: "/team/mohinder-singh-charak.png", linkedin: "https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" },
+];
 
 const steps = [
   { label: "Set your rules", text: "Decide who can approve what, and up to what amount." },
@@ -175,24 +181,27 @@ export default function HomePage() {
           title="The team behind Parmana"
           text="Parmana is built by Pavan Charak and Mohinder Singh Charak."
         />
-        <ul className="rule-list">
-          <li>
-            <p className="rule-item-title">
-              <a href="https://www.linkedin.com/in/pavancharak/" target="_blank" rel="noopener noreferrer">
-                Pavan Charak on LinkedIn <span aria-hidden="true">↗</span>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </p>
-          </li>
-          <li>
-            <p className="rule-item-title">
-              <a href="https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" target="_blank" rel="noopener noreferrer">
-                Mohinder Singh Charak on LinkedIn <span aria-hidden="true">↗</span>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </p>
-          </li>
-        </ul>
+        <div className="grid-2">
+          {team.map((m) => (
+            <div key={m.name} className="card">
+              <Image
+                src={m.photo}
+                alt={`Photo of ${m.name}`}
+                width={160}
+                height={160}
+                unoptimized
+                style={{ borderRadius: "50%", objectFit: "cover", width: 160, height: 160 }}
+              />
+              <p className="h3" style={{ marginTop: "var(--space-3)" }}>{m.name}</p>
+              <p className="body-text">
+                <a href={m.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <CallToAction
