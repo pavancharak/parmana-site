@@ -42,7 +42,7 @@ export default function ProblemPage() {
       <Section tone="light" label="Five ways approvals fail">
         <SectionHeading
           eyebrow="Five ways it goes wrong"
-          title="Each one passes a quick check. Each one is a gap."
+          title="Which of these could happen in your business this week?"
         />
         <ol className="rule-list" aria-label="Five ways approvals fail">
           {failures.map((f, i) => (
@@ -60,7 +60,7 @@ export default function ProblemPage() {
       <Section tone="soft" label="What is missing">
         <SectionHeading
           eyebrow="What is missing"
-          title="A check that still holds when the action happens."
+          title="What would have to be true for an approval to hold?"
         />
         <div className="grid-3">
           <div className="card">

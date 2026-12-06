@@ -23,7 +23,7 @@ type UseCase = {
 const cases: UseCase[] = [
   {
     id: "refunds",
-    title: "Refunds",
+    title: "What stops a refund above your limit?",
     scenario: "A support assistant receives a message about a delayed order and suggests a refund.",
     intent: "Compensate the customer for the confirmed delay, back to the original payment method.",
     authority: "Support leads let the support assistant issue refunds up to ₹12,000. Larger refunds stay with a person.",
@@ -34,7 +34,7 @@ const cases: UseCase[] = [
   },
   {
     id: "payments",
-    title: "Supplier payments",
+    title: "What stops a payment to the wrong account?",
     scenario: "A finance assistant prepares a payment to a supplier for invoice INV-2291.",
     intent: "Pay the invoice in full, once the goods have arrived.",
     authority: "The finance controller lets the assistant pay approved suppliers, up to ₹8,00,000 per invoice.",
@@ -45,7 +45,7 @@ const cases: UseCase[] = [
   },
   {
     id: "vendor-payments",
-    title: "Changing a supplier’s bank account",
+    title: "Who really confirmed this bank change?",
     scenario: "A supplier emails asking to change its bank details, and the assistant is asked to make the change.",
     intent: "Make the change only after the supplier is confirmed by calling a number already on file.",
     authority: "Two named people must approve a change to supplier bank details. The assistant may prepare the change but cannot approve it.",
@@ -56,7 +56,7 @@ const cases: UseCase[] = [
   },
   {
     id: "customer-accounts",
-    title: "Customer account changes",
+    title: "What else could change along with an email address?",
     scenario: "A support assistant helps a customer who has lost access to their account, after checking their identity.",
     intent: "Restore access for the verified customer, without changing anything else on the account.",
     authority: "The support team may update contact details once identity is checked. Credits above ₹4,000 need a team lead.",
@@ -67,7 +67,7 @@ const cases: UseCase[] = [
   },
   {
     id: "workflows",
-    title: "Multi-step tasks",
+    title: "Does step three still match what was approved?",
     scenario: "An operations assistant sets up a new contractor: creates an account, gives access to a project and orders a laptop.",
     intent: "Set up one contractor on one project for 90 days, with the equipment that project needs.",
     authority: "HR operations lets the assistant do these three steps, but not give administrator roles, and not order equipment above a set price.",
@@ -78,7 +78,7 @@ const cases: UseCase[] = [
   },
   {
     id: "agent-apis",
-    title: "AI using your business software",
+    title: "Can an AI keep using a permission after it ends?",
     scenario: "An AI system looks up orders for support tickets, and issues refunds through your business software.",
     intent: "Look up orders for open tickets. Issue refunds only as in the refunds example.",
     authority: "The AI system gets one permission for refunds, with limits and an end date. Looking up orders is a separate permission.",

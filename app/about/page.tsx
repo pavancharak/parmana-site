@@ -69,7 +69,7 @@ export default function AboutPage() {
       <Section tone="light" label="Why we exist">
         <div className="grid-2">
           <div>
-            <SectionHeading eyebrow="Why we exist" title="AI now acts. The check on it is often missing." />
+            <SectionHeading eyebrow="Why we exist" title="Who checks the AI when it acts for you?" />
           </div>
           <div className="prose">
             <p>
@@ -88,7 +88,7 @@ export default function AboutPage() {
       <Section tone="soft" label="What we believe">
         <SectionHeading
           eyebrow="What we believe"
-          title="Five things we design around."
+          title="What must be true before you trust an AI action?"
         />
         <ol className="principles" aria-label="Beliefs">
           {beliefs.map((p) => (
@@ -101,7 +101,7 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="light" label="What we don’t rely on">
-        <SectionHeading eyebrow="What we don’t rely on" title="Good intentions and a single click aren’t safeguards." />
+        <SectionHeading eyebrow="What we don’t rely on" title="What do you rely on today that isn’t a safeguard?" />
         <ul className="checklist">
           {notRelied.map((r) => (
             <li key={r}>{r}</li>

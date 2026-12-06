@@ -102,8 +102,8 @@ export default function HomePage() {
 
       <Section tone="soft" label="Approval alone is not enough">
         <SectionHeading
-          eyebrow="The problem"
-          title="A click of approve doesn’t keep an action within limits."
+          eyebrow="Ask yourself"
+          title="Who approved this, and what exactly did they agree to?"
           text="Most AI actions today rely on a person saying yes. That helps only if the approval is tied to the action that actually runs."
         />
         <div className="grid-3">
@@ -118,8 +118,8 @@ export default function HomePage() {
 
       <Section tone="light" label="What the approval is checked against">
         <SectionHeading
-          eyebrow="A real mismatch"
-          title="The approval said yes to one thing. The system tried to do another."
+          eyebrow="Test it"
+          title="Would your system notice the difference?"
           text={
             <>
               <p>
@@ -157,7 +157,7 @@ export default function HomePage() {
       <Section tone="dark" label="What you get">
         <SectionHeading
           eyebrow="What you get"
-          title="Control you can see, and proof you can share."
+          title="What could you prove to an auditor next month?"
         />
         <ul className="rule-list">
           {benefits.map((b) => (
@@ -173,7 +173,7 @@ export default function HomePage() {
       </Section>
 
       <Section tone="soft" label="Where it helps">
-        <SectionHeading eyebrow="Examples" title="Where AI acts on money, records and systems." />
+        <SectionHeading eyebrow="Examples" title="Where would this matter in your business?" />
         <ul className="rule-list">
           {examples.map((e) => (
             <li key={e.title}>
@@ -188,7 +188,7 @@ export default function HomePage() {
       </Section>
 
       <Section tone="light" label="What it doesn’t do">
-        <SectionHeading eyebrow="Limits" title="We’d rather you know these up front." />
+        <SectionHeading eyebrow="Limits" title="What would it not catch?" />
         <ul className="checklist">
           <li>It checks only the actions that go through Parmana. An AI system that contacts your software directly is not checked yet.</li>
           <li>It doesn’t judge what an AI writes. It limits what the AI can do, not what it says.</li>
@@ -197,7 +197,7 @@ export default function HomePage() {
       </Section>
 
       <CallToAction
-        heading="Keep AI within the authority you give it."
+        heading="Which AI action should you check first?"
         text="Tell us about one task where an AI would act. We’ll show you who approves it, what limits apply, and what the record would look like."
       />
     </>

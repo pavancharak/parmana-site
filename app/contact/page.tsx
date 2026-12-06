@@ -54,7 +54,7 @@ export default function ContactPage() {
       </Hero>
 
       <Section tone="light" label="Types of inquiry">
-        <SectionHeading eyebrow="Inquiries" title="Three kinds of conversation." />
+        <SectionHeading eyebrow="Inquiries" title="Which conversation is yours?" />
         <ul className="rule-list">
           {inquiries.map((i) => (
             <li key={i.title}>
@@ -68,7 +68,7 @@ export default function ContactPage() {
       <Section tone="soft" label="Next steps">
         <div className="grid-2">
           <div>
-            <SectionHeading eyebrow="Next steps" title="What happens after you get in touch." />
+            <SectionHeading eyebrow="Next steps" title="What would happen next?" />
           </div>
           <ol className="steps-ordered">
             {nextSteps.map((s) => (
@@ -85,7 +85,7 @@ export default function ContactPage() {
           <div>
             <SectionHeading
               eyebrow="Send an inquiry"
-              title="Describe the task."
+              title="What would you want checked?"
               text={
                 <>
                   <p>Use our inquiry survey to describe the task. It opens in a new tab.</p>

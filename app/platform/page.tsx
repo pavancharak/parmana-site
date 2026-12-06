@@ -89,7 +89,7 @@ export default function PlatformPage() {
       </Hero>
 
       <Section tone="light" label="Features">
-        <SectionHeading eyebrow="Features" title="Seven features, each with its status." />
+        <SectionHeading eyebrow="Features" title="What does it do today, and what doesn’t it yet?" />
         <ol className="rule-list" aria-label="Product features">
           {features.map((m) => (
             <li key={m.title}>
@@ -130,7 +130,7 @@ export default function PlatformPage() {
           <div>
             <SectionHeading
               eyebrow="The record"
-              title="Each action leaves a record of the approval behind it."
+              title="Could you show which approval an action came from?"
               text={
                 <p>
                   The record ties together the request, the rule that applied, the approval and the result, so you can see the approval matched the action that ran.
@@ -145,7 +145,7 @@ export default function PlatformPage() {
       <Section tone="dark" label="For developers">
         <SectionHeading
           eyebrow="For developers"
-          title="Guides and code to connect your systems."
+          title="How would your systems connect?"
           text={
             <p>
               Our developer guide explains how to connect your systems. The code is open source under the Apache 2.0 license.
@@ -167,7 +167,7 @@ export default function PlatformPage() {
       <Section tone="light" label="Not yet covered">
         <SectionHeading
           eyebrow="Not yet"
-          title="What isn’t covered yet."
+          title="What would still get past it?"
           text="We state these plainly, so you never assume a path is protected when it isn’t."
         />
         <ul className="rule-list">
