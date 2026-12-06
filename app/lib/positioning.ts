@@ -5,8 +5,7 @@ export const positioning = {
   principle: "Parmana checks every action before it runs, and stops anything that doesn’t match your approval.",
   summary:
     "AI now takes real actions for your business: refunds, supplier payments, changes to records. Parmana makes sure each action matches the approval you gave, before it happens, so leaders can show with evidence, not just logs, that a decision was carried through to execution.",
-  footer:
-    "Parmana Systems helps leaders keep AI within the limits they set, and show with evidence that each decision was carried through. Each action is checked before it runs, and every decision is recorded.",
+  footer: "Parmana Systems keeps AI within the limits you set, with evidence afterwards.",
   pillars: [
     {
       title: "Pre-execution control",

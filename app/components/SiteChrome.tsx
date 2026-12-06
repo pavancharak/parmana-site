@@ -42,7 +42,6 @@ export function SiteFooter() {
               <span>{siteName}</span>
             </Link>
             <p>{positioning.footer}</p>
-            <p className="footer-principle">{positioning.principle}</p>
           </div>
           <nav className="footer-links" aria-label="Footer navigation">
             {footerGroups.map((group) => (
