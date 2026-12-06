@@ -21,16 +21,20 @@ export const siteBanner = {
 };
 
 export const primaryNav = [
-  { href: "/problem", label: "Control and evidence" },
+  { href: "/platform", label: "Platform" },
+  { href: "/problem", label: "The problem" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/evidence", label: "Evidence" },
 ];
 
 export const footerGroups = [
   {
     title: "Explore",
     links: [
-      { href: "/problem", label: "Control and evidence" },
+      { href: "/platform", label: "Platform" },
+      { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
+      { href: "/evidence", label: "Evidence and trust" },
       { href: "/ai-will-change-human-work", label: "AI and human judgment" },
     ],
   },
