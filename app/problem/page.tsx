@@ -60,7 +60,7 @@ export default function ProblemPage() {
       <Section tone="soft" label="What is missing">
         <SectionHeading
           eyebrow="What is missing"
-          title="What would have to be true for an approval to hold?"
+          title="What would an outsider need, to check it for themselves?"
         />
         <div className="grid-3">
           <div className="card">

@@ -15,7 +15,7 @@ const path = [
   { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
   { label: "Final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
   { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Record", text: "The decision and the result are recorded, for anyone to check." },
+  { label: "Record", text: "The decision and the result are signed, so anyone can check them without relying on us." },
 ];
 
 const steps = [
@@ -37,7 +37,7 @@ const steps = [
   },
   {
     title: "Keep a record anyone can check",
-    text: "The decision and the result are recorded. Anyone can check the record without relying on us.",
+    text: "The decision and the result are signed. Anyone can check them with the public key, without relying on us.",
   },
 ];
 

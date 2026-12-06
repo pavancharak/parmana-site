@@ -71,7 +71,7 @@ export default function HomePage() {
     <>
       <Hero
         eyebrow="Parmana"
-        title="If your AI issued a $5,000 refund tonight, could you prove someone approved that amount?"
+        title="If your AI issued a $5,000 refund tonight, could anyone verify it matched your decision, without relying on you or on us?"
         actions={
           <>
             <a className="button button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
@@ -91,6 +91,18 @@ export default function HomePage() {
       >
         <p>{positioning.summary}</p>
       </Hero>
+
+      <Section tone="soft" label="The core problem">
+        <SectionHeading
+          eyebrow="The core problem"
+          title="Decisions can be enforced in AI systems, yet no outsider can check that they were."
+          text={
+            <p>
+              Most businesses can’t show, in a form anyone can verify, that an AI action matched the decision behind it. The record usually comes from the system that acted, and the approval is often kept apart from what ran. Parmana’s aim is a signed record that anyone can verify with a public key, without relying on Parmana.
+            </p>
+          }
+        />
+      </Section>
 
       <Section tone="light" label="How it works">
         <LifecycleFlow
@@ -157,7 +169,7 @@ export default function HomePage() {
       <Section tone="dark" label="What you get">
         <SectionHeading
           eyebrow="What you get"
-          title="What could you prove to an auditor next month?"
+          title="What could an outsider verify next month, without asking you?"
         />
         <ul className="rule-list">
           {benefits.map((b) => (
