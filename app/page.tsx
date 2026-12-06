@@ -179,7 +179,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Team"
           title="The team behind Parmana"
-          text="Parmana is built by Pavan Charak and Mohinder Singh Charak."
+          text="Parmana is built by a father and son team, Mohinder Singh Charak and Pavan Charak, working on the execution trust problem in autonomous systems."
         />
         <div className="grid-2">
           {team.map((m) => (
