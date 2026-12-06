@@ -3,7 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "./MobileNav";
 import { positioning } from "../lib/positioning";
-import { bookingUrl, externalLinks, footerGroups, primaryNav, siteName } from "../lib/site";
+import { bookingUrl, externalLinks, footerGroups, primaryNav, siteBanner, siteName } from "../lib/site";
+
+export function SiteBanner() {
+  if (!siteBanner.text) return null;
+
+  return (
+    <div className="site-banner">
+      <div className="wrap site-banner-inner">
+        <p>{siteBanner.text}</p>
+        <Link href={siteBanner.href}>
+          {siteBanner.linkLabel} <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   return (

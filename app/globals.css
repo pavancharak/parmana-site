@@ -397,6 +397,36 @@ a:hover {
   transform: translateX(3px);
 }
 
+/* ---------- Site banner (announcement above the header) ---------- */
+
+.site-banner {
+  background: var(--color-ink);
+  color: #f3f5f4;
+  font-size: var(--fs-small);
+}
+
+.site-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-2);
+  text-align: center;
+}
+
+.site-banner p {
+  margin: 0;
+}
+
+.site-banner a {
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Header and navigation ---------- */
 
 .site-header {

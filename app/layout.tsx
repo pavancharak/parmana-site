@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { SiteBanner, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { positioning } from "./lib/positioning";
 import { githubUrl, siteName, siteUrl } from "./lib/site";
 
@@ -89,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={inter.className}>
         <a className="skip-link" href="#main">Skip to content</a>
+        <SiteBanner />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
