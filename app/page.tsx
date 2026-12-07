@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
-import { ApprovalVsExecution, LifecycleFlow } from "./components/Diagrams";
-import { MermaidDiagram } from "./components/MermaidDiagram";
-import { positioning } from "./lib/positioning";
+import { AuthorizationDemo } from "./components/AuthorizationDemo";
 import { bookingUrl, siteName } from "./lib/site";
 
-const homeTitle = `${siteName} | ${positioning.tagline}`;
+const homeTitle = `${siteName} | Your credentials are valid. But is your action authorized?`;
 const homeDescription =
-  "Parmana checks every AI action against your approval before it runs, and keeps signed evidence of what ran, which anyone can verify independently.";
+  "Valid credentials do not guarantee authorized actions. Parmana enforces the authority your business delegates before an action executes, and keeps verifiable evidence of the decision.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -18,197 +15,346 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription },
 };
 
-const diagram = `flowchart LR
-  A["You approve one action"] --> B["Pre-execution control: checked before it runs"]
-  B -->|matches| C["Runs once"]
-  B -->|differs| D["Stopped"]
-  C --> E["Post-execution evidence: signed record"]
-  classDef check fill:#e1f0ec,stroke:#0b6e66,stroke-width:2px,color:#084f49
-  class B,E check`;
-
-const diagramFallback =
-  "You approve one action. Pre-execution control checks it before it runs. If it matches, it runs once. If anything differs, it is stopped. Post-execution evidence keeps a signed record either way.";
-
-const team = [
-  { name: "Pavan Dev Singh Charak", role: "Son", photo: "/team/pavan-charak.png", linkedin: "https://www.linkedin.com/in/pavancharak/" },
-  { name: "Mohinder Singh Charak", role: "Father", photo: "/team/mohinder-singh-charak.png", linkedin: "https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" },
+const problemScenarios = [
+  {
+    title: "Stolen but valid credentials",
+    text: "An attacker uses a real user’s credentials. Every login check passes, because the credentials are genuine.",
+  },
+  {
+    title: "Access beyond the job",
+    text: "An administrator reaches resources outside their legitimate responsibility. Their role allows the access, so nothing stops it.",
+  },
+  {
+    title: "An API key used out of scope",
+    text: "A key issued for one purpose is used for operations it was never meant to cover.",
+  },
+  {
+    title: "An AI agent over its limit",
+    text: "An agent with valid credentials issues a refund larger than the amount the business delegated to it.",
+  },
+  {
+    title: "A service account acting unasked",
+    text: "An authenticated service account performs an operation that nobody authorized. The system sees a valid identity and a valid request.",
+  },
 ];
 
-const steps = [
-  { label: "Set your rules", text: "Decide who can approve what, and up to what amount." },
-  { label: "AI asks", text: "An AI system asks to do something, such as issue a refund." },
-  { label: "You approve", text: "A named person approves that one action, where your rules require it." },
-  { label: "Control: check", text: "Right before it runs, the action is compared with the approval." },
-  { label: "It runs, once", text: "Only the approved action runs, and only once." },
-  { label: "Evidence: record", text: "A signed record of who approved what, and what happened, is kept as evidence anyone can verify independently." },
+const securityLayers = [
+  { layer: "Authentication", question: "Who are you?", role: "Confirms the identity behind a request." },
+  { layer: "Identity and access management (IAM)", question: "What permissions have been assigned?", role: "Records which roles and permissions an identity holds." },
+  { layer: "API gateway", question: "Can this request reach this API?", role: "Controls access to endpoints, and validates credentials and traffic at the edge." },
+  { layer: "Policy engine", question: "Does the request satisfy the configured rules?", role: "Evaluates requests against the rules it has been given." },
+  { layer: "AI guardrails", question: "Does the model’s proposed behaviour satisfy its constraints?", role: "Shapes and screens what a model proposes to do." },
+  { layer: "Parmana", question: "Is this action within the authority the business delegated, and is that authority enforced before execution?", role: "Compares each requested action with the delegated authority, and stops anything outside it before it runs." },
 ];
 
-const control = [
-  { title: "Clear limits", text: "Write down what each AI system may do, up to what amount, and who must approve it." },
-  { title: "One approval, one action", text: "An approval covers one payment or change, and can’t be used twice." },
-  { title: "Checked right before it runs", text: "Anything that doesn’t match the approval is stopped, whatever the AI says." },
+const stages = [
+  {
+    key: "AUTHORITY",
+    title: "Define what is delegated",
+    text: "The business sets the boundaries: which agent or user may act, for which merchants or systems, up to what amount, and which actions need an explicit approval.",
+  },
+  {
+    key: "AUTHORIZATION",
+    title: "Evaluate each request",
+    text: "Each requested action is checked against the applicable authority and constraints. The same rules and the same request produce the same decision, and anything the rules do not cover is denied.",
+  },
+  {
+    key: "EXECUTION",
+    title: "Enforce before it runs",
+    text: "The authorization decision is enforced before the protected operation executes. A denied action does not reach the system it would change.",
+  },
+  {
+    key: "EVIDENCE",
+    title: "Record the decision",
+    text: "The decision and its result are signed, so anyone with the public key can check that the record has not been changed since it was signed.",
+  },
 ];
 
-const evidence = [
-  { title: "Signed records", text: "Each decision and result is signed when it happens." },
-  { title: "Verifiable independently", text: "Anyone can verify the evidence with the public key, without trusting Parmana or your AI system." },
-  { title: "Built for regulation", text: "Keeping this record is a regulatory requirement for many businesses. Check which rules apply to you." },
+const useCases = [
+  {
+    title: "Banking and financial operations",
+    text: "Limits on transfers and approvals that a system or agent may act on, with a record of each decision.",
+  },
+  {
+    title: "Payment processing",
+    text: "Refunds and payouts checked against the amount, merchant and conditions the business set.",
+  },
+  {
+    title: "AI-powered refunds",
+    text: "An assistant may refund up to a limit, for an eligible transaction, with a named approval for anything above it.",
+  },
+  {
+    title: "Enterprise ERP and CRM workflows",
+    text: "Changes to records, pricing or customer data limited to the scope each user or agent was given.",
+  },
+  {
+    title: "Autonomous procurement",
+    text: "Purchase orders checked against approved suppliers, budgets and spending categories before they are placed.",
+  },
+  {
+    title: "AI agents accessing business APIs",
+    text: "Each call an agent makes to a business API is checked against what the business delegated, not only against its credentials.",
+  },
+];
+
+const architecture = [
+  {
+    title: "Authority definition",
+    text: "Delegated authority is written down as rules: the actions, amounts, merchants or systems in scope, and the approvals each action needs.",
+  },
+  {
+    title: "Credential and scope validation",
+    text: "Parmana confirms who is acting and that the request falls within the scope that identity was given. This complements authentication; it does not replace it.",
+  },
+  {
+    title: "Deterministic authorization",
+    text: "Rules are evaluated in order, the first matching rule decides, and no matching rule denies. The same inputs produce the same result.",
+  },
+  {
+    title: "Execution enforcement",
+    text: "The decision is applied before the protected operation runs. An action that is not authorized does not reach that operation.",
+  },
+  {
+    title: "Cryptographic signing and verification",
+    text: "Each decision is signed with Ed25519 by default. ML-DSA-65, a post-quantum signature, can be configured, and a hybrid mode signs with both. Verification uses the public keys and does not require trusting Parmana’s servers.",
+  },
+  {
+    title: "Tamper-evident evidence",
+    text: "Any change to a signed record breaks its signature, so an altered record fails verification.",
+  },
+  {
+    title: "Integration with existing systems",
+    text: "Parmana sits in front of the operations you route through it. Your identity provider, API gateway and policy engine keep their roles.",
+  },
 ];
 
 export default function HomePage() {
   return (
-    <>
-      <Hero
-        eyebrow="Parmana"
-        title="Can you prove every AI action was checked before it ran, and show it afterwards?"
-        actions={
-          <>
-            <a className="button button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-              Talk to us <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <a className="button button-ghost" href="/how-it-works">See how it works</a>
-          </>
-        }
-        visual={
-          <MermaidDiagram
-            code={diagram}
-            label="Diagram: you approve one action, pre-execution control checks it before it runs, it runs once if it matches or is stopped if anything differs, and post-execution evidence keeps a signed record."
-            fallback={diagramFallback}
-          />
-        }
-      >
-        <p>{positioning.summary}</p>
-      </Hero>
-
-      <Section tone="soft" label="Two themes">
-        <SectionHeading
-          eyebrow="Two themes"
-          title="Control before the action. Evidence after it."
-          text="Parmana is built around these two things, and nothing else on this site is a separate product."
-        />
-        <div className="grid-2">
-          {positioning.pillars.map((p) => (
-            <div key={p.title} className="card">
-              <p className="h3">{p.title}</p>
-              <p className="body-text">{p.text}</p>
-            </div>
-          ))}
+    <div className="home-brief">
+      {/* 1. Hero */}
+      <section className="hb-hero" aria-labelledby="hero-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Parmana Systems</p>
+          <h1 id="hero-title" className="hb-display">Your credentials are valid. But is your action authorized?</h1>
+          <p className="hb-lede">
+            Your systems authenticate users. Your APIs validate credentials. But who ensures that every requested action stays within the authority your business actually granted?
+          </p>
+          <div className="hb-actions">
+            <a className="hb-button hb-button-primary" href="/how-it-works">Explore How It Works</a>
+            <a className="hb-button hb-button-ghost" href="#demonstration">See a Live Demonstration</a>
+          </div>
+          <p className="hb-tagline">Keep control when software and AI act for your business.</p>
         </div>
-      </Section>
+      </section>
 
-      <Section tone="light" label="How it works">
-        <LifecycleFlow
-          steps={steps}
-          highlight={[3, 5]}
-          caption="Control checks each action before it runs. Evidence keeps the signed record afterwards."
-        />
-      </Section>
+      {/* 2. Problem */}
+      <section className="hb-section" aria-labelledby="problem-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">The problem</p>
+          <h2 id="problem-title" className="hb-h2">Valid access can still produce unauthorized actions.</h2>
+          <p className="hb-body">
+            Authentication success does not mean authorization success. Each of these actions can pass every identity and access check and still be outside what the business allowed.
+          </p>
+          <ol className="hb-cards hb-cards-numbered">
+            {problemScenarios.map((s, i) => (
+              <li key={s.title} className="hb-card">
+                <span className="hb-card-index" aria-hidden="true">{i + 1}</span>
+                <h3 className="hb-h3">{s.title}</h3>
+                <p className="hb-body-sm">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="hb-callout">
+            <strong>Authentication establishes identity.</strong> Authorization establishes what an identity is permitted to do. Parmana ensures that delegated authority is enforced before an action reaches execution.
+          </p>
+        </div>
+      </section>
 
-      <Section tone="light" label="Pre-execution control">
-        <SectionHeading
-          eyebrow="Control"
-          title="Would your system notice a different action before it runs?"
-          text={
-            <>
-              <p>
-                <strong>Did someone approve it?</strong> {positioning.approvalQuestion}
-              </p>
-              <p>
-                <strong>Does the approval match the action?</strong> {positioning.enforcementQuestion}
-              </p>
-            </>
-          }
-        />
-        <ApprovalVsExecution
-          approved={{
-            title: "What was approved",
-            lines: [
-              "Action: refund",
-              "Item: order 1842",
-              "Amount: up to ₹40,000, to the original payment method",
-              "Reason: arrived damaged, photos on file",
-            ],
-          }}
-          executed={{
-            title: "What the system tried to do",
-            lines: [
-              "Action: refund",
-              "Item: order 1842",
-              "Amount: ₹4,00,000",
-              "Method: a new bank account",
-            ],
-          }}
-          mismatch="The approval was for a smaller refund, to a different account. Control stops this before it runs."
-        />
-        <ul className="rule-list" style={{ marginTop: "var(--space-5)" }}>
-          {control.map((c) => (
-            <li key={c.title}>
-              <p className="rule-item-title">{c.title}</p>
-              <p className="rule-item-text">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* 3. Demonstration */}
+      <section className="hb-section hb-section-alt" aria-labelledby="demo-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Demonstration</p>
+          <h2 id="demo-title" className="hb-h2">The same credentials, two different outcomes.</h2>
+          <p className="hb-body">
+            An AI agent has valid API credentials and asks for a refund of ₹50,000. The business delegated up to ₹5,000, for Merchant A only. Change the amount or the merchant to see how the decision changes.
+          </p>
+          <AuthorizationDemo />
+        </div>
+      </section>
 
-      <Section tone="dark" label="Post-execution evidence">
-        <SectionHeading
-          eyebrow="Evidence"
-          title="What evidence could an outsider verify independently next month, without asking you?"
-        />
-        <ul className="rule-list">
-          {evidence.map((e) => (
-            <li key={e.title}>
-              <p className="rule-item-title">{e.title}</p>
-              <p className="rule-item-text">{e.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* 4. Why existing security is not enough */}
+      <section className="hb-section" aria-labelledby="layers-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Why existing security is not enough</p>
+          <h2 id="layers-title" className="hb-h2">Each control answers a different question.</h2>
+          <p className="hb-body">
+            Authentication, IAM, API gateways, policy engines and AI guardrails are all necessary. None of them, on its own, confirms that a specific action is within the authority the business delegated and that this was enforced before execution.
+          </p>
+          <div className="hb-table-wrap">
+            <table className="hb-table">
+              <thead>
+                <tr>
+                  <th scope="col">Control</th>
+                  <th scope="col">Question it answers</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                {securityLayers.map((row) => (
+                  <tr key={row.layer} className={row.layer === "Parmana" ? "hb-row-highlight" : undefined}>
+                    <th scope="row">{row.layer}</th>
+                    <td>{row.question}</td>
+                    <td>{row.role}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="hb-body-sm hb-note">
+            These controls are not incapable of authorization. Parmana addresses one specific problem: enforcing the authority a business has delegated across autonomous execution. It is not an authentication provider, an IAM replacement, an API gateway or an AI guardrail.
+          </p>
+        </div>
+      </section>
 
-      <Section tone="soft" label="What it doesn’t do">
-        <SectionHeading eyebrow="Limits" title="What would it not cover?" />
-        <ul className="checklist">
-          <li>Control and evidence cover only the actions that go through Parmana. An AI system that contacts your software directly is not covered yet.</li>
-          <li>Parmana doesn’t judge what an AI writes. It limits what the AI can do, not what it says.</li>
-          <li>It proves the rules were applied and records what happened. It doesn’t prove the rules were right or lawful.</li>
-        </ul>
-      </Section>
+      {/* 5. How Parmana works */}
+      <section className="hb-section hb-section-alt" aria-labelledby="how-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">How Parmana works</p>
+          <h2 id="how-title" className="hb-h2">Four connected stages, from the business’s delegation to its record.</h2>
 
-      <Section id="team" tone="light" label="The team behind Parmana">
-        <SectionHeading
-          eyebrow="Team"
-          title="The team behind Parmana"
-          text="Parmana is built by a father and son team: Mohinder Singh Charak, father, and Pavan Dev Singh Charak, son. They are working on the execution trust problem in autonomous systems."
-        />
-        <div className="grid-2">
-          {team.map((m) => (
-            <div key={m.name} className="card">
+          <figure className="hb-diagram" aria-labelledby="diagram-caption">
+            <ol className="hb-flow">
+              <li className="hb-flow-node">Your system or agent requests an action</li>
+              <li className="hb-flow-arrow" aria-hidden="true">→</li>
+              <li className="hb-flow-node hb-flow-node-accent">Parmana evaluates the request against the delegated authority</li>
+              <li className="hb-flow-arrow" aria-hidden="true">→</li>
+              <li className="hb-flow-node">Allowed: the operation runs once</li>
+            </ol>
+            <p className="hb-flow-branch">Denied: the operation is stopped before execution</p>
+            <p className="hb-flow-branch hb-flow-branch-accent">Either way: a signed decision record is kept as evidence</p>
+            <figcaption id="diagram-caption" className="hb-body-sm">
+              Request path. Parmana sits between the request and the protected operation, and produces a signed record of each decision.
+            </figcaption>
+          </figure>
+
+          <ol className="hb-stages">
+            {stages.map((s, i) => (
+              <li key={s.key} className="hb-stage">
+                <p className="hb-stage-key">
+                  <span className="hb-stage-num" aria-hidden="true">{i + 1}</span> {s.key}
+                </p>
+                <h3 className="hb-h3">{s.title}</h3>
+                <p className="hb-body-sm">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 6. Use cases */}
+      <section className="hb-section" aria-labelledby="usecases-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Real business applications</p>
+          <h2 id="usecases-title" className="hb-h2">Where delegated authority matters.</h2>
+          <p className="hb-body-sm hb-note">These are illustrations of where the approach applies, not published customer results.</p>
+          <ul className="hb-cards">
+            {useCases.map((u) => (
+              <li key={u.title} className="hb-card">
+                <h3 className="hb-h3">{u.title}</h3>
+                <p className="hb-body-sm">{u.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. Technical architecture */}
+      <section id="architecture" className="hb-section hb-section-alt" aria-labelledby="arch-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Technical architecture</p>
+          <h2 id="arch-title" className="hb-h2">How the pieces fit together.</h2>
+          <ul className="hb-arch">
+            {architecture.map((a) => (
+              <li key={a.title} className="hb-arch-item">
+                <h3 className="hb-h3">{a.title}</h3>
+                <p className="hb-body-sm">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="hb-callout">
+            <p>
+              <strong>What the signature proves.</strong> It proves that the record has not been altered since it was signed, and that the key holder signed it.
+            </p>
+            <p>
+              <strong>What it does not prove.</strong> A valid signature does not prove that the underlying business event happened as recorded, or that the rules themselves were right or lawful. Integrity of the record and truth of the event are separate questions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Team (kept so the site’s footer link to /#team still works) */}
+      <section id="team" className="hb-section" aria-labelledby="team-title">
+        <div className="hb-wrap">
+          <p className="hb-eyebrow">Team</p>
+          <h2 id="team-title" className="hb-h2">The team behind Parmana</h2>
+          <p className="hb-body">
+            Parmana is built by a father and son team: Mohinder Singh Charak, father, and Pavan Dev Singh Charak, son. They are working on the execution trust problem in autonomous systems.
+          </p>
+          <div className="hb-team">
+            <div className="hb-card">
               <Image
-                src={m.photo}
-                alt={`Photo of ${m.name}`}
-                width={160}
-                height={160}
+                src="/team/pavan-charak.png"
+                alt="Photo of Pavan Dev Singh Charak"
+                width={120}
+                height={120}
                 unoptimized
-                style={{ borderRadius: "50%", objectFit: "cover", width: 160, height: 160 }}
+                style={{ borderRadius: "50%", objectFit: "cover", width: 120, height: 120 }}
               />
-              <p className="h3" style={{ marginTop: "var(--space-3)" }}>{m.name}</p>
-              <p className="body-text">{m.role}</p>
-              <p className="body-text">
-                <a href={m.linkedin} target="_blank" rel="noopener noreferrer">
+              <h3 className="hb-h3">Pavan Dev Singh Charak</h3>
+              <p className="hb-body-sm">Son</p>
+              <p className="hb-body-sm">
+                <a href="https://www.linkedin.com/in/pavancharak/" target="_blank" rel="noopener noreferrer">
                   LinkedIn <span aria-hidden="true">↗</span>
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </p>
             </div>
-          ))}
+            <div className="hb-card">
+              <Image
+                src="/team/mohinder-singh-charak.png"
+                alt="Photo of Mohinder Singh Charak"
+                width={120}
+                height={120}
+                unoptimized
+                style={{ borderRadius: "50%", objectFit: "cover", width: 120, height: 120 }}
+              />
+              <h3 className="hb-h3">Mohinder Singh Charak</h3>
+              <p className="hb-body-sm">Father</p>
+              <p className="hb-body-sm">
+                <a href="https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <CallToAction
-        heading="Which AI action should you control and record first?"
-        text="Tell us about one task where an AI would act. We’ll show you how it would be checked before it runs, and what the signed record would look like."
-      />
-    </>
+      {/* 8. Final CTA */}
+      <section className="hb-final" aria-labelledby="final-title">
+        <div className="hb-wrap">
+          <h2 id="final-title" className="hb-h2">Your systems already know who has access.</h2>
+          <p className="hb-lede">Make sure they know what that access actually permits.</p>
+          <div className="hb-actions">
+            <a className="hb-button hb-button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Request a Demonstration <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a className="hb-button hb-button-ghost" href="#architecture">Explore the Technical Architecture</a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
