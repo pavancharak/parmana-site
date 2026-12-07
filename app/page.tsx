@@ -155,7 +155,12 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Relationship to existing tools"
           title="Existing infrastructure controls access. Parmana enforces delegated authority."
-          text={<p>Identity, access control, API gateways, policy engines and AI guardrails stay in place. Parmana works alongside them. It does not replace them, and it does not claim to solve every security problem.</p>}
+          text={
+            <>
+              <p>{positioning.coreStatement}</p>
+              <p>Identity, access control, API gateways, policy engines and AI guardrails stay in place. Parmana works alongside them. It does not replace them, and it does not claim to solve every security problem.</p>
+            </>
+          }
         />
         <a className="button button-ghost" href="/problem#where-it-fits">Compare the approaches</a>
       </Section>
