@@ -190,7 +190,7 @@ export default function HomePage() {
           <p className="hb-body">
             Authentication, IAM, API gateways, policy engines and AI guardrails are all necessary. None of them, on its own, confirms that a specific action is within the authority the business delegated and that this was enforced before execution.
           </p>
-          <div className="hb-table-wrap">
+          <div className="hb-table-wrap" role="region" aria-label="Control comparison" tabIndex={0}>
             <table className="hb-table">
               <thead>
                 <tr>
