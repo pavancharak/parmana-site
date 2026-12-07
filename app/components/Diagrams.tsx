@@ -36,7 +36,7 @@ export function AuthorityBoundary() {
     <figure className="figure arch-figure" aria-label="Diagram of delegated authority, an AI agent, the enforcement boundary and signed evidence">
       <div className="arch" style={{ gridTemplateColumns: "1fr" }}>
         <div className="arch-node">
-          <p className="arch-kicker">Declared by the business</p>
+          <p className="arch-kicker">Authority delegated by the business</p>
           <p className="arch-title">Refunds up to ₹5,000, verified transactions only</p>
         </div>
         <span className="arch-arrow" aria-hidden="true">↓</span>
