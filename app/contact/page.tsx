@@ -4,7 +4,7 @@ import { bookingUrl, inquiryUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Parmana about pre-execution control and post-execution evidence for AI actions, or a partnership.",
+  "Contact Parmana about delegated authority and signed evidence for AI actions, or a partnership.",
   "/contact",
 );
 
@@ -19,11 +19,11 @@ const inquiries = [
   },
   {
     title: "Research query",
-    text: "You work on access control, record keeping or human review, and want to discuss pre-execution control and post-execution evidence.",
+    text: "You work on access control, record keeping or human review, and want to discuss delegated authority and signed evidence.",
   },
   {
     title: "Pilot program query",
-    text: "You want to try pre-execution control and post-execution evidence on one real workflow before deciding anything more widely.",
+    text: "You want to try delegated authority and signed evidence on one real workflow before deciding anything more widely.",
   },
 ];
 
@@ -38,7 +38,7 @@ export default function ContactPage() {
     <>
       <Hero
         eyebrow="Contact"
-        title="Which AI action should be controlled before it runs, and recorded afterwards?"
+        title="Which action should your business's delegated authority be enforced on first?"
         actions={
           <>
             <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">

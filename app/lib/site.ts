@@ -21,7 +21,7 @@ export const siteBanner = {
 };
 
 export const primaryNav = [
-  { href: "/problem", label: "Control and evidence" },
+  { href: "/problem", label: "The problem" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
@@ -29,7 +29,7 @@ export const footerGroups = [
   {
     title: "Explore",
     links: [
-      { href: "/problem", label: "Control and evidence" },
+      { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/ai-will-change-human-work", label: "AI and human judgment" },
     ],

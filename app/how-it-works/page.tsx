@@ -3,91 +3,88 @@ import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "How it works",
-  "How Parmana controls each AI action before it runs, and keeps signed evidence that anyone can verify independently.",
+  "How it works: authority, authorization, execution and evidence",
+  "How Parmana enforces the authority a business delegates before an action executes, and keeps signed evidence that anyone can verify independently.",
   "/how-it-works",
 );
 
 const path = [
-  { label: "Your rules", text: "You write down who can approve what, and up to what limit." },
-  { label: "AI request", text: "An AI system asks to do something, with the details." },
-  { label: "Rule check", text: "The request is checked against your rules. If no rule covers it, it is stopped." },
-  { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
-  { label: "Control: final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
-  { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them independently." },
+  { label: "Credentials", text: "The agent or user presents valid credentials. This establishes identity, not permission." },
+  { label: "Authority", text: "The business has defined what is delegated: actions, amounts, merchants or systems, and any approvals required." },
+  { label: "Authorization", text: "The requested action is evaluated against that authority. If no rule permits it, it is denied." },
+  { label: "Execution", text: "The decision is enforced before the protected operation runs. A denied action does not reach it." },
+  { label: "Evidence", text: "The decision and its result are signed, so anyone with the public key can verify them independently." },
 ];
 
-const control = [
+const stages = [
   {
-    title: "Write your rules",
-    text: "Each rule says what an action can do, the amount or scope it allows, and who can approve it. Changes to rules are dated.",
+    key: "1. Authority",
+    title: "Define the boundaries",
+    text: "The business writes down what it delegates: which agent or user may act, for which merchants or systems, up to what amount, and which actions need an explicit approval. Changes to these rules are dated.",
   },
   {
-    title: "Check every request",
-    text: "Every request is checked against your rules. If no rule covers it, it is stopped. What an AI says about itself doesn’t count as proof.",
+    key: "2. Authorization",
+    title: "Evaluate each request",
+    text: "Each requested action is checked against the applicable authority and constraints. Rules are evaluated in order, the first matching rule decides, and a request no rule covers is denied.",
   },
   {
-    title: "Check again just before it runs",
-    text: "If the amount, the account or the item has changed, it is stopped and must be approved again.",
-  },
-];
-
-const evidence = [
-  {
-    title: "Sign the decision and the result",
-    text: "Each decision and what happened are signed when they occur, so the record can’t be altered quietly afterwards.",
+    key: "3. Execution",
+    title: "Enforce before it runs",
+    text: "The authorization decision is enforced before the protected operation executes. What the AI says about itself is not treated as proof of authority.",
   },
   {
-    title: "Verify without trusting us",
-    text: "Anyone can check a record with the public key. They don’t need access to Parmana or your AI system.",
+    key: "4. Evidence",
+    title: "Record the decision",
+    text: "The decision and the result are signed when they occur, so the record cannot be changed quietly afterwards. Anyone can verify it with the public key, without trusting Parmana or your AI system.",
   },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="What stops an action before it runs, and what proves it afterwards?">
+      <Hero
+        eyebrow="How it works"
+        title="Credentials establish access. Delegated authority defines what may be done. Parmana enforces it at execution."
+      >
         <p>
-          Parmana sits between the AI and the systems it acts on. Control decides whether the AI was allowed to act, before it runs. Evidence keeps a signed record of that decision and its result.
+          Parmana sits between the requesting system and the operation it would change. It checks each request against the authority the business delegated, enforces that decision before anything runs, and keeps a signed record of it.
         </p>
       </Hero>
 
-      <Section tone="light" label="The full path">
+      <Section tone="light" label="The request path">
         <LifecycleFlow
           steps={path}
-          highlight={[4, 6]}
-          caption="The final check is where control stops anything not allowed. The signed record is the evidence."
+          highlight={[1, 3]}
+          caption="Valid credentials are the start of the path, not the end. Authorization and execution decide whether the action runs."
         />
       </Section>
 
-      <Section tone="soft" label="Pre-execution control">
-        <SectionHeading eyebrow="Control" title="What happens before an action runs?" />
+      <Section tone="soft" label="Four stages">
+        <SectionHeading eyebrow="Four connected stages" title="From the business’s delegation to a verifiable record." />
         <ol className="steps-ordered">
-          {control.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
+          {stages.map((s) => (
+            <li key={s.key}>
+              <p className="h3">
+                <span className="visually-hidden">Stage </span>
+                {s.key}: {s.title}
+              </p>
               <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section tone="light" label="Post-execution evidence">
-        <SectionHeading eyebrow="Evidence" title="What evidence can anyone verify independently?" />
-        <ol className="steps-ordered">
-          {evidence.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section tone="light" label="What Parmana is not">
+        <SectionHeading
+          eyebrow="Scope"
+          title="Parmana addresses one specific gap, and works alongside existing controls."
+          text="Authentication, IAM, API gateways, policy engines and AI guardrails each answer a different question. Parmana is not an authentication provider, an IAM replacement, an API gateway or an AI guardrail. It enforces the authority a business delegated, at the point of execution."
+        />
       </Section>
 
       <CallToAction
-        heading="See one task go through control and evidence."
-        text="Bring a task where an AI would act. We’ll show where your rules and approvals sit, and what the signed record would show."
+        heading="See one delegated action go through authorization and evidence."
+        text="Bring a task where software or an AI agent would act. We’ll show where its delegated authority sits, and what the signed record would show."
       />
     </>
   );

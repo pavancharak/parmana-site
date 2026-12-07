@@ -1,22 +1,12 @@
 // Core public wording for Parmana Systems. Change wording here, not in individual pages.
+// The site-wide message is: credentials establish access; delegated authority defines what
+// may be done; Parmana ensures that authority is enforced at execution.
 
 export const positioning = {
-  tagline: "Keep AI within the authority you give it.",
-  principle: "Parmana checks every action before it runs, and stops anything that doesn’t match your approval.",
+  tagline: "Keep control when software and AI act for your business.",
+  principle:
+    "Credentials establish access. Delegated authority defines what may be done. Parmana ensures that authority is enforced at execution.",
   summary:
-    "AI now takes real actions for your business: refunds, supplier payments, changes to records. Parmana makes sure each action matches the approval you gave, before it happens, so leaders can show with evidence, not just logs, that a decision was carried through to execution.",
-  footer: "Parmana Systems keeps AI within the limits you set, with evidence afterwards.",
-  pillars: [
-    {
-      title: "Pre-execution control",
-      text: "Every action is checked against your approval right before it runs. Anything that doesn’t match is stopped.",
-    },
-    {
-      title: "Post-execution evidence",
-      text: "Each decision and result is recorded in a signed form that an outsider can check without relying on us. Keeping this record is a regulatory requirement for many businesses.",
-    },
-  ],
-  approvalQuestion: "Did someone approve it?",
-  enforcementQuestion:
-    "Was the person allowed to approve it, does the approval cover exactly this action, and was anything different stopped before it ran?",
+    "Valid credentials do not guarantee authorized actions. Parmana enforces the authority your business delegates before an action executes, and keeps signed evidence that anyone can verify independently.",
+  footer: "Parmana Systems enforces delegated authority before actions execute, with verifiable evidence afterwards.",
 } as const;

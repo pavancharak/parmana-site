@@ -1,89 +1,100 @@
+import Link from "next/link";
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "Why control and evidence matter",
-  "Why a person approving an action isn’t enough on its own, and why businesses need control before an action runs and evidence afterwards.",
+  "The problem: valid access can still produce unauthorized actions",
+  "Why authentication success does not mean authorization success, and how valid credentials can still lead to actions outside the authority a business delegated.",
   "/problem",
 );
 
-const failures = [
+const scenarios = [
   {
-    theme: "Control",
-    title: "Approved by someone without the power to approve",
-    text: "An employee allowed to approve payments up to ₹50,000 clicks approve on a ₹1 lakh payment. The record looks fine. It isn’t.",
+    title: "Stolen but valid credentials",
+    text: "An attacker uses real credentials. The login succeeds, because the credentials are genuine. Nothing checks whether the requested action was ever authorized.",
   },
   {
-    theme: "Control",
-    title: "The approval is too vague",
-    text: "A note says “approved by Head of Operations”. It doesn’t name an amount or an account, and the same approval is used again for a second refund.",
+    title: "An administrator beyond their responsibility",
+    text: "A user can reach resources outside their legitimate job. Their role allows the access, so the system permits it.",
   },
   {
-    theme: "Control",
-    title: "Things change after approval",
-    text: "A supplier payment is approved for one bank account. Before it goes out, the account is changed. The money goes to the new one.",
+    title: "An API key used out of scope",
+    text: "A key issued for one purpose is used for operations it was never intended to cover.",
   },
   {
-    theme: "Evidence",
-    title: "The reasons get lost",
-    text: "A manager approves a refund because the order arrived damaged. The AI receives only “refund order 1842”, without the reason or the limit.",
+    title: "An AI agent refunding above its limit",
+    text: "An agent with valid API credentials issues a ₹50,000 refund. The business had delegated up to ₹5,000 for one merchant.",
   },
   {
-    theme: "Evidence",
-    title: "The record proves very little",
-    text: "The log says “approved”. It doesn’t show that the refund that went out was ₹4,00,000 to a new account, or that an outsider could verify it independently.",
+    title: "A service account acting without authority",
+    text: "An authenticated service account performs an operation nobody authorized. The identity is valid and the request is well formed.",
   },
 ];
 
 export default function ProblemPage() {
   return (
     <>
-      <Hero eyebrow="Why control and evidence" title="Was the action that ran the one that was approved, and can you prove it?">
+      <Hero
+        eyebrow="The problem"
+        title="Valid access can still produce unauthorized actions."
+      >
         <p>
-          AI now issues refunds, pays suppliers and changes records. Two things are needed for each action: control that checks it before it runs, and evidence that shows afterwards what ran.
+          Your systems authenticate users, and your APIs validate credentials. Neither confirms that a specific action is within the authority your business actually delegated.
         </p>
       </Hero>
 
-      <Section tone="light" label="Five ways it goes wrong">
+      <Section tone="light" label="Authentication and authorization">
         <SectionHeading
-          eyebrow="Where it fails"
+          eyebrow="The distinction"
+          title="Authentication success does not mean authorization success."
+          text={
+            <>
+              <p>
+                <strong>Authentication establishes identity:</strong> who is making the request.
+              </p>
+              <p>
+                <strong>Authorization establishes permission:</strong> what that identity may do, in this case, for this amount, with this merchant.
+              </p>
+              <p>
+                Parmana ensures that delegated authority is enforced before an action reaches execution.
+              </p>
+            </>
+          }
+        />
+      </Section>
+
+      <Section tone="soft" label="Five scenarios">
+        <SectionHeading
+          eyebrow="Where it goes wrong"
           title="Which of these could happen in your business this week?"
         />
-        <ol className="rule-list" aria-label="Five ways it goes wrong">
-          {failures.map((f, i) => (
-            <li key={f.title}>
+        <ol className="rule-list" aria-label="Five scenarios where valid access leads to unauthorized actions">
+          {scenarios.map((s, i) => (
+            <li key={s.title}>
               <p className="rule-item-title">
                 <span className="visually-hidden">{i + 1}. </span>
-                {f.title}
+                {s.title}
               </p>
-              <p className="rule-item-text">
-                <strong>{f.theme}:</strong> {f.text}
-              </p>
+              <p className="rule-item-text">{s.text}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section tone="soft" label="What is needed">
+      <Section tone="light" label="See it in action">
         <SectionHeading
-          eyebrow="What is needed"
-          title="Two things, in this order"
+          eyebrow="Demonstration"
+          title="The same credentials can produce two different outcomes."
+          text="The home page has an illustration of this case: an AI agent with valid credentials asks for a refund, and the delegated authority decides what happens."
         />
-        <div className="grid-2">
-          <div className="card">
-            <p className="h3">Pre-execution control</p>
-            <p className="body-text">Clear limits, one approval for one action, and a check right before it runs that stops anything different.</p>
-          </div>
-          <div className="card">
-            <p className="h3">Post-execution evidence</p>
-            <p className="body-text">Signed evidence of what ran, which anyone can verify independently. For many businesses, this is a regulatory requirement.</p>
-          </div>
-        </div>
+        <p className="closing-copy">
+          <Link href="/#demonstration">Open the authorization demonstration</Link>
+        </p>
       </Section>
 
       <CallToAction
-        heading="Ask one question before the next AI action goes live."
-        text="If the approved action is different from the one that runs, what would catch it before it runs, and what would prove it afterwards? Bring one task and we’ll walk through it."
+        heading="Which AI action would your current controls allow, without checking the authority behind it?"
+        text="Bring one task where software or an AI agent acts for your business. We’ll show how its delegated authority would be enforced before it runs."
       />
     </>
   );

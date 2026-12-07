@@ -18,7 +18,7 @@ export default function NotFound() {
         </p>
         <nav aria-label="Suggested pages" className="usecase-jump" style={{ marginTop: "var(--space-6)" }}>
           <Link href="/">Home</Link>
-          <Link href="/problem">Why approvals aren’t enough</Link>
+          <Link href="/problem">Why valid access isn’t enough</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/contact">Contact</Link>
         </nav>

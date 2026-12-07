@@ -13,8 +13,8 @@ The site is written for business readers first. Technical detail lives in the de
 ## Site map
 
 - `/` — Home: the authority gap, a live authorization demonstration, how Parmana works, and the technical architecture
-- `/problem` — Why approvals aren’t enough
-- `/how-it-works` — The path from your rules to a record
+- `/problem` — Why valid access can still produce unauthorized actions
+- `/how-it-works` — How delegated authority is enforced, from credentials to a verifiable record
 - `/platform` — Product: what works today and what doesn’t yet
 - `/use-cases` — Six examples of AI acting within an approval
 - `/research` — Papers and drafts, with their status
