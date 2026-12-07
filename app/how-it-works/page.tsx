@@ -3,91 +3,90 @@ import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "How it works",
-  "How Parmana controls each AI action before it runs, and keeps signed evidence that anyone can verify independently.",
+  "How it works: a refund request checked before it runs",
+  "A worked example: an AI agent asks for a ₹25,000 refund against a ₹5,000 delegated limit, and Parmana refuses it before execution and records the decision.",
   "/how-it-works",
 );
 
-const path = [
-  { label: "Your rules", text: "You write down who can approve what, and up to what limit." },
-  { label: "AI request", text: "An AI system asks to do something, with the details." },
-  { label: "Rule check", text: "The request is checked against your rules. If no rule covers it, it is stopped." },
-  { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
-  { label: "Control: final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
-  { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them independently." },
-];
-
-const control = [
+const walkthrough = [
   {
-    title: "Write your rules",
-    text: "Each rule says what an action can do, the amount or scope it allows, and who can approve it. Changes to rules are dated.",
+    label: "Declared",
+    text: "The business delegates refund authority to the agent: up to ₹5,000, only for verified transactions, only for eligible refund requests.",
   },
   {
-    title: "Check every request",
-    text: "Every request is checked against your rules. If no rule covers it, it is stopped. What an AI says about itself doesn’t count as proof.",
+    label: "Requested",
+    text: "The agent asks to refund ₹25,000 on a verified transaction.",
   },
   {
-    title: "Check again just before it runs",
-    text: "If the amount, the account or the item has changed, it is stopped and must be approved again.",
+    label: "Authorized: checked",
+    text: "Parmana compares the request with the delegated rules and the approvals on record. ₹25,000 is above the ₹5,000 limit, and no approval covers that amount.",
+  },
+  {
+    label: "Refused before execution",
+    text: "The request is rejected. Nothing is sent to the payment system, so no money moves.",
+  },
+  {
+    label: "Proven",
+    text: "The decision, the reason and the request are recorded in a signed form. Anyone can verify the record offline.",
   },
 ];
 
-const evidence = [
-  {
-    title: "Sign the decision and the result",
-    text: "Each decision and what happened are signed when they occur, so the record can’t be altered quietly afterwards.",
-  },
-  {
-    title: "Verify without trusting us",
-    text: "Anyone can check a record with the public key. They don’t need access to Parmana or your AI system.",
-  },
+const value = [
+  "Prevent refunds above the delegated amount.",
+  "Enforce delegated financial limits on each action, not just on access.",
+  "Prevent unauthorized transactions from being executed.",
+  "Preserve signed evidence for audits and investigations.",
+  "Let an outside reviewer verify the authorization and execution record independently.",
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="What stops an action before it runs, and what proves it afterwards?">
+      <Hero
+        eyebrow="How it works"
+        title="A ₹25,000 refund request, checked against a ₹5,000 delegated limit."
+      >
         <p>
-          Parmana sits between the AI and the systems it acts on. Control decides whether the AI was allowed to act, before it runs. Evidence keeps a signed record of that decision and its result.
+          This is the primary demonstration of the platform. The example is illustrative. It shows how the four stages apply to one financial action.
         </p>
       </Hero>
 
-      <Section tone="light" label="The full path">
+      <Section tone="light" label="The walkthrough">
         <LifecycleFlow
-          steps={path}
-          highlight={[4, 6]}
-          caption="The final check is where control stops anything not allowed. The signed record is the evidence."
+          steps={walkthrough}
+          highlight={[2, 3]}
+          caption="Parmana checks the request against the delegated authority before it runs. A request outside that authority is refused, and the record is kept."
         />
       </Section>
 
-      <Section tone="soft" label="Pre-execution control">
-        <SectionHeading eyebrow="Control" title="What happens before an action runs?" />
-        <ol className="steps-ordered">
-          {control.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
-            </li>
+      <Section tone="soft" label="Business value">
+        <SectionHeading
+          eyebrow="Business value"
+          title="What this gives a finance or risk leader"
+          text={<p>Each action is checked against the limit the business set, and each decision leaves evidence behind. Parmana does not prevent every fraud or attack. It enforces the authority that was delegated, and records what happened.</p>}
+        />
+        <ul className="checklist">
+          {value.map((v) => (
+            <li key={v}>{v}</li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
-      <Section tone="light" label="Post-execution evidence">
-        <SectionHeading eyebrow="Evidence" title="What evidence can anyone verify independently?" />
-        <ol className="steps-ordered">
-          {evidence.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section tone="light" label="Scope of this example">
+        <SectionHeading
+          eyebrow="Scope"
+          title="What this example does and does not show"
+        />
+        <ul className="checklist">
+          <li>It covers actions that go through the Parmana gateway. An agent that calls the payment system directly is not covered yet.</li>
+          <li>The shipped refund policy requires a signed approval for the exact amount. A delegated limit is enforced through an authority grant, which is available but not required by the shipped policy.</li>
+          <li>It proves what was checked and what happened. It does not prove that the limit itself was the right one.</li>
+        </ul>
       </Section>
 
       <CallToAction
-        heading="See one task go through control and evidence."
-        text="Bring a task where an AI would act. We’ll show where your rules and approvals sit, and what the signed record would show."
+        heading="See one refund go through the checks."
+        text="Bring a payment task where an AI agent would act. We’ll show where the delegated limit sits, and what the signed record would contain."
       />
     </>
   );

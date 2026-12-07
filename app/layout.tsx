@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | ${positioning.tagline}`,
+    default: `${siteName} | Delegated Authority Enforcement for AI Agents`,
     template: `%s | ${siteName}`,
   },
   description: positioning.summary,
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "human authority",
-    "approval checks",
-    "AI permissions",
-    "AI approvals",
-    "tamper-proof records",
-    "autonomous business systems",
+    "delegated authority enforcement",
+    "AI agent authorization",
+    "autonomous system execution integrity",
+    "runtime authorization",
+    "cryptographic execution evidence",
+    "AI agent financial controls",
   ],
   authors: [{ name: siteName }],
   robots: { index: true, follow: true },

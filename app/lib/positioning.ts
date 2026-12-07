@@ -1,19 +1,35 @@
 // Core public wording for Parmana Systems. Change wording here, not in individual pages.
+// Locked messaging: do not dilute, broaden or reposition these lines.
 
 export const positioning = {
-  tagline: "Keep AI within the authority you give it.",
-  principle: "Parmana checks every action before it runs, and stops anything that doesn’t match your approval.",
+  headline: "Keep control when AI acts for your business.",
+  tagline: "Keep control when AI acts for your business.",
   summary:
-    "AI now takes real actions for your business: refunds, supplier payments, changes to records. Parmana makes sure each action matches the approval you gave, before it happens, so leaders can show with evidence, not just logs, that a decision was carried through to execution.",
-  footer: "Parmana Systems keeps AI within the limits you set, with evidence afterwards.",
-  pillars: [
+    "Parmana ensures autonomous systems execute only within the authority your business delegates, and provides cryptographic evidence that they did.",
+  category: "Delegated Authority Enforcement and Execution Integrity.",
+  principle: "AI can propose actions. Businesses delegate authority. Parmana ensures execution stays within that authority.",
+  operatingPrinciple: "DECLARED → AUTHORIZED → EXECUTED → PROVEN",
+  footer: "Delegated Authority Enforcement and Execution Integrity.",
+  stages: [
     {
-      title: "Pre-execution control",
-      text: "Every action is checked against your approval right before it runs. Anything that doesn’t match is stopped.",
+      label: "Declared",
+      title: "The business defines what an agent may do",
+      text: "Permitted operations, limits and conditions are written down as explicit, versioned rules. Changes to them are approved by a second person.",
     },
     {
-      title: "Post-execution evidence",
-      text: "Each decision and result is recorded in a signed form that an outsider can check without relying on us. Keeping this record is a regulatory requirement for many businesses.",
+      label: "Authorized",
+      title: "Scope and limits are verified for each action",
+      text: "Each proposed action is checked against the delegated rules. If no rule covers it, it is refused. Where a rule needs a person, a signed approval for that exact action is required.",
+    },
+    {
+      label: "Executed",
+      title: "Actions are checked before they reach the protected system",
+      text: "Only actions that pass the check are released, once. Connector credentials stay inside the gateway on supported paths, so the agent never receives them.",
+    },
+    {
+      label: "Proven",
+      title: "Signed evidence supports independent verification",
+      text: "The authorization decision and its outcome are recorded in a signed form. Anyone can verify the record offline, with the public key they choose to trust.",
     },
   ],
   approvalQuestion: "Did someone approve it?",

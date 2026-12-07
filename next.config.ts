@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
       { source: "/architecture", destination: "/how-it-works", permanent: true },
       { source: "/authority", destination: "/how-it-works", permanent: true },
       { source: "/engineering", destination: "/how-it-works", permanent: true },
-      { source: "/platform", destination: "/how-it-works", permanent: true },
       { source: "/business", destination: "/problem", permanent: true },
       { source: "/use-cases", destination: "/problem", permanent: true },
       { source: "/research", destination: "/", permanent: true },
