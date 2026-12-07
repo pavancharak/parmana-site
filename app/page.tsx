@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
 import { AuthorityBoundary, LifecycleFlow } from "./components/Diagrams";
+import { AuthorizationDemo } from "./components/AuthorizationDemo";
 import { positioning } from "./lib/positioning";
 import { siteName } from "./lib/site";
 
@@ -82,6 +83,17 @@ export default function HomePage() {
         />
         <a className="button button-light" href="/how-it-works">See the refund walkthrough</a>
       </Section>
+
+      <div className="home-brief">
+        <Section tone="dark" label="Authorization demonstration">
+          <SectionHeading
+            eyebrow="Illustration"
+            title="The same credentials can produce two different outcomes."
+            text={<p>Valid credentials establish who is acting. The delegated limit decides whether the action runs. Change the request below to see each check.</p>}
+          />
+          <AuthorizationDemo />
+        </Section>
+      </div>
 
       <Section tone="light" label="Complements existing infrastructure">
         <SectionHeading
