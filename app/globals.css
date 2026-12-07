@@ -5,25 +5,25 @@
    ========================================================================== */
 
 :root {
-  /* Colour: neutrals, one restrained accent, one warning tone for gaps */
-  --color-ink: #0e1116;
-  --color-ink-2: #2b3240;
-  --color-muted: #5a6373;
-  --color-paper: #fafaf7;
-  --color-paper-2: #f2f1ec;
+  /* Colour: white and cool neutrals, one violet accent, one warning tone for gaps */
+  --color-ink: #0b1424;
+  --color-ink-2: #3c4657;
+  --color-muted: #5b6678;
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f8fb;
   --color-white: #ffffff;
-  --color-line: #e2e0d8;
-  --color-line-strong: #cbc8bd;
-  --color-accent: #0b6e66;
-  --color-accent-ink: #084f49;
-  --color-accent-soft: #e1f0ec;
+  --color-line: #e3e8ee;
+  --color-line-strong: #cfd7e2;
+  --color-accent: #5b4cdb;
+  --color-accent-ink: #4637b8;
+  --color-accent-soft: #eeecfd;
   --color-warn: #8a5a12;
   --color-warn-soft: #f7efdc;
-  --color-dark: #0e1116;
-  --color-dark-2: #161b24;
-  --color-dark-line: #2a313d;
-  --color-dark-text: #eef0f3;
-  --color-dark-muted: #a7b0bf;
+  --color-dark: #0b1424;
+  --color-dark-2: #111b2e;
+  --color-dark-line: #22304a;
+  --color-dark-text: #f5f7fb;
+  --color-dark-muted: #aab6c9;
 
   /* Typography */
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -2321,5 +2321,111 @@ a:hover {
   .home-brief .hb-button {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Visual restyle: clean white surfaces, soft gradient hero, bordered cards,
+   tighter display type and navy dark sections. Final overrides; markup unchanged.
+   ========================================================================== */
+
+body {
+  background: var(--color-white);
+}
+
+.hero {
+  background:
+    radial-gradient(1100px 480px at 88% -12%, rgba(91, 76, 219, 0.16), transparent 62%),
+    radial-gradient(800px 420px at -8% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+    var(--color-white);
+  border-bottom: var(--border);
+}
+
+.display,
+.h1,
+.h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.hero .display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  letter-spacing: 0.06em;
+}
+
+.lede {
+  color: var(--color-ink-2);
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.section-soft {
+  background: var(--color-paper-2);
+}
+
+.section-dark {
+  background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-2) 100%);
+}
+
+/* Cards: bordered and rounded, lifted on hover */
+.card {
+  background: var(--color-white);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-2);
+}
+
+.section-dark .card {
+  background: var(--color-dark-2);
+  border-color: var(--color-dark-line);
+  box-shadow: none;
+}
+
+.section-dark .card:hover {
+  border-color: #3a4a6b;
+}
+
+.section-dark .card .body-text {
+  color: var(--color-dark-muted);
+}
+
+/* Buttons: crisp, slightly tighter radius, subtle depth on primary */
+.button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.button-primary {
+  box-shadow: 0 1px 2px rgba(11, 20, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.button-primary:hover {
+  box-shadow: 0 6px 18px -8px rgba(91, 76, 219, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.table-wrap,
+.usecase-facts {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: var(--space-5);
   }
 }
