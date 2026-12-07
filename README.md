@@ -4,23 +4,25 @@ The site is a Next.js 15 App Router application for Parmana Systems.
 
 ## Positioning
 
-**Your credentials are valid. But is your action authorized?**
+**Keep control when AI acts for your business.**
 
-Authentication establishes identity. Authorization establishes what an identity is permitted to do. Parmana ensures that delegated authority is enforced before an action reaches execution, and keeps signed evidence that anyone can verify. Parmana is not an authentication provider, an IAM replacement, an API gateway or an AI guardrail.
+Parmana ensures autonomous systems execute only within the authority your business delegates, and provides cryptographic evidence that they did.
 
-The site is written for business readers first. Technical detail lives in the developer guide.
+Category: Delegated Authority Enforcement and Execution Integrity.
+
+DECLARED → AUTHORIZED → EXECUTED → PROVEN
+
+Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages.
 
 ## Site map
 
-- `/` — Home: the authority gap, a live authorization demonstration, how Parmana works, and the technical architecture
-- `/problem` — Why valid access can still produce unauthorized actions
-- `/how-it-works` — How delegated authority is enforced, from credentials to a verifiable record
-- `/platform` — Product: what works today and what doesn’t yet
-- `/use-cases` — Six examples of AI acting within an approval
-- `/research` — Papers and drafts, with their status
-- `/about` — Why we exist, what we believe, the team
+- `/` — Home: the problem, the four stages, the refund example
+- `/platform` — Platform: the enforcement boundary, what works today and what does not
+- `/problem` — The problem, and how Parmana relates to existing access controls
+- `/how-it-works` — Refund walkthrough: a ₹25,000 request against a ₹5,000 delegated limit
+- `/evidence` — Evidence and trust: implemented, under development, and planned
+- `/ai-will-change-human-work` — Essay: AI and human judgment
 - `/contact` — Talk to us
-- `/license` — Licensing information
 
 ## Development
 

@@ -11,27 +11,30 @@ export const docsUrl = "https://docs.parmanasystems.com";
 export const githubUrl = "https://github.com/pavancharak";
 export const licenseUrl = "https://docs.parmanasystems.com/license";
 export const substackUrl = "https://parmanasystems.substack.com/";
-export const substackSurveyUrl = "https://parmanasystems.substack.com/survey/8509970?token=";
 
 // Site-wide announcement shown above the header. Empty text hides it.
 export const siteBanner = {
-  text: "AI will change human work. It will not replace human judgment.",
+  text: "AI can propose actions. Businesses delegate authority.",
   linkLabel: "Read the essay",
   href: "/ai-will-change-human-work",
 };
 
 export const primaryNav = [
+  { href: "/platform", label: "Platform" },
   { href: "/problem", label: "The problem" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/evidence", label: "Evidence" },
 ];
 
 export const footerGroups = [
   {
     title: "Explore",
     links: [
+      { href: "/platform", label: "Platform" },
       { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/ai-will-change-human-work", label: "AI and human judgment" },
+      { href: "/evidence", label: "Evidence and trust" },
+      { href: "/ai-will-change-human-work", label: "Human judgment and AI" },
     ],
   },
   {

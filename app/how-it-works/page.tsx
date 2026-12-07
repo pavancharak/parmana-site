@@ -3,40 +3,40 @@ import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "How it works: authority, authorization, execution and evidence",
-  "How Parmana enforces the authority a business delegates before an action executes, and keeps signed evidence that anyone can verify independently.",
+  "How it works: a refund request checked before it runs",
+  "A worked example: an AI agent asks for a ₹25,000 refund against a ₹5,000 delegated limit, and Parmana refuses it before execution and records the decision.",
   "/how-it-works",
 );
 
-const path = [
-  { label: "Credentials", text: "The agent or user presents valid credentials. This establishes identity, not permission." },
-  { label: "Authority", text: "The business has defined what is delegated: actions, amounts, merchants or systems, and any approvals required." },
-  { label: "Authorization", text: "The requested action is evaluated against that authority. If no rule permits it, it is denied." },
-  { label: "Execution", text: "The decision is enforced before the protected operation runs. A denied action does not reach it." },
-  { label: "Evidence", text: "The decision and its result are signed, so anyone with the public key can verify them independently." },
+const walkthrough = [
+  {
+    label: "Declared",
+    text: "The business delegates refund authority to the agent: up to ₹5,000, only for verified transactions, only for eligible refund requests.",
+  },
+  {
+    label: "Requested",
+    text: "The agent asks to refund ₹25,000 on a verified transaction.",
+  },
+  {
+    label: "Authorized: checked",
+    text: "Parmana compares the request with the delegated rules and the approvals on record. ₹25,000 is above the ₹5,000 limit, and no approval covers that amount.",
+  },
+  {
+    label: "Refused before execution",
+    text: "The request is rejected. Nothing is sent to the payment system, so no money moves.",
+  },
+  {
+    label: "Proven",
+    text: "The decision, the reason and the request are recorded in a signed form. Anyone can verify the record offline.",
+  },
 ];
 
-const stages = [
-  {
-    key: "1. Authority",
-    title: "Define the boundaries",
-    text: "The business writes down what it delegates: which agent or user may act, for which merchants or systems, up to what amount, and which actions need an explicit approval. Changes to these rules are dated.",
-  },
-  {
-    key: "2. Authorization",
-    title: "Evaluate each request",
-    text: "Each requested action is checked against the applicable authority and constraints. Rules are evaluated in order, the first matching rule decides, and a request no rule covers is denied.",
-  },
-  {
-    key: "3. Execution",
-    title: "Enforce before it runs",
-    text: "The authorization decision is enforced before the protected operation executes. What the AI says about itself is not treated as proof of authority.",
-  },
-  {
-    key: "4. Evidence",
-    title: "Record the decision",
-    text: "The decision and the result are signed when they occur, so the record cannot be changed quietly afterwards. Anyone can verify it with the public key, without trusting Parmana or your AI system.",
-  },
+const value = [
+  "Prevent refunds above the delegated amount.",
+  "Enforce delegated financial limits on each action, not just on access.",
+  "Prevent unauthorized transactions from being executed.",
+  "Preserve signed evidence for audits and investigations.",
+  "Let an outside reviewer verify the authorization and execution record independently.",
 ];
 
 export default function HowItWorksPage() {
@@ -44,47 +44,49 @@ export default function HowItWorksPage() {
     <>
       <Hero
         eyebrow="How it works"
-        title="Credentials establish access. Delegated authority defines what may be done. Parmana enforces it at execution."
+        title="A ₹25,000 refund request, checked against a ₹5,000 delegated limit."
       >
         <p>
-          Parmana sits between the requesting system and the operation it would change. It checks each request against the authority the business delegated, enforces that decision before anything runs, and keeps a signed record of it.
+          This is the primary demonstration of the platform. The example is illustrative. It shows how the four stages apply to one financial action.
         </p>
       </Hero>
 
-      <Section tone="light" label="The request path">
+      <Section tone="light" label="The walkthrough">
         <LifecycleFlow
-          steps={path}
-          highlight={[1, 3]}
-          caption="Valid credentials are the start of the path, not the end. Authorization and execution decide whether the action runs."
+          steps={walkthrough}
+          highlight={[2, 3]}
+          caption="Parmana checks the request against the delegated authority before it runs. A request outside that authority is refused, and the record is kept."
         />
       </Section>
 
-      <Section tone="soft" label="Four stages">
-        <SectionHeading eyebrow="Four connected stages" title="From the business’s delegation to a verifiable record." />
-        <ol className="steps-ordered">
-          {stages.map((s) => (
-            <li key={s.key}>
-              <p className="h3">
-                <span className="visually-hidden">Stage </span>
-                {s.key}: {s.title}
-              </p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
-            </li>
+      <Section tone="soft" label="Business value">
+        <SectionHeading
+          eyebrow="Business value"
+          title="What this gives a finance or risk leader"
+          text={<p>Each action is checked against the limit the business set, and each decision leaves evidence behind. Parmana does not prevent every fraud or attack. It enforces the authority that was delegated, and records what happened.</p>}
+        />
+        <ul className="checklist">
+          {value.map((v) => (
+            <li key={v}>{v}</li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
-      <Section tone="light" label="What Parmana is not">
+      <Section tone="light" label="Scope of this example">
         <SectionHeading
           eyebrow="Scope"
-          title="Parmana addresses one specific gap, and works alongside existing controls."
-          text="Authentication, IAM, API gateways, policy engines and AI guardrails each answer a different question. Parmana is not an authentication provider, an IAM replacement, an API gateway or an AI guardrail. It enforces the authority a business delegated, at the point of execution."
+          title="What this example does and does not show"
         />
+        <ul className="checklist">
+          <li>It covers actions that go through the Parmana gateway. An agent that calls the payment system directly is not covered yet.</li>
+          <li>The shipped refund policy requires a signed approval for the exact amount. A delegated limit is enforced through an authority grant, which is available but not required by the shipped policy.</li>
+          <li>It proves what was checked and what happened. It does not prove that the limit itself was the right one.</li>
+        </ul>
       </Section>
 
       <CallToAction
-        heading="See one delegated action go through authorization and evidence."
-        text="Bring a task where software or an AI agent would act. We’ll show where its delegated authority sits, and what the signed record would show."
+        heading="See one refund go through the checks."
+        text="Bring a payment task where an AI agent would act. We’ll show where the delegated limit sits, and what the signed record would contain."
       />
     </>
   );

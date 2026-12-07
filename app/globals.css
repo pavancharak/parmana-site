@@ -779,26 +779,6 @@ a:hover {
   color: var(--color-muted);
 }
 
-/* Stat strip */
-.stats {
-  display: grid;
-  gap: var(--space-6);
-  padding-top: var(--space-6);
-  border-top: var(--border);
-}
-
-.stat-value {
-  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.stat-label {
-  color: var(--color-muted);
-  font-size: var(--fs-small);
-  max-width: 28ch;
-}
-
 /* ---------- Lifecycle flow ---------- */
 
 .figure {
@@ -1042,77 +1022,6 @@ a:hover {
 
 .arch-node-small {
   padding: var(--space-4) var(--space-5);
-}
-
-/* ---------- Product mockup ---------- */
-
-.mock {
-  background: var(--color-white);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-2);
-  overflow: hidden;
-  max-width: 40rem;
-}
-
-.mock-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-paper-2);
-  border-bottom: var(--border);
-}
-
-.mock-dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--color-line-strong);
-}
-
-.mock-title {
-  margin-left: var(--space-2);
-  font-weight: 650;
-  font-size: var(--fs-small);
-}
-
-.mock-status {
-  margin-left: auto;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: var(--color-warn-soft);
-  color: var(--color-warn);
-}
-
-.mock-body {
-  display: grid;
-}
-
-.mock-body > div {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.15rem;
-  padding: var(--space-3) var(--space-4);
-  border-bottom: var(--border);
-}
-
-.mock-body > div:last-child {
-  border-bottom: 0;
-}
-
-.mock-body dt {
-  font-size: var(--fs-eyebrow);
-  color: var(--color-muted);
-  font-weight: 600;
-}
-
-.mock-body dd {
-  font-weight: 600;
-  font-size: var(--fs-small);
 }
 
 /* ---------- Problem and use-case blocks ---------- */
@@ -1581,35 +1490,6 @@ a:hover {
   min-width: 0;
 }
 
-.mermaid-diagram {
-  background: var(--color-white);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-2);
-  padding: var(--space-5);
-  overflow: hidden;
-}
-
-.mermaid-svg {
-  display: flex;
-  justify-content: center;
-}
-
-.mermaid-svg svg {
-  width: auto !important;
-  max-width: 100% !important;
-  max-height: 34rem;
-  height: auto;
-}
-
-.diagram-fallback {
-  color: var(--color-muted);
-  font-size: var(--fs-small);
-  min-height: 12rem;
-  display: flex;
-  align-items: center;
-}
-
 @media (min-width: 960px) {
   .hero-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1671,11 +1551,6 @@ a:hover {
     align-items: stretch;
   }
 
-  .mock-body > div {
-    grid-template-columns: 11rem 1fr;
-    gap: var(--space-4);
-    align-items: baseline;
-  }
 }
 
 @media (min-width: 960px) {
