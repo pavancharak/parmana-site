@@ -44,14 +44,14 @@ export default function PlatformPage() {
 
       <Section tone="light" label="Four stages">
         <SectionHeading
-          eyebrow="Declared, authorized, executed, proven"
+          eyebrow="Authority, authorization, execution, evidence"
           title={positioning.operatingPrinciple}
           text={<p>Each stage answers one question the business needs answered before an AI-driven action can be trusted.</p>}
         />
         <LifecycleFlow
           steps={stages.map((s) => ({ label: s.label, text: s.text }))}
           highlight={[1, 2]}
-          caption="Authorization and execution are where Parmana enforces the boundary. Declaration sets the authority, and proof records the outcome."
+          caption="Authorization and execution are where Parmana enforces the boundary. Authority sets the limits, and evidence records the outcome."
         />
       </Section>
 

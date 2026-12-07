@@ -8,17 +8,19 @@ The site is a Next.js 15 App Router application for Parmana Systems.
 
 Parmana ensures autonomous systems execute only within the authority your business delegates, and provides cryptographic evidence that they did.
 
-Category: Delegated Authority Enforcement and Execution Integrity.
+Category: Trust Infrastructure for Decisions.
 
-DECLARED → AUTHORIZED → EXECUTED → PROVEN
+AUTHORITY → AUTHORIZATION → EXECUTION → EVIDENCE
 
-Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages.
+Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages. The wording follows the website update brief for the trust-infrastructure positioning.
 
 ## Site map
 
-- `/` — Home: the problem, the four stages, the refund example
+- `/` — Home: valid credentials and valid authority, the four-part model, the architecture, use cases, technology, and The Authority Line invitation
 - `/platform` — Platform: the enforcement boundary, what works today and what does not
-- `/problem` — The problem, and how Parmana relates to existing access controls
+- `/problem` — The problem, and how Parmana fits alongside existing access controls (comparison table)
+- `/use-cases` — Six business workflows: what is implemented in the prototype and what is planned
+- `/technology` — Design principles for developers and security researchers, each labelled by status
 - `/how-it-works` — Refund walkthrough: a ₹25,000 request against a ₹5,000 delegated limit
 - `/evidence` — Evidence and trust: implemented, under development, and planned
 - `/ai-will-change-human-work` — Essay: AI and human judgment

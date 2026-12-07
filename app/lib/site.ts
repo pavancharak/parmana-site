@@ -32,7 +32,9 @@ export const footerGroups = [
     links: [
       { href: "/platform", label: "Platform" },
       { href: "/problem", label: "The problem" },
+      { href: "/use-cases", label: "Use cases" },
       { href: "/how-it-works", label: "How it works" },
+      { href: "/technology", label: "Technology" },
       { href: "/evidence", label: "Evidence and trust" },
       { href: "/ai-will-change-human-work", label: "Human judgment and AI" },
     ],

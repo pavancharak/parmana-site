@@ -3,8 +3,8 @@ import { ApprovalVsExecution } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "The problem: giving AI authority without unlimited risk",
-  "Why technical access, human approval and activity logs do not show that an AI agent stayed within the authority a business delegated.",
+  "The problem: valid credentials do not mean valid authority",
+  "Why technical access, human approval and activity logs do not show that an AI agent stayed within the authority a business delegated, and where Parmana fits alongside existing controls.",
   "/problem",
 );
 
@@ -30,12 +30,20 @@ const examples = [
   { title: "Changed after authorization", text: "A supplier payment is approved for one bank account, and the account is changed before it runs." },
 ];
 
+const comparison = [
+  { existing: "IAM", focus: "Delegated business authority, which states what the business permitted the agent to do." },
+  { existing: "API gateways", focus: "Whether a specific action is authorized, not only whether the caller may reach the endpoint." },
+  { existing: "Policy engines", focus: "Enforcement of authority in the execution context, at the point the action runs." },
+  { existing: "AI guardrails", focus: "Authority that does not depend on the AI model’s reasoning." },
+  { existing: "Audit logs", focus: "Cryptographically verifiable execution evidence, not a record that anyone can edit." },
+];
+
 export default function ProblemPage() {
   return (
     <>
       <Hero
         eyebrow="The problem"
-        title="Giving AI the ability to act does not mean giving it unlimited authority."
+        title="Valid credentials do not mean valid authority."
       >
         <p>
           AI can propose actions. Businesses delegate authority. What is missing for most businesses is a check that the action which runs is the one that was authorized, and a record that proves it.
@@ -61,7 +69,7 @@ export default function ProblemPage() {
         <SectionHeading
           eyebrow="Attempted or authorized"
           title="An attempted action is not an authorized one"
-          text={<p>The question is not whether the agent was able to act. It is whether the action that ran matched the delegated authority.</p>}
+          text={<p>The question is not whether the agent was able to act. It is whether the action that ran matched the delegated authority. The example is illustrative.</p>}
         />
         <ApprovalVsExecution
           approved={{
@@ -94,36 +102,33 @@ export default function ProblemPage() {
         </ul>
       </Section>
 
-      <Section tone="light" label="Existing infrastructure">
+      <Section id="where-it-fits" tone="light" label="Where Parmana fits">
         <SectionHeading
           eyebrow="Complementary, not competing"
           title="Existing infrastructure controls access. Parmana enforces delegated authority."
-          text={<p>Parmana does not replace the tools below. It sits after them, and checks the one thing they leave open: whether the action was delegated.</p>}
+          text={<p>Parmana is designed to work alongside the controls below. It does not replace them. It addresses the question they leave open: whether this specific action was delegated, checked before it ran, and recorded.</p>}
         />
-        <div className="grid-2">
-          <div className="card">
-            <p className="h3">Identity and access management</p>
-            <p className="body-text">Establishes who an identity is and what it can reach.</p>
-          </div>
-          <div className="card">
-            <p className="h3">API gateways</p>
-            <p className="body-text">Control access to API endpoints and traffic.</p>
-          </div>
-          <div className="card">
-            <p className="h3">Policy engines</p>
-            <p className="body-text">Evaluate the authorization rules that are configured.</p>
-          </div>
-          <div className="card">
-            <p className="h3">AI guardrails</p>
-            <p className="body-text">Attempt to constrain what a model says and does.</p>
-          </div>
-          <div className="card" style={{ gridColumn: "1 / -1" }}>
-            <p className="h3">Parmana</p>
-            <p className="body-text">
-              Enforces delegated business authority when an autonomous system executes an action, and keeps cryptographic evidence that the action stayed within it.
-            </p>
-          </div>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">Existing infrastructure</th>
+                <th scope="col">Parmana’s focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((row) => (
+                <tr key={row.existing}>
+                  <th scope="row">{row.existing}</th>
+                  <td>{row.focus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+        <p className="body-text" style={{ marginTop: "var(--space-5)" }}>
+          Parmana does not claim to solve every security problem, prompt injection attack or abnormal agent behaviour. Its scope is the enforcement of delegated authority at execution, and the evidence of that enforcement. An action that reaches a business system without passing through Parmana is outside that scope.
+        </p>
       </Section>
 
       <CallToAction

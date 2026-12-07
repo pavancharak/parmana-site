@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Delegated Authority Enforcement for AI Agents`,
+    default: `${siteName} | ${positioning.category}`,
     template: `%s | ${siteName}`,
   },
   description: positioning.summary,

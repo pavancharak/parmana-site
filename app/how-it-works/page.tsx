@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 
 const walkthrough = [
   {
-    label: "Declared",
+    label: "Authority",
     text: "The business delegates refund authority to the agent: up to ₹5,000, only for verified transactions, only for eligible refund requests.",
   },
   {
@@ -18,7 +18,7 @@ const walkthrough = [
     text: "The agent asks to refund ₹25,000 on a verified transaction.",
   },
   {
-    label: "Authorized: checked",
+    label: "Authorization: checked",
     text: "Parmana compares the request with the delegated rules and the approvals on record. ₹25,000 is above the ₹5,000 limit, and no approval covers that amount.",
   },
   {
@@ -26,7 +26,7 @@ const walkthrough = [
     text: "The request is rejected. Nothing is sent to the payment system, so no money moves.",
   },
   {
-    label: "Proven",
+    label: "Evidence",
     text: "The decision, the reason and the request are recorded in a signed form. Anyone can verify the record offline.",
   },
 ];
