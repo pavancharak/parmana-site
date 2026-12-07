@@ -127,20 +127,24 @@ export default function AiWillChangeHumanWorkPage() {
 
           <h2 className="essay-heading">Why I am building Parmana Systems</h2>
           <p>
-            Working on Parmana Systems for more than three years has made me think deeply about these questions.
+            Working on Parmana Systems since February 2024 has made me think deeply about these questions.
             My perspective has increasingly shifted away from the assumption that AI must eventually make decisions for humans.
           </p>
           <p>I am not convinced that making AI responsible for business decisions is the destination we should be pursuing.</p>
           <p>I see a more important problem.</p>
           <p>
-            As organizations allow software, automation and AI agents to act on their behalf, how do they ensure those
-            actions remain within the authority the business has actually delegated?
+            Valid credentials show who is acting. They do not show whether the action is within the authority the business
+            delegated.
+          </p>
+          <p>
+            As organizations allow software, automation and AI agents to act on their behalf, how do they ensure that each
+            action stays within that authority?
           </p>
           <p>That is the problem Parmana Systems is working on. The idea is straightforward:</p>
           <ul>
-            <li>Humans establish authority.</li>
-            <li>Machines can propose actions and perform delegated work.</li>
-            <li>Systems enforce the boundaries of that authority.</li>
+            <li>Humans delegate authority.</li>
+            <li>Machines can propose actions and carry out delegated work.</li>
+            <li>Systems enforce the boundaries of that authority before execution.</li>
             <li>Execution is independently verifiable.</li>
           </ul>
           <p>
@@ -178,7 +182,7 @@ export default function AiWillChangeHumanWorkPage() {
 
       <CallToAction
         heading="Which decisions should stay under human authority?"
-        text="Tell us about one task where an AI system would act. We’ll show you where a person should decide, and how the action would be checked before it runs."
+        text="Tell us about one task where software or an AI agent would act for your business. We’ll show you how its delegated authority would be enforced before it runs, and what evidence it would leave."
       />
     </>
   );
