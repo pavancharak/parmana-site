@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/technology", priority: 0.8, changeFrequency: "monthly" },
     { path: "/evidence", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ai-will-change-human-work", priority: 0.6, changeFrequency: "yearly" },
+    { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
   ];
   return routes.map((r) => ({
