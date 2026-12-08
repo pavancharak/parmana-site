@@ -24,6 +24,7 @@ Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pa
 - `/how-it-works` — Refund walkthrough: a ₹25,000 request against a ₹5,000 delegated limit
 - `/evidence` — Evidence and trust: implemented, under development, and planned
 - `/ai-will-change-human-work` — Essay: AI and human judgment
+- `/careers` — Who Parmana is looking for, and why it is not looking for AI builders
 - `/contact` — Talk to us
 
 ## Development
