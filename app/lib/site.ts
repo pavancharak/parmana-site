@@ -43,6 +43,7 @@ export const footerGroups = [
     title: "Company",
     links: [
       { href: "/#team", label: "Team" },
+      { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact" },
     ],
   },
