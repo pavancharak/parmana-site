@@ -61,3 +61,21 @@ export const externalLinks = [
   { href: substackUrl, label: "Substack" },
   { href: licenseUrl, label: "License" },
 ];
+
+// Pre-written demo request. Opens the visitor's own email app; nothing is sent by the site.
+// Recipient is left blank: the site does not publish a contact address.
+const demoRequestSubject = "Demo request: delegated authority for AI agent actions";
+const demoRequestBody = [
+  "Hello,",
+  "",
+  "I would like a demonstration of Parmana. I want to see how an AI agent's proposed actions are checked against the authority we delegate before they run, and what signed record each decision leaves.",
+  "",
+  "The workflow I have in mind is: [describe one workflow in a line, e.g. refunds up to a set amount]",
+  "",
+  "Could we book a 30-minute call? Times that suit me: [option 1], [option 2].",
+  "",
+  "Thank you,",
+  "[Your name]",
+  "[Company and role]",
+].join("\n");
+export const demoRequestMailto = `mailto:?subject=${encodeURIComponent(demoRequestSubject)}&body=${encodeURIComponent(demoRequestBody)}`;

@@ -1,6 +1,6 @@
 import { Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
-import { bookingUrl, inquiryUrl } from "../lib/site";
+import { bookingUrl, demoRequestMailto, inquiryUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
   "Contact: discuss a pilot",
@@ -92,10 +92,18 @@ export default function ContactPage() {
             </>
           }
         />
-        <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-          Open the inquiry survey <span aria-hidden="true">↗</span>
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        <div className="cta-row">
+          <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+            Open the inquiry survey <span aria-hidden="true">↗</span>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a className="button button-ghost" href={demoRequestMailto}>
+            Request a demo by email
+          </a>
+        </div>
+        <p className="note">
+          The email opens in your own email app, with a draft you can edit. Fill in the square brackets before you send it. Nothing is sent from this site.
+        </p>
       </Section>
     </>
   );
