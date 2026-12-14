@@ -1,41 +1,34 @@
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
-import { ApprovalVsExecution } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "The problem: valid credentials do not mean valid authority",
-  "Why technical access, human approval and activity logs do not show that an AI agent stayed within the authority a business delegated, and where Parmana fits alongside existing controls.",
+  "The problem: access is not authority",
+  "Valid credentials do not establish unlimited business authority. Why existing permission systems are not enough for delegated, autonomous work, and why authority must be checked at the level of each action.",
   "/problem",
 );
 
-const problems = [
-  {
-    title: "Technical access is not business authorization.",
-    text: "An agent that can reach the refunds system can also reach refunds it was never meant to issue. Access answers whether it can connect. It does not answer whether this action is within what the business delegated.",
-  },
-  {
-    title: "Human approval does not guarantee that execution follows the approved scope.",
-    text: "A person approves a refund of ₹5,000 to the original card. The approved details change before execution, and the refund goes out for more, or to a different account.",
-  },
-  {
-    title: "Activity logs do not necessarily prove that execution was authorized.",
-    text: "The log says “refund issued”. It does not show which approval covered the amount, whether that approval was still valid, or whether anything differed from it.",
-  },
+const whyNotUnlimited = [
+  "A credential proves who is calling. It does not say what the business permitted that caller to do.",
+  "An API can accept a request because the credential allows refunds in general. The business may have allowed refunds only up to a limit, for eligible payments, approved by a named person above that limit.",
+  "Those conditions are business decisions. They usually live in a policy document, a person's judgment or a prompt. None of them is enforced by the credential.",
 ];
 
-const examples = [
-  { title: "Refund above the delegated limit", text: "An agent attempts a ₹25,000 refund when its authority stops at ₹5,000." },
-  { title: "Unauthorized customer account", text: "An agent attempts to modify a customer record it was not delegated to change." },
-  { title: "Expired or revoked authority", text: "An agent reuses a refund approval that has expired or been revoked." },
-  { title: "Changed after authorization", text: "A supplier payment is approved for one bank account, and the account is changed before it runs." },
+const whyPermissionsFallShort = [
+  "Permission systems decide who can reach a resource, and for which operations.",
+  "They are built around people and services with stable roles. A delegated workflow is different: the same agent may act for many requests, with limits that change by amount, counterparty and purpose.",
+  "Granting broader permissions to fit the workflow widens what the agent can do in every case, not only the case the business meant.",
 ];
 
-const comparison = [
-  { existing: "IAM", focus: "Delegated business authority, which states what the business permitted the agent to do." },
-  { existing: "API gateways", focus: "Whether a specific action is authorized, not only whether the caller may reach the endpoint." },
-  { existing: "Policy engines", focus: "Enforcement of authority in the execution context, at the point the action runs." },
-  { existing: "AI guardrails", focus: "Authority that does not depend on the AI model’s reasoning." },
-  { existing: "Audit logs", focus: "Cryptographically verifiable execution evidence, not a record that anyone can edit." },
+const whyAutonomyMatters = [
+  "When a person drafts a refund, another person usually reviews it before it is sent. When an agent acts, the step from proposing an action to executing it can be a single request.",
+  "Review processes built around people do not run at the speed of software. The check has to happen at the moment of execution.",
+  "Autonomous execution means more actions run without a person looking at each one. Each of them still needs to fall within the authority the business gave.",
+];
+
+const actionLevel = [
+  "A policy for the whole agent is too coarse. An agent allowed to issue refunds can issue a refund of any size, to any account, unless each action is checked.",
+  "The check has to see the specific action: its amount, its target, its purpose, and whether an approval covers exactly this action.",
+  "Parmana evaluates authority per action, and refuses any action that no rule permits.",
 ];
 
 export default function ProblemPage() {
@@ -43,97 +36,106 @@ export default function ProblemPage() {
     <>
       <Hero
         eyebrow="The problem"
-        title="Valid credentials do not mean valid authority."
+        title="Access is not authority."
+        id="top"
       >
         <p>
-          AI can propose actions. Businesses delegate authority. What is missing for most businesses is a check that the action which runs is the one that was authorized, and a record that proves it.
+          An AI agent can have valid credentials and a working connection to a payment system. That does not mean every payment the system allows is one the business delegated.
         </p>
       </Hero>
 
-      <Section tone="light" label="Three problems">
-        <SectionHeading eyebrow="Three problems" title="Where existing approaches stop short" />
-        <ol className="rule-list" aria-label="Three problems">
-          {problems.map((p, i) => (
-            <li key={p.title}>
-              <p className="rule-item-title">
-                <span className="visually-hidden">{i + 1}. </span>
-                {p.title}
-              </p>
-              <p className="rule-item-text">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="soft" label="Attempted and authorized execution">
+      <Section tone="light" label="Why credentials do not establish unlimited authority">
         <SectionHeading
-          eyebrow="Attempted or authorized"
-          title="An attempted action is not an authorized one"
-          text={<p>The question is not whether the agent was able to act. It is whether the action that ran matched the delegated authority. The example is illustrative.</p>}
+          eyebrow="Credentials"
+          title="Valid credentials are not unlimited business authority."
+          text={<p>Identity, access and authority answer three different questions. Most systems only answer the first two.</p>}
         />
-        <ApprovalVsExecution
-          approved={{
-            title: "Authorized",
-            lines: [
-              "Action: refund",
-              "Order: 1842",
-              "Amount: up to ₹5,000",
-              "Method: original payment method",
-            ],
-          }}
-          executed={{
-            title: "Attempted",
-            lines: [
-              "Action: refund",
-              "Order: 1842",
-              "Amount: ₹25,000",
-              "Method: a new bank account",
-            ],
-          }}
-          mismatch="The attempt differs from what was authorized. Parmana refuses it before it reaches the payment system."
-        />
-        <ul className="rule-list" style={{ marginTop: "var(--space-5)" }}>
-          {examples.map((e) => (
-            <li key={e.title}>
-              <p className="rule-item-title">{e.title}</p>
-              <p className="rule-item-text">{e.text}</p>
-            </li>
+        <ul className="checklist">
+          {whyNotUnlimited.map((t) => (
+            <li key={t}>{t}</li>
           ))}
         </ul>
       </Section>
 
-      <Section id="where-it-fits" tone="light" label="Where Parmana fits">
+      <Section tone="soft" label="Why permission systems are not enough for delegated work">
         <SectionHeading
-          eyebrow="Complementary, not competing"
-          title="Existing infrastructure controls access. Parmana enforces delegated authority."
-          text={<p>Parmana is designed to work alongside the controls below. It does not replace them. It addresses the question they leave open: whether this specific action was delegated, checked before it ran, and recorded.</p>}
+          eyebrow="Permissions"
+          title="Permission systems were built for roles, not for delegated decisions."
+          text={<p>Existing permission systems remain necessary. They are not designed to express what a business delegated for each action.</p>}
+        />
+        <ul className="checklist">
+          {whyPermissionsFallShort.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="light" label="Why autonomous execution makes this more important">
+        <SectionHeading
+          eyebrow="Autonomy"
+          title="The gap grows as more work runs without a person in the loop."
+          text={<p>The question was always whether an action was authorized. Autonomy makes it urgent, because the action may run before anyone asks.</p>}
+        />
+        <ul className="checklist">
+          {whyAutonomyMatters.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="soft" label="Why authority must be evaluated per action">
+        <SectionHeading
+          eyebrow="Per action"
+          title="Business authority has to be checked for each action, not for the agent in general."
+          text={<p>The rule the business cares about is about one action at a time.</p>}
+        />
+        <ul className="checklist">
+          {actionLevel.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="light" label="Where it fits" id="where-it-fits">
+        <SectionHeading
+          eyebrow="Where Parmana fits"
+          title="Parmana sits beside existing infrastructure, not in place of it."
+          text={
+            <>
+              <p>
+                Identity systems establish who is acting. Access controls decide what a credential can reach. API gateways and policy engines enforce system permissions and rules. These remain important, and Parmana depends on them.
+              </p>
+              <p>
+                Parmana adds the layer they do not represent: whether a specific action was within the authority the business delegated. It records the decision as signed evidence.
+              </p>
+            </>
+          }
         />
         <div className="table-wrap">
-          <table className="table">
+          <table className="compare">
+            <caption className="visually-hidden">What existing infrastructure does and what Parmana adds</caption>
             <thead>
               <tr>
                 <th scope="col">Existing infrastructure</th>
-                <th scope="col">Parmana’s focus</th>
+                <th scope="col">Parmana</th>
               </tr>
             </thead>
             <tbody>
-              {comparison.map((row) => (
-                <tr key={row.existing}>
-                  <th scope="row">{row.existing}</th>
-                  <td>{row.focus}</td>
-                </tr>
-              ))}
+              <tr><td>Establishes identity</td><td>Represents delegated business authority</td></tr>
+              <tr><td>Grants access</td><td>Evaluates authorization for an action</td></tr>
+              <tr><td>Enforces system permissions</td><td>Enforces delegated authority</td></tr>
+              <tr><td>Records system activity</td><td>Produces verifiable execution evidence</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="body-text" style={{ marginTop: "var(--space-5)" }}>
-          Parmana does not claim to solve every security problem, prompt injection attack or abnormal agent behaviour. Its scope is the enforcement of delegated authority at execution, and the evidence of that enforcement. An action that reaches a business system without passing through Parmana is outside that scope.
+        <p className="note">
+          Parmana does not replace identity and access management, API gateways or policy engines. It checks only actions that pass through its gateway. It does not yet check an agent that calls a business system directly.
         </p>
       </Section>
 
       <CallToAction
-        heading="Which action would you want checked against its authority before it runs?"
-        text="Bring one task where an AI agent would act for your business. We’ll show where the delegated limit would sit, and what the record would show afterwards."
+        heading="Find the one action where access is not enough."
+        text="Bring one workflow where an agent would act for your business. We will look at where the delegated authority sits, and where a check would go."
       />
     </>
   );

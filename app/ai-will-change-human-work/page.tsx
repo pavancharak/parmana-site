@@ -92,7 +92,7 @@ export default function AiWillChangeHumanWorkPage() {
 
       <CallToAction
         heading="Which decisions should stay under human authority?"
-        text="Tell us about one task where an AI system would act for your business. We’ll show where a person should decide, and how the action would be checked before it runs."
+        text="Tell us about one task where an AI system would act for your business. We will show where a person should decide, and how the action would be checked before it runs."
       />
     </>
   );
