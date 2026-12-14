@@ -1,30 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Section } from "./components/SiteChrome";
+import { Hero } from "./components/SiteChrome";
+import { pageMetadata } from "./lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMetadata("Page not found", "The page you asked for is not on this site.", "/");
 
 export default function NotFound() {
   return (
-    <Section tone="light" label="Page not found">
-      <div className="not-found">
-        <p className="eyebrow">404</p>
-        <h1 className="h1">This page is not here.</h1>
-        <p className="section-copy">
-          The page may have moved. These are the main places to start.
-        </p>
-        <nav aria-label="Suggested pages" className="usecase-jump" style={{ marginTop: "var(--space-6)" }}>
-          <Link href="/">Home</Link>
-          <Link href="/platform">Platform</Link>
-          <Link href="/problem">The problem</Link>
-          <Link href="/how-it-works">How it works</Link>
-          <Link href="/evidence">Evidence and trust</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
+    <Hero eyebrow="Error 404" title="This page is not on the site.">
+      <p>The address may have changed, or it may never have existed.</p>
+      <div className="cta-row" style={{ marginTop: "var(--space-5)" }}>
+        <Link className="button button-primary" href="/">Go to the home page</Link>
+        <Link className="button button-ghost" href="/problem">Read the problem</Link>
       </div>
-    </Section>
+    </Hero>
   );
 }

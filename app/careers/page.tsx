@@ -34,9 +34,7 @@ export default function CareersPage() {
               </li>
             ))}
           </ul>
-          <p>
-            That is where we want to focus.
-          </p>
+          <p>That is where we want to focus.</p>
 
           <h2 className="essay-heading">Who we want</h2>
           <p>

@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | ${positioning.category}`,
+    default: `${siteName} | ${positioning.headline}`,
     template: `%s | ${siteName}`,
   },
   description: positioning.summary,
@@ -26,32 +26,32 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
-    "delegated authority enforcement",
+    "delegated business authority",
     "AI agent authorization",
-    "autonomous system execution integrity",
-    "runtime authorization",
-    "cryptographic execution evidence",
-    "AI agent financial controls",
+    "authority enforcement",
+    "execution evidence",
+    "refund authorization",
+    "AI agent payments",
   ],
   authors: [{ name: siteName }],
   robots: { index: true, follow: true },
   openGraph: {
     siteName,
     type: "website",
-    title: `${siteName} | ${positioning.tagline}`,
+    title: `${siteName} | ${positioning.headline}`,
     description: positioning.summary,
     url: siteUrl,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | ${positioning.tagline}`,
+    title: `${siteName} | ${positioning.headline}`,
     description: positioning.summary,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E1116",
+  themeColor: "#0f1a2b",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,7 +76,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
         <script
           type="application/ld+json"

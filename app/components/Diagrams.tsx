@@ -1,176 +1,73 @@
-// Stages from declared authority to proven evidence. Shown on the home page and the Platform page.
-// Rendered as an ordered list so screen readers and small screens get the same content.
-export function LifecycleFlow({
-  steps,
-  highlight = [],
-  caption,
-}: {
-  steps: { label: string; text: string }[];
-  highlight?: number[];
-  caption: string;
-}) {
+import { positioning } from "../lib/positioning";
+
+// Lifecycle: DECLARED → AUTHORIZED → EXECUTED → PROVEN.
+// Rendered as an ordered list so the sequence is read in order by assistive technology.
+export function LifecycleFlow({ highlight = [] as number[] }: { highlight?: number[] }) {
   return (
-    <figure className="figure">
-      <ol className="flow" aria-label={caption}>
-        {steps.map((step, i) => {
-          const isHighlighted = highlight.includes(i);
-          return (
-            <li key={step.label} className={`flow-step${isHighlighted ? " flow-step-highlight" : ""}`}>
-              <span className="flow-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <span className="flow-label">{step.label}</span>
-              <span className="flow-text">{step.text}</span>
-              {isHighlighted ? <span className="flow-badge">Enforced here</span> : null}
-            </li>
-          );
-        })}
-      </ol>
-      <figcaption className="figure-caption">{caption}</figcaption>
-    </figure>
+    <ol className="lifecycle" aria-label="Declared, authorized, executed, proven">
+      {positioning.lifecycle.map((stage, i) => (
+        <li key={stage.label} className={`lifecycle-step${highlight.includes(i) ? " is-highlighted" : ""}`}>
+          <span className="lifecycle-index" aria-hidden="true">{i + 1}</span>
+          <p className="lifecycle-label">{stage.label}</p>
+          <p className="lifecycle-question">{stage.question}</p>
+          <p className="lifecycle-text">{stage.text}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
-// Hero visual: delegated authority, the agent, the enforcement boundary, the protected system and evidence.
-// Plain structure, no illustration. The text carries the whole meaning.
-export function AuthorityBoundary() {
+// Who does what. The agent proposes, the business delegates, Parmana decides before release.
+export function RelationshipDiagram() {
   return (
-    <figure className="figure arch-figure" aria-label="Diagram of delegated authority, an AI agent, the enforcement boundary and signed evidence">
-      <div className="arch" style={{ gridTemplateColumns: "1fr" }}>
-        <div className="arch-node">
-          <p className="arch-kicker">Authority delegated by the business</p>
-          <p className="arch-title">Refunds up to ₹5,000, verified transactions only</p>
+    <figure className="relationship" aria-labelledby="relationship-caption">
+      <div className="relationship-grid">
+        <div className="relationship-node">
+          <p className="relationship-name">Your business</p>
+          <p className="relationship-text">Declares the authority it delegates: limits, vendors, purposes.</p>
         </div>
-        <span className="arch-arrow" aria-hidden="true">↓</span>
-        <div className="arch-node">
-          <p className="arch-kicker">AI agent</p>
-          <p className="arch-title">Requests a ₹25,000 refund</p>
-          <p className="arch-note">Having access to the refunds API does not change the limit.</p>
+        <div className="relationship-node">
+          <p className="relationship-name">AI agent</p>
+          <p className="relationship-text">Proposes an action. It cannot grant itself authority.</p>
         </div>
-        <span className="arch-arrow" aria-hidden="true">↓</span>
-        <div className="arch-boundary">
-          <p className="arch-kicker arch-kicker-accent">Parmana enforcement boundary</p>
-          <p className="arch-title">Is it within the delegated authority?</p>
-          <p className="arch-note">Not within it: refused, and nothing is released.</p>
+        <div className="relationship-node relationship-node-core">
+          <p className="relationship-name">Parmana</p>
+          <p className="relationship-text">Checks each action against the declared authority before it reaches the business system. Records the decision.</p>
         </div>
-        <span className="arch-arrow" aria-hidden="true">↓</span>
-        <div className="arch-node">
-          <p className="arch-kicker">Protected business system</p>
-          <p className="arch-title">Receives only approved actions, once</p>
+        <div className="relationship-node">
+          <p className="relationship-name">Business system</p>
+          <p className="relationship-text">Receives only the actions Parmana has released, once.</p>
         </div>
       </div>
-      <div className="arch-evidence" style={{ gridTemplateColumns: "1fr" }}>
-        <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Signed evidence</p>
-          <p className="arch-note">The decision and its outcome, verifiable offline by anyone.</p>
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-// Platform flow: business authority to independent verification, with the two possible outcomes.
-export function PlatformFlow() {
-  return (
-    <figure className="figure arch-figure">
-      <div className="arch">
-        <div className="arch-node">
-          <p className="arch-kicker">Business authority</p>
-          <p className="arch-title">Delegated permission</p>
-          <p className="arch-note">What the agent may do, up to what limit, and who must approve.</p>
-        </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node">
-          <p className="arch-kicker">AI agent or application</p>
-          <p className="arch-title">Proposes an action</p>
-          <p className="arch-note">It can propose. It cannot grant itself authority.</p>
-        </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-boundary">
-          <p className="arch-kicker arch-kicker-accent">Parmana enforcement boundary</p>
-          <ol className="arch-steps">
-            <li>Authorization verification: the action is checked against the delegated rules and approvals</li>
-            <li>Only a match passes. Anything else stops here</li>
-          </ol>
-        </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node">
-          <p className="arch-kicker">Protected business system</p>
-          <p className="arch-title">Executes the action, once</p>
-          <p className="arch-note">Reached only through the boundary.</p>
-        </div>
-      </div>
-      <div className="compare-panels" style={{ marginTop: "var(--space-5)" }}>
-        <div className="compare-panel compare-approved">
-          <p className="compare-label">AUTHORIZED</p>
-          <p className="body-text">The action satisfies the delegated authority and proceeds to execution. The outcome is recorded.</p>
-        </div>
-        <div className="compare-panel compare-executed">
-          <p className="compare-label">UNAUTHORIZED</p>
-          <p className="body-text">The request is rejected before it reaches the protected system. The refusal is recorded.</p>
-        </div>
-      </div>
-      <div className="arch-evidence">
-        <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Execution evidence</p>
-          <p className="arch-note">Authorization decision and outcome, in one signed record.</p>
-        </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Independent verification</p>
-          <p className="arch-note">Anyone can check the record with the public key they trust.</p>
-        </div>
-      </div>
-      <figcaption className="figure-caption">
-        The boundary sits in front of the systems it is connected to. An action that reaches a system without passing through Parmana is outside this check.
+      <figcaption id="relationship-caption" className="diagram-caption">
+        On the supported path, the business system receives only actions Parmana has released. The business keeps the rules, and the record of each decision can be verified by the business.
       </figcaption>
     </figure>
   );
 }
 
-// Side by side: what was approved, and what the system tried to do.
-export function ApprovalVsExecution({
-  approved,
-  executed,
-  mismatch,
-}: {
-  approved: { title: string; lines: string[] };
-  executed: { title: string; lines: string[] };
-  mismatch: string;
-}) {
+// Technical architecture, in order of the request path.
+const architectureSteps = [
+  { title: "Business authority definition", text: "Limits, conditions and approvers, written as explicit, versioned rules." },
+  { title: "Agent action request", text: "The agent proposes a specific action, with its amount and target." },
+  { title: "Parmana authorization evaluation", text: "Rules are checked in order. No matching rule means refused." },
+  { title: "Execution decision", text: "Only a permitted, approved action is released. It is released once." },
+  { title: "Protected business system", text: "The connector carries out the released action in the business system." },
+  { title: "Verifiable evidence", text: "The decision and the outcome are recorded as a signed record." },
+];
+
+export function ArchitectureFlow() {
   return (
-    <figure className="figure">
-      <div className="compare-panels">
-        <div className="compare-panel compare-approved">
-          <p className="compare-label">{approved.title}</p>
-          <dl className="kv">
-            {approved.lines.map((line) => {
-              const [k, ...v] = line.split(": ");
-              return (
-                <div key={line}>
-                  <dt>{k}</dt>
-                  <dd>{v.join(": ")}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </div>
-        <div className="compare-arrow" aria-hidden="true">≠</div>
-        <div className="compare-panel compare-executed">
-          <p className="compare-label">{executed.title}</p>
-          <dl className="kv">
-            {executed.lines.map((line) => {
-              const [k, ...v] = line.split(": ");
-              return (
-                <div key={line}>
-                  <dt>{k}</dt>
-                  <dd>{v.join(": ")}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </div>
-      </div>
-      <figcaption className="figure-caption">{mismatch}</figcaption>
-    </figure>
+    <ol className="architecture" aria-label="Request path from business authority to verifiable evidence">
+      {architectureSteps.map((step, i) => (
+        <li key={step.title} className={`architecture-step${i === 2 || i === 3 ? " is-core" : ""}`}>
+          <span className="architecture-index" aria-hidden="true">{i + 1}</span>
+          <div>
+            <p className="architecture-title">{step.title}</p>
+            <p className="architecture-text">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
-

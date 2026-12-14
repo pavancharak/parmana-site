@@ -1,42 +1,42 @@
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
+import { positioning } from "../lib/positioning";
 
 export const metadata = pageMetadata(
-  "How it works: a refund request checked before it runs",
-  "A worked example: an AI agent asks for a ₹25,000 refund against a ₹5,000 delegated limit, and Parmana refuses it before execution and records the decision.",
+  "How it works: declared, authorized, executed, proven",
+  "How Parmana works in four stages: the business declares authority, each action is authorized against it, only authorized actions are executed, and the outcome is proven with signed evidence.",
   "/how-it-works",
 );
 
 const walkthrough = [
   {
-    label: "Authority",
-    text: "The business delegates refund authority to the agent: up to ₹5,000, only for verified transactions, only for eligible refund requests.",
+    stage: "Declared",
+    title: "The business writes its rule",
+    text: "For this example, the business writes a rule in plain terms: refunds up to ₹5,000 for eligible payments are released; a larger refund needs a signed approval for that exact amount, usable once.",
   },
   {
-    label: "Requested",
-    text: "The agent asks to refund ₹25,000 on a verified transaction.",
+    stage: "Authorized",
+    title: "The agent requests ₹25,000",
+    text: "The request arrives with the payment it refers to. Parmana checks it against the rule. The amount is above ₹5,000, and no signed approval covers ₹25,000. No rule permits the action, so it is refused.",
   },
   {
-    label: "Authorization: checked",
-    text: "Parmana compares the request with the delegated rules and the approvals on record. ₹25,000 is above the ₹5,000 limit, and no approval covers that amount.",
+    stage: "Executed",
+    title: "Nothing is released",
+    text: "The refund does not reach the payment system. The agent's credentials were valid throughout, but they never made the refund authorized.",
   },
   {
-    label: "Refused before execution",
-    text: "The request is rejected. Nothing is sent to the payment system, so no money moves.",
-  },
-  {
-    label: "Evidence",
-    text: "The decision, the reason and the request are recorded in a signed form. Anyone can verify the record offline.",
+    stage: "Proven",
+    title: "The refusal is recorded",
+    text: "A signed record shows the request, the rule it failed, and the outcome. The refusal is kept as evidence rather than dropped from the log.",
   },
 ];
 
-const value = [
-  "Prevent refunds above the delegated amount.",
-  "Enforce delegated financial limits on each action, not just on access.",
-  "Prevent unauthorized transactions from being executed.",
-  "Preserve signed evidence for audits and investigations.",
-  "Let an outside reviewer verify the authorization and execution record independently.",
+const approvedPath = [
+  "A manager approves a refund of exactly ₹25,000, as a signed approval for that action.",
+  "The agent submits the same request. The approval matches the amount and the action.",
+  "The action is released once. The approval is then consumed and cannot authorize a second refund.",
+  "The record shows the approval, the decision and the release.",
 ];
 
 export default function HowItWorksPage() {
@@ -44,49 +44,77 @@ export default function HowItWorksPage() {
     <>
       <Hero
         eyebrow="How it works"
-        title="A ₹25,000 refund request, checked against a ₹5,000 delegated limit."
+        title="Declared, authorized, executed, proven."
       >
         <p>
-          This is the primary demonstration of the platform. The example is illustrative. It shows how the four stages apply to one financial action.
+          Parmana follows each delegated action through four stages. The walkthrough below is illustrative. It shows the mechanism, not a live transaction.
         </p>
       </Hero>
 
-      <Section tone="light" label="The walkthrough">
-        <LifecycleFlow
-          steps={walkthrough}
-          highlight={[2, 3]}
-          caption="Parmana checks the request against the delegated authority before it runs. A request outside that authority is refused, and the record is kept."
+      <Section tone="light" label="The four stages">
+        <SectionHeading
+          eyebrow="The lifecycle"
+          title="Business authority is declared first, and every action is checked against it."
+          text={<p>{positioning.lifecycle.map((s) => s.text).join(" ")}</p>}
         />
+        <LifecycleFlow />
       </Section>
 
-      <Section tone="soft" label="Business value">
+      <Section tone="soft" label="Worked example" id="walkthrough">
         <SectionHeading
-          eyebrow="Business value"
-          title="What this gives a finance or risk leader"
-          text={<p>Each action is checked against the limit the business set, and each decision leaves evidence behind. Parmana does not prevent every fraud or attack. It enforces the authority that was delegated, and records what happened.</p>}
+          eyebrow="Worked example"
+          title="A refund above the delegated limit is refused before it reaches the payment system."
+          text={<p>A business allows its agent to refund up to ₹5,000. The agent asks for ₹25,000.</p>}
         />
-        <ul className="checklist">
-          {value.map((v) => (
-            <li key={v}>{v}</li>
+        <ol className="steps" aria-label="Refund walkthrough">
+          {walkthrough.map((w) => (
+            <li key={w.stage} className="step">
+              <p className="step-stage">{w.stage}</p>
+              <p className="step-title">{w.title}</p>
+              <p className="step-text">{w.text}</p>
+            </li>
           ))}
-        </ul>
+        </ol>
+        <p className="note">
+          Illustration. The rule and amounts are chosen for this example. The shipped refund policy in the open-source core checks refundability and requires a signed approval for the exact amount. It is not a limit-based rule like this one.
+        </p>
       </Section>
 
-      <Section tone="light" label="Scope of this example">
+      <Section tone="light" label="The approved path">
         <SectionHeading
-          eyebrow="Scope"
-          title="What this example does and does not show"
+          eyebrow="The approved path"
+          title="The same refund is released only when an approval covers exactly that action."
+          text={<p>An approval is a signed statement from a trusted person about one action. It is not a general permission.</p>}
         />
-        <ul className="checklist">
-          <li>It covers actions that go through the Parmana gateway. An agent that calls the payment system directly is not covered yet.</li>
-          <li>The shipped refund policy requires a signed approval for the exact amount. A delegated limit is enforced through an authority grant, which is available but not required by the shipped policy.</li>
-          <li>It proves what was checked and what happened. It does not prove that the limit itself was the right one.</li>
-        </ul>
+        <ol className="steps-ordered">
+          {approvedPath.map((s) => (
+            <li key={s}>
+              <p>{s}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section tone="soft" label="Where enforcement happens">
+        <SectionHeading
+          eyebrow="Enforcement boundary"
+          title="The check happens before the action reaches the business system."
+          text={
+            <>
+              <p>
+                On supported paths, the agent sends its action to Parmana. Parmana decides, and only a released action goes on to the connector that carries it out.
+              </p>
+              <p>
+                Parmana cannot see or stop an action an agent takes by calling a business system directly. The limits of the boundary are stated on the platform and evidence pages.
+              </p>
+            </>
+          }
+        />
       </Section>
 
       <CallToAction
-        heading="See one refund go through the checks."
-        text="Bring a payment task where an AI agent would act. We’ll show where the delegated limit sits, and what the signed record would contain."
+        heading="Walk through your own workflow."
+        text="Bring one action an agent would take for your business. We will map its stages: where the authority is declared, where the check happens, and what the record would show."
       />
     </>
   );

@@ -32,13 +32,13 @@ export function SiteHeader() {
           <ul>
             {primaryNav.map((item) => (
               <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+                <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="header-actions">
-          <a className="button button-primary button-small" href="/contact">Contact</a>
+          <Link className="button button-primary button-small" href="/contact">Discuss a pilot</Link>
           <MobileNav items={primaryNav} bookingHref={bookingUrl} />
         </div>
       </div>
@@ -65,7 +65,7 @@ export function SiteFooter() {
                 <ul>
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <a href={link.href}>{link.label}</a>
+                      <Link href={link.href}>{link.label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -93,8 +93,8 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {siteName}. Licensed under Apache 2.0.</span>
-          <span>Early stage. Read the limits before you rely on any control.</span>
+          <span>© {new Date().getFullYear()} {siteName}. Source code under Apache 2.0.</span>
+          <span>Early-stage prototype. Read the stated limits before you rely on any control.</span>
         </div>
       </div>
     </footer>
@@ -107,17 +107,17 @@ export function Hero({
   children,
   actions,
   visual,
-  tone = "light",
+  id,
 }: {
   eyebrow: string;
   title: string;
   children?: ReactNode;
   actions?: ReactNode;
   visual?: ReactNode;
-  tone?: "light" | "dark";
+  id?: string;
 }) {
   return (
-    <section className={`hero hero-${tone}`}>
+    <section className="hero" id={id}>
       <div className={`wrap hero-inner${visual ? " hero-split" : ""}`}>
         <div className="hero-copy">
           <p className="eyebrow">{eyebrow}</p>
@@ -154,16 +154,14 @@ export function SectionHeading({
   title,
   text,
   id,
-  align = "start",
 }: {
   eyebrow?: string;
   title: string;
   text?: ReactNode;
   id?: string;
-  align?: "start" | "center";
 }) {
   return (
-    <div className={`section-heading section-heading-${align}`}>
+    <div className="section-heading">
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2 id={id} className="h2">{title}</h2>
       {text ? <div className="section-copy">{text}</div> : null}
@@ -171,33 +169,48 @@ export function SectionHeading({
   );
 }
 
+// Status labels. Every capability on the site carries one of these, and they mean the same thing everywhere.
+export const statusLabels = {
+  implemented: "Implemented",
+  demonstrable: "Demonstrable",
+  development: "In development",
+  planned: "Planned",
+} as const;
+
+export type Status = keyof typeof statusLabels;
+
+export function StatusTag({ status }: { status: Status }) {
+  return <span className={`status status-${status}`}>{statusLabels[status]}</span>;
+}
+
 export function CallToAction({
   heading,
   text,
-  primary = { href: "/contact", label: "Contact Parmana Systems" },
-  secondary = { href: bookingUrl, label: "Book a call", external: true },
+  primary = { href: "/contact", label: "Discuss a pilot" },
+  secondary = { href: "/developers", label: "Explore the developer documentation" },
 }: {
   heading: string;
   text: string;
   primary?: { href: string; label: string };
-  secondary?: { href: string; label: string; external?: boolean };
+  secondary?: { href: string; label: string };
 }) {
+  const secondaryExternal = secondary.href.startsWith("http");
   return (
-    <section className="section section-dark closing">
+    <section className="section section-dark closing" aria-labelledby="closing-heading">
       <div className="wrap closing-inner">
-        <p className="eyebrow eyebrow-light">Parmana Systems</p>
-        <h2 className="h2 h2-light">{heading}</h2>
+        <p className="eyebrow eyebrow-light">Next step</p>
+        <h2 id="closing-heading" className="h2 h2-light">{heading}</h2>
         <p className="closing-copy">{text}</p>
         <div className="cta-row">
-          <a className="button button-light" href={primary.href}>{primary.label}</a>
-          <a
-            className="button button-ghost-light"
-            href={secondary.href}
-            {...(secondary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {secondary.label}
-            {secondary.external ? <span aria-hidden="true"> ↗</span> : null}
-          </a>
+          <Link className="button button-light" href={primary.href}>{primary.label}</Link>
+          {secondaryExternal ? (
+            <a className="button button-ghost-light" href={secondary.href} target="_blank" rel="noopener noreferrer">
+              {secondary.label} <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <Link className="button button-ghost-light" href={secondary.href}>{secondary.label}</Link>
+          )}
         </div>
       </div>
     </section>
