@@ -1837,3 +1837,9 @@ h3 {
 .tech-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .tech-details .checklist { margin-top: var(--space-2); }
 .tech-details .checklist li { font-size: 0.9375rem; }
+
+/* Developer commands */
+.code-group { margin-top: var(--space-5); }
+.code-group .eyebrow { margin-bottom: var(--space-2); }
+/* Long API paths in checklists wrap instead of widening the page */
+.checklist li { overflow-wrap: anywhere; }
