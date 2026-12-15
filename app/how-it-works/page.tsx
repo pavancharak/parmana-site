@@ -1,77 +1,116 @@
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
-import { LifecycleFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
-import { positioning } from "../lib/positioning";
 
 export const metadata = pageMetadata(
-  "How it works: declared, authorized, executed, proven",
-  "How Parmana works in four stages: the business declares authority, each action is authorized against it, only authorized actions are executed, and the outcome is proven with signed evidence.",
+  "How it works: from declared authority to independent verification",
+  "How Parmana works in seven steps: declared authority, agent intent, authorization evaluation, execution enforcement, execution result, cryptographic evidence and independent verification.",
   "/how-it-works",
 );
 
-const walkthrough = [
+// Seven steps, in the order the request travels. Each has a plain-language account and
+// technical detail that stays collapsed until someone asks for it.
+const steps = [
   {
-    stage: "Declared",
-    title: "The business writes its rule",
-    text: "For this example, the business writes a rule in plain terms: refunds up to ₹5,000 for eligible payments are released; a larger refund needs a signed approval for that exact amount, usable once.",
+    stage: "1",
+    title: "Declared authority",
+    text: "The business writes what it delegates: a refund ceiling of ₹5,000, eligible payments only, and a named approver for anything larger.",
+    detail: [
+      "Rules are explicit, versioned policies. Each decision names the policy version it used.",
+      "A change to a policy is proposed by one person and approved by a different person.",
+    ],
   },
   {
-    stage: "Authorized",
-    title: "The agent requests ₹25,000",
-    text: "The request arrives with the payment it refers to. Parmana checks it against the rule. The amount is above ₹5,000, and no signed approval covers ₹25,000. No rule permits the action, so it is refused.",
+    stage: "2",
+    title: "Agent intent",
+    text: "The agent proposes a refund of ₹50,000 for an eligible payment. The request is sent to Parmana before any payment system is contacted.",
+    detail: [
+      "The agent's proposed action carries the facts the policy needs: the action, the amount and the target.",
+      "Valid credentials identify the agent. They do not, on their own, release anything.",
+    ],
   },
   {
-    stage: "Executed",
-    title: "Nothing is released",
-    text: "The refund does not reach the payment system. The agent's credentials were valid throughout, but they never made the refund authorized.",
+    stage: "3",
+    title: "Authorization evaluation",
+    text: "Parmana checks the proposal against the declared authority. The amount is ₹45,000 above the ₹5,000 ceiling, and no signed approval covers ₹50,000. No rule permits the action.",
+    detail: [
+      "Rules are checked in order, and the first matching rule decides. The same request against the same policy gives the same decision.",
+      "If no rule matches, or a fact the policy needs is missing, the action is refused.",
+    ],
   },
   {
-    stage: "Proven",
-    title: "The refusal is recorded",
-    text: "A signed record shows the request, the rule it failed, and the outcome. The refusal is kept as evidence rather than dropped from the log.",
+    stage: "4",
+    title: "Execution enforcement",
+    text: "The decision is enforced at the boundary. The refund is not released, and it does not reach the payment system.",
+    detail: [
+      "Only an action that passes the check is released to its connector, and each release happens once.",
+      "On supported paths, connector credentials stay inside the gateway, so the agent never receives them.",
+    ],
+  },
+  {
+    stage: "5",
+    title: "Execution result",
+    text: "The outcome is recorded as blocked. If a connector does not answer for an approved action, the record says the outcome is unknown. It does not assume success.",
+    detail: [
+      "A repeated release gets the first answer back. The action does not run twice.",
+      "An operator can stop new execution with a kill switch. It does not recall actions already released.",
+    ],
+  },
+  {
+    stage: "6",
+    title: "Cryptographic evidence",
+    text: "The decision and the outcome are recorded as one signed record. The record names the rule it was checked against.",
+    detail: [
+      "Records are serialized in one canonical form before they are signed, and signed with Ed25519.",
+      "A record changed after signing fails verification.",
+    ],
+  },
+  {
+    stage: "7",
+    title: "Independent verification",
+    text: "Anyone with the public key the business chooses to trust can check the record. The check does not require access to Parmana.",
+    detail: [
+      "An offline verifier, available in TypeScript and Python, checks a record against a public key.",
+      "The verifier confirms that a record matches a key. Confirming who owns that key is a separate step for the business.",
+    ],
   },
 ];
 
 const approvedPath = [
-  "A manager approves a refund of exactly ₹25,000, as a signed approval for that action.",
+  "A manager approves a refund of exactly ₹50,000, as a signed approval for that action.",
   "The agent submits the same request. The approval matches the amount and the action.",
-  "The action is released once. The approval is then consumed and cannot authorize a second refund.",
+  "The action is released once. The approval is consumed and cannot authorize a second refund.",
   "The record shows the approval, the decision and the release.",
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero
-        eyebrow="How it works"
-        title="Declared, authorized, executed, proven."
-      >
+      <Hero eyebrow="How it works" title="From declared authority to independent verification, in seven steps.">
         <p>
-          Parmana follows each delegated action through four stages. The walkthrough below is illustrative. It shows the mechanism, not a live transaction.
+          Each action follows the same path. The example below is illustrative. It shows the mechanism, not a live transaction, and it uses the same figures as the refund demonstration on the homepage.
         </p>
       </Hero>
 
-      <Section tone="light" label="The four stages">
-        <SectionHeading
-          eyebrow="The lifecycle"
-          title="Business authority is declared first, and every action is checked against it."
-          text={<p>{positioning.lifecycle.map((s) => s.text).join(" ")}</p>}
-        />
-        <LifecycleFlow />
-      </Section>
-
-      <Section tone="soft" label="Worked example" id="walkthrough">
+      <Section tone="light" label="The seven steps" id="walkthrough">
         <SectionHeading
           eyebrow="Worked example"
-          title="A refund above the delegated limit is refused before it reaches the payment system."
-          text={<p>A business allows its agent to refund up to ₹5,000. The agent asks for ₹25,000.</p>}
+          title="A ₹50,000 refund against a ₹5,000 delegated ceiling is refused before it is released."
+          text={<p>The business allows its agent to refund up to ₹5,000. The agent asks for ₹50,000. Expand a step for the technical detail.</p>}
         />
-        <ol className="steps" aria-label="Refund walkthrough">
-          {walkthrough.map((w) => (
-            <li key={w.stage} className="step">
-              <p className="step-stage">{w.stage}</p>
-              <p className="step-title">{w.title}</p>
-              <p className="step-text">{w.text}</p>
+        <ol className="steps" aria-label="Seven steps from declared authority to independent verification">
+          {steps.map((s) => (
+            <li key={s.title} className="step">
+              <p className="step-stage">Step {s.stage}</p>
+              <p className="step-title">{s.title}</p>
+              <p className="step-text">{s.text}</p>
+              <details className="tech-details">
+                <summary>Technical detail</summary>
+                <ul className="checklist">
+                  {s.detail.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </details>
             </li>
           ))}
         </ol>
@@ -80,7 +119,7 @@ export default function HowItWorksPage() {
         </p>
       </Section>
 
-      <Section tone="light" label="The approved path">
+      <Section tone="soft" label="The approved path">
         <SectionHeading
           eyebrow="The approved path"
           title="The same refund is released only when an approval covers exactly that action."
@@ -95,7 +134,7 @@ export default function HowItWorksPage() {
         </ol>
       </Section>
 
-      <Section tone="soft" label="Where enforcement happens">
+      <Section tone="light" label="Where enforcement happens">
         <SectionHeading
           eyebrow="Enforcement boundary"
           title="The check happens before the action reaches the business system."
@@ -105,7 +144,7 @@ export default function HowItWorksPage() {
                 On supported paths, the agent sends its action to Parmana. Parmana decides, and only a released action goes on to the connector that carries it out.
               </p>
               <p>
-                Parmana cannot see or stop an action an agent takes by calling a business system directly. The limits of the boundary are stated on the platform and evidence pages.
+                Parmana cannot see or stop an action an agent takes by calling a business system directly. The limits of the boundary are stated on the <a href="/security">security and trust page</a>.
               </p>
             </>
           }
@@ -114,7 +153,7 @@ export default function HowItWorksPage() {
 
       <CallToAction
         heading="Walk through your own workflow."
-        text="Bring one action an agent would take for your business. We will map its stages: where the authority is declared, where the check happens, and what the record would show."
+        text="Bring one action an agent would take for your business. We will map its seven steps: where the authority is declared, where the check happens, and what the record would show."
       />
     </>
   );

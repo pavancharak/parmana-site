@@ -1821,3 +1821,19 @@ h3 {
 @media (max-width: 640px) {
   .demo-bar-legend > span:first-child { display: none; }
 }
+
+/* Collapsible technical detail in the walkthrough */
+.tech-details { margin-top: var(--space-3); }
+.tech-details summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  list-style: none;
+}
+.tech-details summary::-webkit-details-marker { display: none; }
+.tech-details summary::before { content: "+ "; }
+.tech-details[open] summary::before { content: "– "; }
+.tech-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.tech-details .checklist { margin-top: var(--space-2); }
+.tech-details .checklist li { font-size: 0.9375rem; }
