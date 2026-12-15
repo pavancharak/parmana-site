@@ -7,8 +7,10 @@ const staticRoutes = [
   "/problem",
   "/how-it-works",
   "/platform",
-  "/use-cases",
-  "/evidence",
+  "/solutions",
+  "/solutions/fintech",
+  "/solutions/enterprise",
+  "/security",
   "/developers",
   "/about",
   "/contact",
@@ -19,7 +21,7 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     ...staticRoutes,
-    ...useCases.map((u) => `/use-cases/${u.slug}`),
+    ...useCases.map((u) => `/solutions/workflows/${u.slug}`),
   ];
   return routes.map((path) => ({
     url: `${siteUrl}${path || "/"}`,

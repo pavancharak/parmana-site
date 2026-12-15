@@ -3,9 +3,9 @@ import { pageMetadata } from "../lib/metadata";
 import { coreRepoUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
-  "Evidence and trust: what is implemented, verified and still open",
+  "Security and trust: what is implemented, verified and still open",
   "How Parmana connects authorization decisions to execution evidence, how that evidence is verified, the testing behind it, and what is not yet implemented or independently audited.",
-  "/evidence",
+  "/security",
 );
 
 const implemented = [
@@ -35,7 +35,7 @@ export default function EvidencePage() {
   return (
     <>
       <Hero
-        eyebrow="Evidence and trust"
+        eyebrow="Security and trust"
         title="Evidence that an outsider can verify, without trusting Parmana."
       >
         <p>

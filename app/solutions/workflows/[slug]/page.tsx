@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "../../components/SiteChrome";
-import { pageMetadata } from "../../lib/metadata";
-import { getUseCase, useCases } from "../../lib/useCases";
+import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "../../../components/SiteChrome";
+import { pageMetadata } from "../../../lib/metadata";
+import { getUseCase, useCases } from "../../../lib/useCases";
 
 type Params = { slug: string };
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const useCase = getUseCase(slug);
   if (!useCase) return {};
-  return pageMetadata(useCase.name, useCase.summary, `/use-cases/${useCase.slug}`);
+  return pageMetadata(useCase.name, useCase.summary, `/solutions/workflows/${useCase.slug}`);
 }
 
 export default async function UseCasePage({ params }: { params: Promise<Params> }) {
@@ -70,7 +70,7 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
             .filter((u) => u.slug !== useCase.slug)
             .map((u) => (
               <li key={u.slug}>
-                <a href={`/use-cases/${u.slug}`}>{u.name} <span aria-hidden="true">→</span></a>
+                <a href={`/solutions/workflows/${u.slug}`}>{u.name} <span aria-hidden="true">→</span></a>
               </li>
             ))}
         </ul>

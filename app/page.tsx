@@ -135,7 +135,7 @@ export default function HomePage() {
               <StatusTag status={u.status} />
               <h3 className="h3">{u.name}</h3>
               <p className="body-text">{u.summary}</p>
-              <Link className="card-link-target" href={`/use-cases/${u.slug}`}>
+              <Link className="card-link-target" href={`/solutions/workflows/${u.slug}`}>
                 Read the use case <span aria-hidden="true">→</span>
               </Link>
             </article>
@@ -198,7 +198,7 @@ export default function HomePage() {
             </>
           }
         />
-        <Link className="button button-ghost" href="/evidence">See what is implemented and what is not</Link>
+        <Link className="button button-ghost" href="/security">See what is implemented and what is not</Link>
       </Section>
 
       <Section tone="light" label="Architecture" id="architecture">

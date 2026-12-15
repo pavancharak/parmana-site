@@ -26,8 +26,8 @@ export const primaryNav = [
   { href: "/platform", label: "Platform" },
   { href: "/problem", label: "The problem" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/use-cases", label: "Use cases" },
-  { href: "/evidence", label: "Evidence" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/security", label: "Security" },
   { href: "/developers", label: "Developers" },
 ];
 
@@ -38,8 +38,8 @@ export const footerGroups = [
       { href: "/platform", label: "Platform" },
       { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/use-cases", label: "Use cases" },
-      { href: "/evidence", label: "Evidence and trust" },
+      { href: "/solutions", label: "Solutions" },
+      { href: "/security", label: "Security and trust" },
       { href: "/developers", label: "Developers" },
     ],
   },

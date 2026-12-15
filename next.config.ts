@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       { source: "/research", destination: "/about", permanent: true },
       { source: "/vision", destination: "/about", permanent: true },
       { source: "/team", destination: "/about#team", permanent: true },
+      { source: "/use-cases", destination: "/solutions", permanent: true },
+      { source: "/use-cases/:slug", destination: "/solutions/workflows/:slug", permanent: true },
+      { source: "/evidence", destination: "/security", permanent: true },
       { source: "/license", destination: "https://docs.parmanasystems.com/license", permanent: true },
     ];
   },
