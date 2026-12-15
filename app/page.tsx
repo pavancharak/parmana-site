@@ -7,9 +7,9 @@ import { positioning } from "./lib/positioning";
 import { siteName } from "./lib/site";
 import { useCases } from "./lib/useCases";
 
-const homeTitle = "Parmana Systems | Delegate the work. Never delegate away your authority.";
+const homeTitle = "Parmana Systems | Keep business authority intact when AI acts for your business.";
 const homeDescription =
-  "Parmana lets businesses delegate payments, refunds and operations to AI agents, and enforces the authority they were given before each action runs. Every decision is recorded as verifiable evidence.";
+  "AI agents can have valid credentials and still execute actions your business never authorized. Parmana enforces delegated business authority before execution and produces independently verifiable cryptographic evidence.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -50,7 +50,7 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        eyebrow="Trust infrastructure for delegated business authority"
+        eyebrow="AUTHORITY ENFORCEMENT INFRASTRUCTURE"
         title={positioning.headline}
         actions={
           <>

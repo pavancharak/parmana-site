@@ -4,15 +4,15 @@ The site is a Next.js 15 App Router application for Parmana Systems.
 
 ## Positioning
 
-**Keep control when AI acts for your business.**
+**Keep business authority intact when AI acts for your business.**
 
-Parmana ensures autonomous systems execute only within the authority your business delegates, and provides cryptographic evidence that they did.
+Parmana ensures AI agents execute only within the business authority delegated to them, and produces independently verifiable cryptographic evidence of execution.
 
-Category: Trust Infrastructure for Decisions.
+Category: Authority enforcement infrastructure for autonomous AI systems.
 
 AUTHORITY → AUTHORIZATION → EXECUTION → EVIDENCE
 
-Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages. The wording follows the website update brief for the trust-infrastructure positioning.
+Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages. The wording follows the master website rebuild brief.
 
 ## Site map
 

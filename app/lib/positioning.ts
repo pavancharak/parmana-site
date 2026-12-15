@@ -1,17 +1,21 @@
 // Core public wording for Parmana Systems. Change wording here, not in individual pages.
-// Positioning is fixed by the website rebuild brief. Do not reposition the product here.
+// Wording follows the master website rebuild brief. Change wording here, not in pages.
 
 export const positioning = {
   company: "Parmana Systems",
-  category: "Trust infrastructure for delegated business authority",
+  category: "Authority enforcement infrastructure for autonomous AI systems",
   // Primary positioning line. Used in the hero, metadata and footer.
-  headline: "Delegate the work. Never delegate away your authority.",
+  headline: "Keep business authority intact when AI acts for your business.",
   // Central thesis, stated once for pages that need a single summary sentence.
-  thesis: "Parmana makes delegated business authority enforceable when autonomous systems act on behalf of a business.",
+  thesis: "Parmana ensures AI agents execute only within the business authority delegated to them and produces independently verifiable cryptographic evidence of execution.",
   summary:
-    "Parmana lets businesses delegate critical work to AI agents and software, and enforces the authority they were given at the moment each action is attempted. Every decision is recorded as evidence that anyone can verify.",
+    "Parmana ensures AI agents execute only within the business authority delegated to them, and produces independently verifiable cryptographic evidence of execution.",
+  // Supporting statement under the headline.
+  supporting: "Make sure every action stays within what your business allows.",
+  tagline: "Provable AI execution.",
+  philosophy: "AI can propose. Business authority determines what is permitted. Parmana ensures execution respects that authority.",
   heroSupport:
-    "Let AI agents handle payments, refunds and critical business operations. Parmana ensures they execute only within the authority your business has delegated.",
+    "AI agents can have valid credentials and still execute actions your business never authorized. Parmana enforces delegated business authority before execution and produces independently verifiable cryptographic evidence.",
   // Lifecycle used across the whole site.
   lifecycle: [
     {
@@ -58,5 +62,5 @@ export const positioning = {
       text: "Only an action within the delegated authority is released, and the decision is recorded.",
     },
   ],
-  footer: "Delegate the work. Never delegate away your authority.",
+  footer: "Make sure every action stays within what your business allows.",
 } as const;
