@@ -1725,3 +1725,66 @@ h3 {
     right: -1.4rem;
   }
 }
+
+/* Hero diagram: authority path, boundary and outcomes. Decorative motion only. */
+.hero-diagram {
+  position: relative;
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--paper);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.hero-diagram-path { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.hero-node {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.hero-node.is-boundary { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.hero-node-index {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hero-node.is-boundary .hero-node-index { background: var(--accent); color: var(--paper); }
+.hero-node-label { margin: 0; font-weight: 600; color: var(--ink); font-size: var(--fs-small); }
+.hero-node-note { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.hero-diagram-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding-left: var(--space-4);
+}
+.hero-outcome {
+  padding: var(--space-3);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.hero-outcome.is-blocked { background: var(--no-soft); border-color: #e7c7b6; }
+.hero-outcome.is-authorized { background: var(--ok-soft); border-color: #b9d9c4; }
+.hero-outcome-label { margin: 0; font-weight: 600; font-size: 0.875rem; color: var(--ink); }
+.hero-outcome.is-blocked .hero-outcome-label { color: var(--no); }
+.hero-outcome.is-authorized .hero-outcome-label { color: var(--ok); }
+.hero-outcome-note { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--ink-2); }
+.hero-node-evidence { margin-top: var(--space-3); background: var(--paper-2); }
+@media (max-width: 640px) {
+  .hero-diagram { padding: var(--space-4); }
+  .hero-diagram-split { grid-template-columns: 1fr; padding-left: 0; }
+}

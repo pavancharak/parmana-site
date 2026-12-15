@@ -71,3 +71,47 @@ export function ArchitectureFlow() {
     </ol>
   );
 }
+
+// Hero visual: the request path from business authority to evidence.
+// Decorative motion is CSS only and stops under prefers-reduced-motion. The list is the accessible version.
+const heroPath = [
+  { label: "Human business authority", note: "Limits and approvers, set by the business" },
+  { label: "Delegated agent authority", note: "What this agent may do, and until when" },
+  { label: "Proposed business action", note: "₹50,000 refund requested" },
+  { label: "Parmana authorization boundary", note: "Checked against the delegated limit of ₹5,000", boundary: true },
+];
+
+export function HeroVisual() {
+  return (
+    <figure className="hero-diagram" aria-label="Request path: an agent's proposed action is checked at the authorization boundary before execution">
+      <ol className="hero-diagram-path">
+        {heroPath.map((n, i) => (
+          <li key={n.label} className={`hero-node${n.boundary ? " is-boundary" : ""}`}>
+            <span className="hero-node-index" aria-hidden="true">{i + 1}</span>
+            <div>
+              <p className="hero-node-label">{n.label}</p>
+              <p className="hero-node-note">{n.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="hero-diagram-split">
+        <div className="hero-outcome is-blocked">
+          <p className="hero-outcome-label">Blocked before execution</p>
+          <p className="hero-outcome-note">Refused at the boundary. Nothing reaches the payment system.</p>
+        </div>
+        <div className="hero-outcome is-authorized">
+          <p className="hero-outcome-label">Authorized and executed once</p>
+          <p className="hero-outcome-note">A within-limit refund of ₹3,000 is released.</p>
+        </div>
+      </div>
+      <div className="hero-node hero-node-evidence">
+        <span className="hero-node-index" aria-hidden="true">5</span>
+        <div>
+          <p className="hero-node-label">Cryptographic evidence</p>
+          <p className="hero-node-note">Each decision and outcome is recorded as a signed record.</p>
+        </div>
+      </div>
+    </figure>
+  );
+}

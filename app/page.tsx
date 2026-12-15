@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "./components/SiteChrome";
-import { ArchitectureFlow, LifecycleFlow, RelationshipDiagram } from "./components/Diagrams";
+import { ArchitectureFlow, HeroVisual, LifecycleFlow, RelationshipDiagram } from "./components/Diagrams";
 import { RefundDemo } from "./components/RefundDemo";
 import { positioning } from "./lib/positioning";
 import { siteName } from "./lib/site";
@@ -52,6 +52,7 @@ export default function HomePage() {
       <Hero
         eyebrow="AUTHORITY ENFORCEMENT INFRASTRUCTURE"
         title={positioning.headline}
+        visual={<HeroVisual />}
         actions={
           <>
             <Link className="button button-primary" href="/how-it-works">Explore how Parmana works</Link>
