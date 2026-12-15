@@ -1,6 +1,7 @@
 import { Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 import { bookingUrl, demoRequestMailto, inquiryUrl } from "../lib/site";
+import { ContactForm } from "../components/ContactForm";
 
 export const metadata = pageMetadata(
   "Contact: discuss a pilot",
@@ -82,28 +83,28 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section tone="light" label="Start an inquiry" id="inquiry">
+      <Section tone="light" label="Send an inquiry" id="inquiry">
         <SectionHeading
           eyebrow="Send an inquiry"
-          title="Describe the task in the inquiry survey."
-          text={
-            <>
-              <p>The survey opens in a new tab. Do not include customer personal data in it.</p>
-            </>
-          }
+          title="Tell us about the workflow."
+          text={<p>Fields marked as required are needed to reply. Do not include customer personal data.</p>}
         />
-        <div className="cta-row">
-          <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-            Open the inquiry survey <span aria-hidden="true">↗</span>
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-          <a className="button button-ghost" href={demoRequestMailto}>
-            Request a demo by email
-          </a>
+        <div className="grid-2">
+          <ContactForm />
+          <aside className="contact-aside">
+            <p className="eyebrow">Prefer another route?</p>
+            <p className="body-text">Open the inquiry survey, which asks the same questions in a different format.</p>
+            <a className="button button-ghost" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+              Open the inquiry survey <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <p className="body-text" style={{ marginTop: "var(--space-4)" }}>You can also book a call directly.</p>
+            <a className="button button-ghost" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Book a call <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </aside>
         </div>
-        <p className="note">
-          The email opens in your own email app, with a draft you can edit. Fill in the square brackets before you send it. Nothing is sent from this site.
-        </p>
       </Section>
     </>
   );
