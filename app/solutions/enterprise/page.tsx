@@ -1,3 +1,4 @@
+import { HeroPanel } from "../../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading } from "../../components/SiteChrome";
 import { pageMetadata } from "../../lib/metadata";
 
@@ -7,12 +8,25 @@ export const metadata = pageMetadata(
   "/solutions/enterprise",
 );
 
+const heroVisual = (
+  <HeroPanel
+    caption="A CRM change outside the delegated scope"
+    items={[
+      { label: "Agent proposes an update", note: "A field on a deal record" },
+      { label: "Delegated scope", note: "The fields the business allows" },
+      { label: "Authorization boundary", note: "The field is outside that scope", tone: "highlight" },
+      { label: "Refused before the CRM", note: "The change never reaches the system", tone: "blocked" },
+      { label: "Signed record", note: "The decision and its rule are recorded", tone: "ok" },
+    ]}
+  />
+);
+
 export default function EnterpriseSolutionPage() {
   return (
     <>
       <Hero
         eyebrow="Solutions: enterprise"
-        title="One set of authority rules for agents that act across your business systems."
+        title="One set of authority rules for agents that act across your business systems." visual={heroVisual}
       >
         <p>
           An agent that updates a CRM record, changes an ERP entry or calls an internal API can be authorized by the system it reaches. That is not the same as the business having authorized the specific change.

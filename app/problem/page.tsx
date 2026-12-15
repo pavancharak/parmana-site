@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 
@@ -31,12 +32,24 @@ const actionLevel = [
   "Parmana evaluates authority per action, and refuses any action that no rule permits.",
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="Four questions, in order"
+    items={[
+      { label: "Valid credentials", note: "Who or what is acting?" },
+      { label: "API permissions", note: "What can this credential reach?" },
+      { label: "Delegated business authority", note: "What did the business actually permit?", tone: "highlight" },
+      { label: "Authorized execution", note: "Checked against that authority before it ran", tone: "ok" },
+    ]}
+  />
+);
+
 export default function ProblemPage() {
   return (
     <>
       <Hero
         eyebrow="The problem"
-        title="Access is not authority."
+        title="Access is not authority." visual={heroVisual}
         id="top"
       >
         <p>

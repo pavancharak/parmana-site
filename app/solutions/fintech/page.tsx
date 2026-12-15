@@ -1,3 +1,4 @@
+import { HeroPanel } from "../../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading } from "../../components/SiteChrome";
 import { pageMetadata } from "../../lib/metadata";
 
@@ -7,12 +8,25 @@ export const metadata = pageMetadata(
   "/solutions/fintech",
 );
 
+const heroVisual = (
+  <HeroPanel
+    caption="A ₹50,000 refund against a ₹5,000 ceiling"
+    items={[
+      { label: "Agent proposes a refund", note: "₹50,000 for an eligible payment" },
+      { label: "Delegated ceiling", note: "₹5,000, set by the business" },
+      { label: "Authorization boundary", note: "The amount is above the ceiling", tone: "highlight" },
+      { label: "Blocked", note: "Nothing reaches the payment system", tone: "blocked" },
+      { label: "Signed record", note: "The refusal is recorded as evidence", tone: "ok" },
+    ]}
+  />
+);
+
 export default function FintechSolutionPage() {
   return (
     <>
       <Hero
         eyebrow="Solutions: fintech"
-        title="Let agents process refunds without giving them unrestricted refund authority."
+        title="Let agents process refunds without giving them unrestricted refund authority." visual={heroVisual}
       >
         <p>
           Payment infrastructure already knows which credentials can call the refund API. It does not, by itself, know the refund ceiling the business approved, or whether this refund was approved for this amount.

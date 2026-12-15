@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading, StatusTag, type Status } from "../components/SiteChrome";
 import { ArchitectureFlow } from "../components/Diagrams";
 import { pageMetadata } from "../lib/metadata";
@@ -65,12 +66,24 @@ const pillars: { id: string; title: string; question: string; capabilities: Capa
   },
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="Four capabilities, one request path"
+    items={[
+      { label: "Authority definition", note: "Versioned rules the business writes" },
+      { label: "Authorization evaluation", note: "Each action is checked. No matching rule means refused.", tone: "highlight" },
+      { label: "Execution enforcement", note: "Only released actions reach the connector, once", tone: "ok" },
+      { label: "Evidence generation", note: "A signed record of the decision and the outcome" },
+    ]}
+  />
+);
+
 export default function PlatformPage() {
   return (
     <>
       <Hero
         eyebrow="Platform"
-        title="An enforcement boundary between delegated authority and the business systems it protects."
+        title="An enforcement boundary between delegated authority and the business systems it protects." visual={heroVisual}
       >
         <p>
           Parmana is organised around five questions. Each capability below is labelled by what exists today. The sections marked planned or in development are not available for use yet.

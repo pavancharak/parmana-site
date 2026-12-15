@@ -1,3 +1,4 @@
+import { HeroPanel, short } from "../../../components/HeroPanel";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "../../../components/SiteChrome";
@@ -30,11 +31,24 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
     { label: "What evidence is produced", text: useCase.evidence },
   ];
 
+
+  const heroVisual = (
+    <HeroPanel
+      caption="This workflow, in five questions"
+      items={[
+        { label: "What is delegated", note: short(useCase.delegates) },
+        { label: "Authority defined", note: short(useCase.authority) },
+        { label: "What is checked", note: short(useCase.evaluates), tone: "highlight" },
+        { label: "When exceeded", note: short(useCase.whenExceeded), tone: "blocked" },
+        { label: "Evidence", note: short(useCase.evidence), tone: "ok" },
+      ]}
+    />
+  );
   return (
     <>
       <Hero
         eyebrow="Use case"
-        title={useCase.name}
+        title={useCase.name} visual={heroVisual}
         actions={<a className="button button-primary" href="/contact">Discuss a pilot</a>}
       >
         <p>{useCase.summary}</p>

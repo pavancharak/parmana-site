@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 
@@ -82,10 +83,22 @@ const approvedPath = [
   "The record shows the approval, the decision and the release.",
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="Four stages, in order"
+    items={[
+      { label: "Declared", note: "What has the business delegated?" },
+      { label: "Authorized", note: "Does this action fall within that authority?", tone: "highlight" },
+      { label: "Executed", note: "Does only the authorized action proceed?", tone: "ok" },
+      { label: "Proven", note: "Can anyone check what happened?" },
+    ]}
+  />
+);
+
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="From declared authority to independent verification, in seven steps.">
+      <Hero eyebrow="How it works" title="From declared authority to independent verification, in seven steps." visual={heroVisual}>
         <p>
           Each action follows the same path. The example below is illustrative. It shows the mechanism, not a live transaction, and it uses the same figures as the refund demonstration on the homepage.
         </p>

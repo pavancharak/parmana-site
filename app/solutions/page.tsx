@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import Link from "next/link";
 import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
@@ -30,12 +31,23 @@ const segments = [
   },
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="Three segments, one authority model"
+    items={[
+      { label: "Fintech and payments", note: "Refund ceilings and named approvals" },
+      { label: "Enterprise operations", note: "One authority model across ERP, CRM and APIs" },
+      { label: "Regulated businesses", note: "Records an outside party can verify", tone: "highlight" },
+    ]}
+  />
+);
+
 export default function SolutionsPage() {
   return (
     <>
       <Hero
         eyebrow="Solutions"
-        title="Where delegated authority matters most."
+        title="Where delegated authority matters most." visual={heroVisual}
       >
         <p>
           Each solution starts from the business problem. It explains why existing access controls are not enough on their own, where Parmana sits, and what the business gains. Status labels show what exists today.

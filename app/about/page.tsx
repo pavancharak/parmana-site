@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import Image from "next/image";
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
@@ -30,12 +31,24 @@ const thesis = [
   "The business should be able to delegate more work without giving up the decisions behind it, and to show afterwards that each action stayed within what it delegated.",
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="From human decision to checkable execution"
+    items={[
+      { label: "Business decision", note: "The business defines what it delegates" },
+      { label: "Delegated authority", note: "Explicit, versioned rules" },
+      { label: "Enforced execution", note: "Checked before the action runs", tone: "highlight" },
+      { label: "Verifiable evidence", note: "Anyone can check the record", tone: "ok" },
+    ]}
+  />
+);
+
 export default function AboutPage() {
   return (
     <>
       <Hero
         eyebrow="About"
-        title="Businesses should be able to delegate work to autonomous systems without surrendering their authority."
+        title="Businesses should be able to delegate work to autonomous systems without surrendering their authority." visual={heroVisual}
       >
         <p>
           Parmana Systems builds the layer that makes delegated business authority enforceable when autonomous systems act on behalf of a business.

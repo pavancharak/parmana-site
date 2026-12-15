@@ -1873,3 +1873,10 @@ textarea.form-input { resize: vertical; min-height: 7rem; }
 @media (max-width: 760px) {
   .contact-form { max-width: 100%; }
 }
+
+/* Inner-page hero panels */
+.hero-diagram-caption { margin: 0 0 var(--space-3); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hero-node.is-blocked { background: var(--no-soft); border-color: #e7c7b6; }
+.hero-node.is-blocked .hero-node-index { background: var(--no); color: var(--paper); }
+.hero-node.is-ok { background: var(--ok-soft); border-color: #b9d9c4; }
+.hero-node.is-ok .hero-node-index { background: var(--ok); color: var(--paper); }

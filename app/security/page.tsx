@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 import { coreRepoUrl } from "../lib/site";
@@ -31,12 +32,24 @@ const notClaimed = [
   "Live business transactions. No connector has yet run end to end against a live business system.",
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="From record to independent check"
+    items={[
+      { label: "Canonical record", note: "One fixed form before anything is signed" },
+      { label: "Ed25519 signature", note: "A record changed after signing fails", tone: "highlight" },
+      { label: "Offline verification", note: "Checked with the public key you trust", tone: "ok" },
+      { label: "Unknown outcome", note: "A silent connector is recorded as unknown, not success" },
+    ]}
+  />
+);
+
 export default function EvidencePage() {
   return (
     <>
       <Hero
         eyebrow="Security and trust"
-        title="Evidence that an outsider can verify, without trusting Parmana."
+        title="Evidence that an outsider can verify, without trusting Parmana." visual={heroVisual}
       >
         <p>
           Parmana connects the authorization decision with the outcome in one signed record. This page states what is implemented, what was tested, and what has not been shown.

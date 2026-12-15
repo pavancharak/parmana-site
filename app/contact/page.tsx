@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 import { bookingUrl, demoRequestMailto, inquiryUrl } from "../lib/site";
@@ -34,12 +35,24 @@ const nextSteps = [
   "Leave with a clear view of what is covered today and what is not.",
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="Four kinds of conversation"
+    items={[
+      { label: "Pilot", note: "One workflow, one limit", tone: "highlight" },
+      { label: "Enterprise", note: "Your authority across systems" },
+      { label: "Partnership", note: "Agents and the software they use" },
+      { label: "Research", note: "Access control, records and review" },
+    ]}
+  />
+);
+
 export default function ContactPage() {
   return (
     <>
       <Hero
         eyebrow="Contact"
-        title="Discuss a pilot."
+        title="Discuss a pilot." visual={heroVisual}
         actions={
           <>
             <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">

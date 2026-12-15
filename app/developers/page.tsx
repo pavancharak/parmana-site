@@ -1,3 +1,4 @@
+import { HeroPanel } from "../components/HeroPanel";
 import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
 import { pageMetadata } from "../lib/metadata";
 import { connectorsRepoUrl, coreRepoUrl, docsUrl, verifierRepoUrl } from "../lib/site";
@@ -126,10 +127,23 @@ const docs = [
   { label: "Python quickstart", href: `${docsUrl}/guides/python-sdk-quickstart` },
 ];
 
+const heroVisual = (
+  <HeroPanel
+    caption="The request path, end to end"
+    items={[
+      { label: "Agent", note: "Proposes an action" },
+      { label: "Parmana API", note: "Decides under a versioned policy", tone: "highlight" },
+      { label: "Connector", note: "Carries out only released actions", tone: "ok" },
+      { label: "Signed record", note: "Decision and outcome, in one record" },
+      { label: "Verifier", note: "parmana-verify, offline, with your key" },
+    ]}
+  />
+);
+
 export default function DevelopersPage() {
   return (
     <>
-      <Hero eyebrow="Developers" title="Understand, integrate, test and verify.">
+      <Hero eyebrow="Developers" title="Understand, integrate, test and verify." visual={heroVisual}>
         <p>
           Send each proposed action to Parmana before it runs. Parmana returns a decision, and a released action goes on to a connector. Each stage below points to what you can run or read today.
         </p>
