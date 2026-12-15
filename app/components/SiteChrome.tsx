@@ -82,12 +82,6 @@ export function SiteFooter() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
-                    Book a call <span aria-hidden="true">↗</span>
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                </li>
               </ul>
             </div>
           </nav>

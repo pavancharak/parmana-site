@@ -24,7 +24,6 @@ export const siteBanner = {
 
 export const primaryNav = [
   { href: "/platform", label: "Platform" },
-  { href: "/problem", label: "The problem" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/solutions", label: "Solutions" },
   { href: "/security", label: "Security" },
@@ -33,33 +32,27 @@ export const primaryNav = [
 
 export const footerGroups = [
   {
-    title: "Explore",
+    title: "Product",
     links: [
       { href: "/platform", label: "Platform" },
-      { href: "/problem", label: "The problem" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/solutions", label: "Solutions" },
-      { href: "/security", label: "Security and trust" },
-      { href: "/developers", label: "Developers" },
+      { href: "/security", label: "Security" },
     ],
   },
   {
     title: "Company",
     links: [
       { href: "/about", label: "About" },
-      { href: "/ai-will-change-human-work", label: "Human judgment and AI" },
-      { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact" },
+      { href: "/careers", label: "Careers" },
     ],
   },
 ];
 
 export const externalLinks = [
-  { href: docsUrl, label: "Developer documentation" },
-  { href: coreRepoUrl, label: "parmana-core on GitHub" },
-  { href: connectorsRepoUrl, label: "parmana-connectors on GitHub" },
-  { href: substackUrl, label: "Substack" },
-  { href: licenseUrl, label: "License" },
+  { href: docsUrl, label: "Documentation" },
+  { href: coreRepoUrl, label: "GitHub" },
 ];
 
 // Pre-written demo request. Opens the visitor's own email app; nothing is sent by the site.
