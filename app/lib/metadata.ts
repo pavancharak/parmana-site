@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { siteName } from "./site";
 
-// Builds consistent metadata for a page: canonical URL, Open Graph and Twitter.
-// The layout's title template appends " | Parmana Systems" to `title`.
+// Builds page metadata with a canonical URL and matching Open Graph and Twitter tags.
 export function pageMetadata(title: string, description: string, path: string): Metadata {
-  const fullTitle = `${title} | ${siteName}`;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: fullTitle,
+      title: `${title} | ${siteName}`,
       description,
       url: path,
       siteName,
@@ -19,7 +17,7 @@ export function pageMetadata(title: string, description: string, path: string): 
     },
     twitter: {
       card: "summary_large_image",
-      title: fullTitle,
+      title: `${title} | ${siteName}`,
       description,
     },
   };

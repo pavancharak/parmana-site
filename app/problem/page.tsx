@@ -1,142 +1,147 @@
-import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
+import Link from "next/link";
+import { MissingLayerDiagram } from "../components/Diagrams";
+import { CtaRow, PrimaryCta, PageHero, Section, SectionHead, TextLink } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "The problem: access is not authority",
-  "Valid credentials do not establish unlimited business authority. Why existing permission systems are not enough for delegated, autonomous work, and why authority must be checked at the level of each action.",
+  "The Problem",
+  "Business decisions about what autonomous systems may do are not always enforced when those systems act. Why that gap exists, and what closing it requires.",
   "/problem",
 );
-
-const whyNotUnlimited = [
-  "A credential proves who is calling. It does not say what the business permitted that caller to do.",
-  "An API can accept a request because the credential allows refunds in general. The business may have allowed refunds only up to a limit, for eligible payments, approved by a named person above that limit.",
-  "Those conditions are business decisions. They usually live in a policy document, a person's judgment or a prompt. None of them is enforced by the credential.",
-];
-
-const whyPermissionsFallShort = [
-  "Permission systems decide who can reach a resource, and for which operations.",
-  "They are built around people and services with stable roles. A delegated workflow is different: the same agent may act for many requests, with limits that change by amount, counterparty and purpose.",
-  "Granting broader permissions to fit the workflow widens what the agent can do in every case, not only the case the business meant.",
-];
-
-const whyAutonomyMatters = [
-  "When a person drafts a refund, another person usually reviews it before it is sent. When an agent acts, the step from proposing an action to executing it can be a single request.",
-  "Review processes built around people do not run at the speed of software. The check has to happen at the moment of execution.",
-  "Autonomous execution means more actions run without a person looking at each one. Each of them still needs to fall within the authority the business gave.",
-];
-
-const actionLevel = [
-  "A policy for the whole agent is too coarse. An agent allowed to issue refunds can issue a refund of any size, to any account, unless each action is checked.",
-  "The check has to see the specific action: its amount, its target, its purpose, and whether an approval covers exactly this action.",
-  "Parmana evaluates authority per action, and refuses any action that no rule permits.",
-];
 
 export default function ProblemPage() {
   return (
     <>
-      <Hero
-        eyebrow="The problem"
-        title="Access is not authority."
-        id="top"
-      >
+      <PageHero eyebrow="The problem" title="Access is not the same as permission to act.">
         <p>
-          An AI agent can have valid credentials and a working connection to a payment system. That does not mean every payment the system allows is one the business delegated.
+          Leaders define what their systems may do, how much they may spend, which actions need approval and what
+          must never happen. Those decisions only matter if the system that acts follows them.
         </p>
-      </Hero>
+      </PageHero>
 
-      <Section tone="light" label="Why credentials do not establish unlimited authority">
-        <SectionHeading
-          eyebrow="Credentials"
-          title="Valid credentials are not unlimited business authority."
-          text={<p>Identity, access and authority answer three different questions. Most systems only answer the first two.</p>}
-        />
-        <ul className="checklist">
-          {whyNotUnlimited.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="soft" label="Why permission systems are not enough for delegated work">
-        <SectionHeading
-          eyebrow="Permissions"
-          title="Permission systems were built for roles, not for delegated decisions."
-          text={<p>Existing permission systems remain necessary. They are not designed to express what a business delegated for each action.</p>}
-        />
-        <ul className="checklist">
-          {whyPermissionsFallShort.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="light" label="Why autonomous execution makes this more important">
-        <SectionHeading
-          eyebrow="Autonomy"
-          title="The gap grows as more work runs without a person in the loop."
-          text={<p>The question was always whether an action was authorized. Autonomy makes it urgent, because the action may run before anyone asks.</p>}
-        />
-        <ul className="checklist">
-          {whyAutonomyMatters.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="soft" label="Why authority must be evaluated per action">
-        <SectionHeading
-          eyebrow="Per action"
-          title="Business authority has to be checked for each action, not for the agent in general."
-          text={<p>The rule the business cares about is about one action at a time.</p>}
-        />
-        <ul className="checklist">
-          {actionLevel.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="light" label="Where it fits" id="where-it-fits">
-        <SectionHeading
-          eyebrow="Where Parmana fits"
-          title="Parmana sits beside existing infrastructure, not in place of it."
-          text={
-            <>
-              <p>
-                Identity systems establish who is acting. Access controls decide what a credential can reach. API gateways and policy engines enforce system permissions and rules. These remain important, and Parmana depends on them.
-              </p>
-              <p>
-                Parmana adds the layer they do not represent: whether a specific action was within the authority the business delegated. It records the decision as signed evidence.
-              </p>
-            </>
-          }
-        />
-        <div className="table-wrap">
-          <table className="compare">
-            <caption className="visually-hidden">What existing infrastructure does and what Parmana adds</caption>
-            <thead>
-              <tr>
-                <th scope="col">Existing infrastructure</th>
-                <th scope="col">Parmana</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Establishes identity</td><td>Represents delegated business authority</td></tr>
-              <tr><td>Grants access</td><td>Evaluates authorization for an action</td></tr>
-              <tr><td>Enforces system permissions</td><td>Enforces delegated authority</td></tr>
-              <tr><td>Records system activity</td><td>Produces verifiable execution evidence</td></tr>
-            </tbody>
-          </table>
+      <Section label="What leaders decide">
+        <div className="split">
+          <div>
+            <SectionHead eyebrow="The business decision" title="What leaders decide about autonomous systems." />
+            <ul>
+              <li>What actions a system can perform.</li>
+              <li>How much money it can spend or transfer.</li>
+              <li>Which actions require a person’s approval.</li>
+              <li>Which conditions must be met first.</li>
+              <li>What actions must never happen.</li>
+            </ul>
+            <p>
+              These are business decisions. They are only meaningful if the systems executing actions actually follow
+              them, at the moment each action runs.
+            </p>
+          </div>
+          <div className="card">
+            <h3>Two questions that sound alike</h3>
+            <p>
+              <strong style={{ color: "var(--ink)" }}>Can this system perform this action?</strong> That is a question
+              about access, and access controls answer it.
+            </p>
+            <p style={{ marginBottom: 0 }}>
+              <strong style={{ color: "var(--ink)" }}>Did the business allow this action, in this amount, for this
+              case, without the required approval?</strong> That is a question about the decision, and it has to be
+              answered where the action happens.
+            </p>
+          </div>
         </div>
-        <p className="note">
-          Parmana does not replace identity and access management, API gateways or policy engines. It checks only actions that pass through its gateway. It does not yet check an agent that calls a business system directly.
-        </p>
       </Section>
 
-      <CallToAction
-        heading="Find the one action where access is not enough."
-        text="Bring one workflow where an agent would act for your business. We will look at where the delegated authority sits, and where a check would go."
-      />
+      <Section tone="tint" label="A worked example">
+        <SectionHead eyebrow="Example" title="A refund of ₹50,000, where the limit is ₹5,000.">
+          <p>
+            A company allows an AI agent to issue customer refunds up to ₹5,000. A refund above ₹5,000 requires human
+            approval. The agent has valid API credentials and sends a request for ₹50,000.
+          </p>
+        </SectionHead>
+        <div className="grid grid-2">
+          <article className="card">
+            <h3>What goes wrong without enforcement</h3>
+            <p>
+              The payment system checks that the credentials are valid, and they are. It may accept the request. The
+              approval that the business required never happened, and nothing at the point of action noticed.
+            </p>
+          </article>
+          <article className="card">
+            <h3>What changes with enforcement</h3>
+            <p style={{ marginBottom: 0 }}>
+              The request is checked against the ₹5,000 rule before it reaches the payment system. It is above the
+              limit and has no signed approval, so it is blocked. Nothing is released, and the refusal is recorded.
+            </p>
+          </article>
+        </div>
+        <p className="lede" style={{ marginTop: "2rem", color: "var(--ink)", fontWeight: 600 }}>
+          The problem is not whether a system can execute an action. The problem is whether it executes only what the
+          business has allowed.
+        </p>
+        <TextLink href="/how-it-works">Walk through the same refund step by step</TextLink>
+      </Section>
+
+      <Section label="The missing layer">
+        <SectionHead
+          eyebrow="The missing layer"
+          title="Business decisions must reach the point where actions happen."
+        >
+          <p>
+            The business decision is set in one place. The system configuration is set in another. The action request
+            arrives later, and the execution happens last. Each stage can be correct on its own, and still not
+            guarantee that the action that ran matched the decision.
+          </p>
+        </SectionHead>
+        <MissingLayerDiagram />
+      </Section>
+
+      <Section tone="tint" label="Why this is hard with autonomous systems">
+        <div className="grid grid-3">
+          <article className="card">
+            <h3>Many paths</h3>
+            <p>An agent may reach a payment system, a CRM and an ERP through separate integrations, each with its own rules.</p>
+          </article>
+          <article className="card">
+            <h3>Fast actions</h3>
+            <p>Autonomous systems act in seconds, often without a person watching each step.</p>
+          </article>
+          <article className="card">
+            <h3>Hard to reconstruct</h3>
+            <p>After the fact, logs show that something ran. They rarely show which decision allowed it, and whether that decision was current.</p>
+          </article>
+        </div>
+      </Section>
+
+      <Section label="What closing the gap requires">
+        <SectionHead eyebrow="What closing the gap requires" title="A check at the point of action, and proof of the result.">
+          <p>
+            Organizations need a reliable way to carry business decisions into the execution path, and a record that
+            an auditor or a counterparty can verify without trusting the system that produced it.
+          </p>
+        </SectionHead>
+        <ol className="grid grid-3" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none" }}>
+          <li className="card">
+            <span className="step-number" aria-hidden="true">1</span>
+            <h3>Decide in advance</h3>
+            <p style={{ margin: 0 }}>Rules, limits and approvals are written down and versioned.</p>
+          </li>
+          <li className="card">
+            <span className="step-number" aria-hidden="true">2</span>
+            <h3>Check each action</h3>
+            <p style={{ margin: 0 }}>Each requested action is evaluated against those rules before it runs.</p>
+          </li>
+          <li className="card">
+            <span className="step-number" aria-hidden="true">3</span>
+            <h3>Keep the proof</h3>
+            <p style={{ margin: 0 }}>The decision and the outcome are recorded so they can be checked later.</p>
+          </li>
+        </ol>
+        <CtaRow>
+          <PrimaryCta />
+          <Link className="button button--ghost" href="/platform">
+            Explore the Platform
+          </Link>
+        </CtaRow>
+      </Section>
     </>
   );
 }

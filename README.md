@@ -1,31 +1,28 @@
 # Parmana Systems website
 
-The site is a Next.js 15 App Router application for Parmana Systems.
+Next.js 15 (App Router), React 19, TypeScript. Static pages, no backend.
 
 ## Positioning
 
-**Keep control when AI acts for your business.**
+**Make sure your systems follow your decisions.**
 
-Parmana ensures autonomous systems execute only within the authority your business delegates, and provides cryptographic evidence that they did.
+Parmana is execution integrity infrastructure. It makes business decisions enforceable when autonomous systems act, and provides evidence that anyone can verify.
 
-Category: Trust Infrastructure for Decisions.
-
-AUTHORITY → AUTHORIZATION → EXECUTION → EVIDENCE
-
-Wording lives in `app/lib/positioning.ts`. Change it there, not in individual pages. The wording follows the website update brief for the trust-infrastructure positioning.
+Wording for the homepage and pages lives in each page file. Shared names, links and navigation live in `app/lib/site.ts`.
 
 ## Site map
 
-- `/` — Home: valid credentials and valid authority, the four-part model, the architecture, use cases, technology, and The Authority Line invitation
-- `/platform` — Platform: the enforcement boundary, what works today and what does not
-- `/problem` — The problem, and how Parmana fits alongside existing access controls (comparison table)
-- `/use-cases` — Six business workflows: what is implemented in the prototype and what is planned
-- `/technology` — Design principles for developers and security researchers, each labelled by status
-- `/how-it-works` — Refund walkthrough: a ₹25,000 request against a ₹5,000 delegated limit
-- `/evidence` — Evidence and trust: implemented, under development, and planned
-- `/ai-will-change-human-work` — Essay: AI and human judgment
-- `/careers` — Who Parmana is looking for, and why it is not looking for AI builders
-- `/contact` — Talk to us
+- `/` Home
+- `/problem` The problem: access versus permission to act
+- `/platform` Platform: capabilities, each labelled by status
+- `/how-it-works` Five steps, with an interactive refund example
+- `/architecture` Enforcement point, integration points, cryptographic integrity, status and limits
+- `/use-cases` Six business workflows
+- `/developers` Integration flow, execute outcomes, SDKs, repositories
+- `/about` Why Parmana exists, stage, team
+- `/contact` Discuss your use case
+
+Retired routes redirect in `next.config.ts`.
 
 ## Development
 
@@ -33,28 +30,18 @@ Requirements: Node.js 20 or later.
 
 ```bash
 npm ci
-npm run dev
+npm run dev        # http://localhost:3000
+npm run check      # typecheck, lint, production build
+npm run start      # serve the production build
 ```
 
-Open `http://localhost:3000`.
+## Content rules
 
-Build for production:
+- Claims must match the implementation. Label each capability as built, partly built or planned.
+- Do not claim production volume, audits, customers, certifications or regulatory approval unless they are documented.
+- Enforcement applies to actions routed through the gateway. Say so wherever enforcement is described.
+- Refund examples are illustrations, not live policies.
 
-```bash
-npm run build
-npm run start
-```
+## Links
 
-## Core implementation
-
-- Next.js App Router
-- React 19
-- TypeScript
-- CSS design system in `app/globals.css`
-- Shared navigation and page components in `app/components/SiteChrome.tsx`
-
-## Important content boundaries
-
-The site distinguishes an approval from what actually ran, and a record being intact from proof that the rules were right. Examples are labelled as illustrations.
-
-Primary CTAs currently point to the existing Cal.com booking URL. Developer documentation links to `https://docs.parmanasystems.com`.
+Primary CTA opens the booking page (`bookingUrl`). Enquiries go to the survey (`inquiryUrl`). The site has no form backend.

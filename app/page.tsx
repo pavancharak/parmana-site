@@ -1,242 +1,322 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { CallToAction, Hero, Section, SectionHeading, StatusTag } from "./components/SiteChrome";
-import { ArchitectureFlow, LifecycleFlow, RelationshipDiagram } from "./components/Diagrams";
-import { RefundDemo } from "./components/RefundDemo";
-import { positioning } from "./lib/positioning";
-import { siteName } from "./lib/site";
-import { useCases } from "./lib/useCases";
+import { CtaRow, PrimaryCta, Section, SectionHead, StatusTag, TextLink } from "./components/ui";
+import { DecisionPathDiagram, LifecycleDiagram } from "./components/Diagrams";
+import { pageMetadata } from "./lib/metadata";
+import { bookingUrl, docsUrl } from "./lib/site";
 
-const homeTitle = "Parmana Systems | Delegate the work. Never delegate away your authority.";
-const homeDescription =
-  "Parmana lets businesses delegate payments, refunds and operations to AI agents, and enforces the authority they were given before each action runs. Every decision is recorded as verifiable evidence.";
+export const metadata = pageMetadata(
+  "Make sure your systems follow your decisions",
+  "Business leaders decide what autonomous systems may do. Parmana makes those decisions enforceable when systems act, and gives independently verifiable evidence of what happened.",
+  "/",
+);
 
-export const metadata: Metadata = {
-  title: { absolute: homeTitle },
-  description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: { title: homeTitle, description: homeDescription, url: "/", siteName, type: "website" },
-  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription },
-};
+const steps = [
+  { title: "Define", text: "The business sets rules, limits, conditions and required approvals." },
+  { title: "Receive", text: "An autonomous system requests an action." },
+  { title: "Check", text: "Parmana evaluates the request against the rules that apply." },
+  { title: "Enforce", text: "Permitted actions proceed. Prohibited actions are blocked. Required approvals are respected." },
+  { title: "Prove", text: "A signed record is produced that anyone can verify with a public key." },
+];
 
-const infrastructureRows = [
-  {
-    layer: "Identity",
-    question: "Who is acting?",
-    existing: "Establishes identity and credentials.",
-    parmana: "Relies on identity. Does not replace it.",
-  },
-  {
-    layer: "Access",
-    question: "What can it reach?",
-    existing: "Grants access to systems and APIs.",
-    parmana: "Relies on access. Does not replace it.",
-  },
-  {
-    layer: "Authority",
-    question: "Was this action delegated?",
-    existing: "Not represented. Valid access is treated as sufficient.",
-    parmana: "Represents delegated business authority as explicit, versioned rules.",
-  },
-  {
-    layer: "Evidence",
-    question: "What happened, and was it within authority?",
-    existing: "Logs system activity, usually written by the system that acted.",
-    parmana: "Produces signed decision and execution records that anyone can verify.",
-  },
+const where = [
+  { href: "/use-cases", title: "Customer refunds", text: "Refund limits, and a person's sign-off above them." },
+  { href: "/use-cases", title: "Payments and transfers", text: "Amount caps, approved payees and approval thresholds." },
+  { href: "/use-cases", title: "Procurement and vendor payments", text: "Only approved vendors, within approved budgets." },
+  { href: "/use-cases", title: "Banking operations", text: "Actions that must never happen, and actions that need sign-off." },
+  { href: "/use-cases", title: "Enterprise workflows", text: "Automated changes to records that need an audit trail." },
+  { href: "/use-cases", title: "Agents in business applications", text: "What an agent may do in each system, and no more." },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <Hero
-        eyebrow="Trust infrastructure for delegated business authority"
-        title={positioning.headline}
-        actions={
-          <>
-            <Link className="button button-primary" href="/how-it-works">Explore how Parmana works</Link>
-            <a className="button button-ghost" href="#refund-demonstration">See the refund demonstration</a>
-          </>
-        }
-      >
-        <p>{positioning.heroSupport}</p>
-      </Hero>
-
-      <Section tone="soft" label="The problem" id="problem">
-        <SectionHeading
-          eyebrow="The problem"
-          title="Access is not authority."
-          text={
-            <>
-              <p>
-                Your systems know which credentials can reach an API. Do they know how much business authority you actually delegated to the agent that uses those credentials?
-              </p>
-              <p>A valid credential answers who is acting. It does not answer whether the action was permitted.</p>
-            </>
-          }
-        />
-        <ol className="ladder" aria-label="Four questions, from credentials to authorized execution">
-          {positioning.layers.map((layer, i) => (
-            <li key={layer.title} className="ladder-step">
-              <span className="ladder-index" aria-hidden="true">{i + 1}</span>
-              <p className="ladder-title">{layer.title}</p>
-              <p className="ladder-question">{layer.question}</p>
-              <p className="ladder-text">{layer.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="dark" label="A practical example" id="refund-example">
-        <SectionHeading
-          eyebrow="A practical example"
-          title="An agent can have access and still lack authority."
-          text={
-            <p>
-              The business delegates refunds up to ₹5,000. The agent has valid credentials and the payment API accepts its requests. Change the requested refund below and see which checks it passes.
+      {/* 1. Hero */}
+      <section className="hero">
+        <div className="wrap hero__grid">
+          <div>
+            <span className="eyebrow">Execution integrity infrastructure</span>
+            <h1>Make sure your systems follow your decisions.</h1>
+            <p className="lede">
+              Business leaders decide what their systems are allowed to do. Parmana helps ensure those decisions are
+              enforced when autonomous systems execute actions, with verifiable evidence of what happened.
             </p>
-          }
-        />
-        <div id="refund-demonstration" className="demo-frame">
-          <RefundDemo />
-        </div>
-      </Section>
-
-      <Section tone="light" label="Business authority travels with every action" id="model">
-        <SectionHeading
-          eyebrow="The solution"
-          title="Business authority must travel with every delegated action."
-          text={
-            <p>
-              Parmana follows each action through four stages. Each stage depends on the one before it, and the last one produces the evidence.
-            </p>
-          }
-        />
-        <LifecycleFlow highlight={[1, 2]} />
-        <div className="home-subsection">
-          <p className="eyebrow">Who does what</p>
-          <RelationshipDiagram />
-        </div>
-      </Section>
-
-      <Section tone="soft" label="Critical business operations" id="use-cases">
-        <SectionHeading
-          eyebrow="Use cases"
-          title="Delegate work that matters."
-          text={
-            <p>
-              Each use case states what the business delegates, what authority is defined, what Parmana evaluates, what happens when a request exceeds that authority, and what evidence is produced. Each is labelled by what exists today.
-            </p>
-          }
-        />
-        <div className="grid-cards">
-          {useCases.map((u) => (
-            <article key={u.slug} className="card card-link">
-              <StatusTag status={u.status} />
-              <h3 className="h3">{u.name}</h3>
-              <p className="body-text">{u.summary}</p>
-              <Link className="card-link-target" href={`/use-cases/${u.slug}`}>
-                Read the use case <span aria-hidden="true">→</span>
+            <CtaRow>
+              <PrimaryCta />
+              <Link className="button button--ghost" href="/platform">
+                Explore the Platform
               </Link>
-            </article>
-          ))}
+            </CtaRow>
+          </div>
+          <DecisionPathDiagram />
+        </div>
+      </section>
+
+      {/* Principle and outcome */}
+      <Section tone="ink" label="Principle and outcome">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Run your business at AI speed</span>
+            <h2>Keep your decisions in control.</h2>
+            <p>
+              Parmana ensures that business decisions are enforced at the point of execution, so autonomous systems
+              operate within the boundaries defined by the business.
+            </p>
+          </div>
+          <div>
+            <p style={{ color: "#fff", fontWeight: 600, fontSize: "1.15rem", marginBottom: "1.5rem" }}>
+              What the business decides is what the system must enforce.
+            </p>
+            <ul style={{ paddingLeft: "1.1em", marginBottom: "1.25rem" }}>
+              <li>Business-defined rules are enforced before each action is released.</li>
+              <li>Required human approvals are checked before release, for actions that go through Parmana.</li>
+              <li>Actions outside the permitted boundaries are blocked.</li>
+              <li>Execution produces verifiable evidence.</li>
+            </ul>
+            <p className="note" style={{ borderColor: "#4a5058", color: "#a9adb4" }}>
+              These guarantees hold for actions routed through Parmana’s gateway. Actions a system takes without it are
+              outside this boundary.
+            </p>
+          </div>
         </div>
       </Section>
 
-      <Section tone="light" label="Why existing infrastructure is not enough" id="existing-infrastructure">
-        <SectionHeading
-          eyebrow="Alongside existing infrastructure"
-          title="Access infrastructure was not designed to represent delegated business authority."
-          text={
+      {/* 2. The problem */}
+      <Section tone="tint" label="The problem">
+        <SectionHead
+          eyebrow="The problem"
+          title="Your systems can have permission to act without having permission to perform every action."
+        >
+          <p>
+            Access tells you a system is able to call a service. It does not tell you that the specific action it is
+            requesting is one the business has allowed.
+          </p>
+        </SectionHead>
+        <div className="grid grid-3">
+          <article className="card">
+            <h3>The rule</h3>
+            <p>A company allows an AI agent to issue customer refunds up to ₹5,000. Above ₹5,000, a person must approve.</p>
+          </article>
+          <article className="card">
+            <h3>The request</h3>
             <p>
-              Identity systems, API gateways and policy engines remain important, and Parmana depends on them. Parmana addresses the one layer they do not cover: whether a specific action was within the authority the business delegated.
+              The agent has valid API credentials and requests a refund of <strong>₹50,000</strong>. The request is
+              well formed and authenticated.
             </p>
-          }
-        />
-        <div className="table-wrap">
-          <table className="compare">
-            <caption className="visually-hidden">Comparison of existing infrastructure and Parmana</caption>
-            <thead>
-              <tr>
-                <th scope="col">Layer</th>
-                <th scope="col">Question it answers</th>
-                <th scope="col">Existing infrastructure</th>
-                <th scope="col">Parmana</th>
-              </tr>
-            </thead>
-            <tbody>
-              {infrastructureRows.map((r) => (
-                <tr key={r.layer}>
-                  <th scope="row">{r.layer}</th>
-                  <td>{r.question}</td>
-                  <td>{r.existing}</td>
-                  <td>{r.parmana}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          </article>
+          <article className="card">
+            <h3>The gap</h3>
+            <p>
+              The payment system may accept it, because the credentials are valid. The business never permitted that
+              refund, and nothing at the point of action checked that it did.
+            </p>
+          </article>
         </div>
-        <p className="note">
-          Parmana does not replace identity, access control, API gateways or policy engines. It sits in front of the actions an agent takes. It does not check actions an agent takes by calling a business system directly, without passing through Parmana.
+        <p className="lede" style={{ marginTop: "2.25rem", color: "var(--ink)", fontWeight: 600 }}>
+          The problem is not whether a system can execute an action. The problem is whether it executes only what the
+          business has allowed.
         </p>
       </Section>
 
-      <Section tone="soft" label="Evidence" id="evidence">
-        <SectionHeading
-          eyebrow="Evidence"
-          title="Authority should not end with an approval. It must be provable in execution."
-          text={
-            <>
-              <p>
-                Parmana records each decision and each release in a signed form. The record ties the authority it was checked against to what actually ran. Anyone can verify it offline with the public key they choose to trust.
-              </p>
-              <p>
-                <StatusTag status="implemented" /> Signed records, offline verification, single-use approvals.{" "}
-                <StatusTag status="development" /> Some signing options are still in development.{" "}
-                <StatusTag status="planned" /> Checking actions taken without passing through Parmana.
-              </p>
-            </>
-          }
-        />
-        <Link className="button button-ghost" href="/evidence">See what is implemented and what is not</Link>
+      {/* 3. The missing layer */}
+      <Section label="The missing layer">
+        <SectionHead
+          eyebrow="The missing layer"
+          title="Business decisions must reach the point where actions happen."
+        >
+          <p>
+            Organizations already use identity systems, API gateways, policy engines and approval workflows. Each one
+            answers part of the question. None of them, on its own, gives a single guarantee that every autonomous
+            action followed the business decision at the moment it ran.
+          </p>
+        </SectionHead>
+        <p style={{ marginBottom: "1rem" }}>
+          The question that is missing: <strong style={{ color: "var(--ink)" }}>does the requested action actually
+          follow the business decision?</strong>
+        </p>
+        <LifecycleDiagram />
       </Section>
 
-      <Section tone="light" label="Architecture" id="architecture">
-        <SectionHeading
-          eyebrow="Architecture"
-          title="An independent authority enforcement layer."
-          text={
-            <>
-              <p>
-                The business defines authority. The agent proposes an action. Parmana checks the action against that authority before the business system receives it, and records the outcome.
-              </p>
-              <p>
-                Integration: send the agent&apos;s action through Parmana&apos;s HTTP API or its TypeScript or Python SDK. A connector carries out the released action in the business system.
-              </p>
-            </>
-          }
-        />
-        <ArchitectureFlow />
-        <Link className="button button-ghost" href="/developers" style={{ marginTop: "var(--space-6)" }}>Read the developer documentation</Link>
-      </Section>
-
-      <Section tone="dark" label="About Parmana" id="about">
-        <SectionHeading
-          eyebrow="Why Parmana exists"
-          title="The question is who decides what an AI system may do, and whether it stayed within that decision."
-          text={
+      {/* 4. The Parmana solution */}
+      <Section tone="ink" label="The Parmana solution">
+        <div className="split">
+          <div>
+            <span className="eyebrow">The Parmana solution</span>
+            <h2>Put your business decisions into the execution path.</h2>
             <p>
-              {siteName} is building the layer that lets a business hand real work to software without handing over the decisions behind it. Read the founding thesis, and the team behind it.
+              Parmana sits between the requesting system and the system that acts. It checks each requested action
+              against the rules the business defined, before the action reaches the target system.
             </p>
-          }
-        />
-        <Link className="button button-ghost-light" href="/about">About Parmana</Link>
+            <p>
+              It does not replace the controls you already run. It carries the business decision into the step where
+              the action happens, across autonomous systems and several business applications.
+            </p>
+          </div>
+          <ul className="grid" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none", gap: "1rem" }}>
+            <li className="card" style={{ background: "rgba(255,255,255,0.04)", borderColor: "#34393f" }}>
+              <h3 style={{ color: "#fff" }}>Permitted actions proceed</h3>
+              <p style={{ margin: 0 }}>If the action matches a rule that allows it, it is released once.</p>
+            </li>
+            <li className="card" style={{ background: "rgba(255,255,255,0.04)", borderColor: "#34393f" }}>
+              <h3 style={{ color: "#fff" }}>Prohibited actions are blocked</h3>
+              <p style={{ margin: 0 }}>If no rule allows it, it is refused. Nothing is sent to the target system.</p>
+            </li>
+            <li className="card" style={{ background: "rgba(255,255,255,0.04)", borderColor: "#34393f" }}>
+              <h3 style={{ color: "#fff" }}>Approvals are required</h3>
+              <p style={{ margin: 0 }}>Where a rule needs a person, a signed approval for that exact action must exist.</p>
+            </li>
+          </ul>
+        </div>
       </Section>
 
-      <CallToAction
-        heading="Give your agents the freedom to work. Keep your authority intact."
-        text="Start with one critical workflow. Define what your agents are allowed to do. Enforce that authority when they act."
-      />
+      {/* 5. How it works */}
+      <Section label="How it works">
+        <SectionHead eyebrow="How it works" title="Five steps from business rule to verified action.">
+          <p>Each step is checked before the next one runs.</p>
+        </SectionHead>
+        <ol className="grid grid-4" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none", gap: "1rem" }}>
+          {steps.map((s, i) => (
+            <li key={s.title} className="card">
+              <span className="step-number" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{s.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.95rem" }}>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div style={{ marginTop: "2rem" }}>
+          <TextLink href="/how-it-works">Walk through the refund example step by step</TextLink>
+        </div>
+      </Section>
+
+      {/* 6. Why existing infrastructure is not enough */}
+      <Section tone="tint" label="Existing infrastructure">
+        <SectionHead
+          eyebrow="Complementary, not a replacement"
+          title="Existing infrastructure answers different questions."
+        >
+          <p>Parmana is designed to sit alongside these systems. Each one still does its own job.</p>
+        </SectionHead>
+        <div className="table-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                <th scope="col">Infrastructure</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Identity and access (IAM)</td>
+                <td>Manages who or what a system is, and what it can access.</td>
+              </tr>
+              <tr>
+                <td>API gateway</td>
+                <td>Controls and routes API traffic.</td>
+              </tr>
+              <tr>
+                <td>Policy engine</td>
+                <td>Evaluates the rules it is configured with.</td>
+              </tr>
+              <tr>
+                <td>Approval workflow</td>
+                <td>Routes requests to people for approval.</td>
+              </tr>
+              <tr>
+                <td>AI guardrails</td>
+                <td>Controls aspects of AI inputs and outputs.</td>
+              </tr>
+              <tr className="is-parmana">
+                <td>Parmana</td>
+                <td>
+                  Makes sure the business decision is enforced at the point an action executes, and produces evidence
+                  anyone can verify.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* 7. Where it matters */}
+      <Section label="Where it matters">
+        <SectionHead eyebrow="Where it matters" title="Places where a wrong action has a real cost.">
+          <p>Each use case starts from a business decision, the violation to prevent, and how Parmana enforces it.</p>
+        </SectionHead>
+        <div className="grid grid-3">
+          {where.map((w) => (
+            <Link key={w.title} href={w.href} className="card card--link">
+              <h3>{w.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.95rem" }}>{w.text}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* 8. Evidence and verification */}
+      <Section tone="tint" label="Evidence and verification">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Evidence and verification</span>
+            <h2>Do not just record what happened. Prove what was permitted and what actually happened.</h2>
+            <p>
+              Each released action produces a signed record. The record states what was requested, which rule decided
+              it, whether an approval was needed and present, and what was released. Refusals are recorded too.
+            </p>
+            <p>
+              Anyone holding the trusted public key can check, offline, that a record is intact and matches that key.
+              Verification shows integrity. It does not prove who controls the key.
+            </p>
+            <TextLink href="/architecture">See how verification works</TextLink>
+          </div>
+          <div className="card">
+            <h3>What a record answers</h3>
+            <ul style={{ paddingLeft: "1.1em", marginBottom: 0 }}>
+              <li>What was requested, and when</li>
+              <li>Which rule decided it, and the version in effect</li>
+              <li>Whether a required approval was present</li>
+              <li>What was released, or why it was refused</li>
+              <li>Whether the record has been changed since it was signed</li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Status strip: honest about stage */}
+      <Section label="Status">
+        <div className="callout">
+          <p style={{ color: "var(--ink)", fontWeight: 600, marginBottom: "0.4rem" }}>
+            Parmana is at prototype stage.
+          </p>
+          <p style={{ marginBottom: "0.75rem" }}>
+            We do not claim sustained production volume, high availability, or an independent security audit. The
+            Architecture page lists what is built, what is partly built, and what is planned.
+          </p>
+          <TextLink href="/architecture">Read the status and limits</TextLink>
+        </div>
+      </Section>
+
+      {/* 9. Final CTA */}
+      <Section tone="ink" label="Next step">
+        <div className="split" style={{ alignItems: "center" }}>
+          <h2 style={{ marginBottom: 0 }}>
+            Give autonomous systems the ability to act without losing control of what they are allowed to do.
+          </h2>
+          <div>
+            <p>Bring one workflow. We will walk through the decision, the boundary and the evidence for it.</p>
+            <CtaRow>
+              <a className="button button--light" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Discuss Your Use Case <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a className="button button--ghost" style={{ color: "#fff", borderColor: "#5a6068" }} href={docsUrl} target="_blank" rel="noopener noreferrer">
+                Explore Developer Documentation <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </CtaRow>
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

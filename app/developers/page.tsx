@@ -1,137 +1,160 @@
-import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
+import { CtaRow, PageHero, PrimaryCta, Section, SectionHead } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
-import { connectorsRepoUrl, coreRepoUrl, docsUrl, verifierRepoUrl } from "../lib/site";
+import { connectorsRepoUrl, coreRepoUrl, docsUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
-  "Developers: architecture, API, SDKs and source",
-  "Technical documentation for engineers: architecture, the HTTP API, TypeScript and Python SDKs, integration guides, source repositories, example workflows and how to contribute.",
+  "Developers",
+  "How to integrate Parmana: the execute endpoint, outcomes and how to handle them, verifying records, SDKs, the CLI and the source repositories.",
   "/developers",
 );
 
-const repos = [
+const integrationSteps = [
   {
-    name: "parmana-core",
-    url: coreRepoUrl,
-    text: "The policy engine, the authorization and signing code, the HTTP API server and the SDKs. Apache 2.0.",
+    title: "Ask which policy applies",
+    text: "Call the policies-in-effect endpoint with the capability you plan to use. It returns the policy and version in effect, and the facts the rules depend on. Send every fact the rules need.",
   },
   {
-    name: "parmana-connectors",
-    url: connectorsRepoUrl,
-    text: "The services that carry out released actions in business systems. Each connector is tested against its own system.",
+    title: "Send one action",
+    text: "Call the execute endpoint with a businessTransactionId you choose. That identifier is also the idempotency key: a repeat with the same id returns 409 and never runs twice.",
   },
   {
-    name: "parmana-verifier",
-    url: verifierRepoUrl,
-    text: "The offline verifier. It checks a signed record against a public key, with no Parmana service involved.",
+    title: "Handle the outcome",
+    text: "Each response code tells you whether the action was released, refused, or its outcome is unknown. Read the outcome table below before writing the retry logic.",
+  },
+  {
+    title: "Verify the record",
+    text: "A released action returns a signed Trust Record. Store it, and verify it against the public key you trust.",
   },
 ];
 
-const docs = [
-  { label: "Architecture overview", href: `${docsUrl}/architecture/overview` },
-  { label: "API reference", href: `${docsUrl}/api-reference/introduction` },
-  { label: "Authentication", href: `${docsUrl}/api-reference/authentication` },
-  { label: "Error catalog", href: `${docsUrl}/api-reference/error-catalog` },
-  { label: "TypeScript SDK", href: `${docsUrl}/sdks/typescript` },
-  { label: "Python SDK", href: `${docsUrl}/sdks/python` },
-  { label: "TypeScript quickstart", href: `${docsUrl}/guides/typescript-sdk-quickstart` },
-  { label: "Python quickstart", href: `${docsUrl}/guides/python-sdk-quickstart` },
+const outcomes = [
+  { code: "200", meaning: "Approved and released. The body is the signed record." },
+  { code: "403 POLICY_DENIED", meaning: "The policy refused. Final. Nothing was released. The refusal is kept and can be read by id." },
+  { code: "403 CAPABILITY_NOT_ALLOWED", meaning: "The key may not invoke this action, or may not act for this principal." },
+  { code: "503", meaning: "Refused before release. Nothing was executed." },
+  { code: "502 EXECUTION_OUTCOME_UNKNOWN", meaning: "Released, but the connector call failed, so the outcome is unknown. Do not resend under a new id. Check the target system, then resolve the intent." },
+  { code: "409 AUTHORIZATION_NO_LONGER_VALID", meaning: "Decided, but a fact or grant it rested on expired or was revoked before release. Nothing was sent. Send a new request." },
+  { code: "500 EXECUTION_RECORD_INCOMPLETE", meaning: "Released, but the signed record could not be produced. Do not resend. An operator rebuilds the record." },
 ];
 
 export default function DevelopersPage() {
   return (
     <>
-      <Hero
-        eyebrow="Developers"
-        title="Integrate Parmana into the path your agents already use."
-      >
+      <PageHero eyebrow="Developers" title="Integrate one action at a time.">
         <p>
-          Send each proposed action to Parmana before it runs. Parmana returns a decision, and a released action goes on to a connector. Start with the architecture, then the API or an SDK.
+          The integration is one call per action, and a clear outcome for each. This page covers the flow, the outcomes
+          and the places to start. The full API reference is in the documentation.
         </p>
-      </Hero>
+      </PageHero>
 
-      <Section tone="light" label="Documentation">
-        <SectionHeading
-          eyebrow="Documentation"
-          title="Architecture, API and SDK documentation"
-          text={<p>The hosted documentation covers the API, the SDKs and the integration guides.</p>}
-        />
-        <ul className="link-grid">
-          {docs.map((d) => (
-            <li key={d.href}>
-              <a href={d.href} target="_blank" rel="noopener noreferrer">
-                {d.label} <span aria-hidden="true">↗</span>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
+      <Section label="Integration flow">
+        <SectionHead eyebrow="Integration" title="Four steps from proposed action to verified record." />
+        <ol className="grid grid-4" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none", gap: "1rem" }}>
+          {integrationSteps.map((s, i) => (
+            <li key={s.title} className="card">
+              <span className="step-number" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.95rem" }}>{s.text}</p>
             </li>
           ))}
-        </ul>
-      </Section>
-
-      <Section tone="soft" label="Integration model">
-        <SectionHeading
-          eyebrow="Integration model"
-          title="Three steps to put Parmana in front of an action."
-          text={<p>The exact fields depend on the policy. The API reference lists what each request must carry.</p>}
-        />
-        <ol className="steps-ordered">
-          <li><p>Declare the authority as a versioned policy, and have a second person approve the change.</p></li>
-          <li><p>Send the agent&apos;s proposed action, with the facts the policy needs, to the Parmana API or SDK.</p></li>
-          <li><p>Act on the decision: a released action goes to its connector; a refused action is not executed and its refusal is recorded.</p></li>
         </ol>
       </Section>
 
-      <Section tone="light" label="Source repositories">
-        <SectionHeading
-          eyebrow="Source"
-          title="Read the code, run the tests, check the claims."
-          text={<p>All three repositories are public. Claims are listed with the code and tests that support them.</p>}
-        />
-        <div className="grid-cards">
-          {repos.map((r) => (
-            <article key={r.name} className="card">
-              <h3 className="h3">{r.name}</h3>
-              <p className="body-text">{r.text}</p>
-              <a className="card-link-target" href={r.url} target="_blank" rel="noopener noreferrer">
-                View on GitHub <span aria-hidden="true">↗</span>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </article>
-          ))}
+      <Section tone="tint" label="Request shape">
+        <div className="split">
+          <div>
+            <SectionHead eyebrow="The call" title="One action goes to the execute endpoint." />
+            <p>
+              The request names the action and carries the facts its policy depends on. The server records the
+              transaction, evaluates the policy, checks any required approval, releases the action to its connector,
+              and returns the signed record. The call runs synchronously. An approved action that calls an external
+              system can take 24 to 32 seconds, so set a client timeout of 120 seconds.
+            </p>
+            <p className="note">
+              This is an abbreviated shape. The full schema, with every field, is in the API reference.
+            </p>
+          </div>
+          <pre
+            className="card"
+            style={{ margin: 0, overflowX: "auto", fontSize: "0.88rem", lineHeight: 1.6, color: "var(--ink)" }}
+            aria-label="Abbreviated request to the execute endpoint"
+          >
+            <code style={{ background: "none", border: "none", padding: 0 }}>
+{`POST /execute
+Content-Type: application/json
+
+{
+  "businessTransactionId": "<uuid you choose>",
+  …   // the action, and the facts its policy depends on
+}`}
+            </code>
+          </pre>
         </div>
       </Section>
 
-      <Section tone="soft" label="Example workflow">
-        <SectionHeading
-          eyebrow="Example workflow"
-          title="Run the end-to-end example from the repository."
-          text={<p>The tutorial runs the whole chain, from the policy decision to the signed record. It needs the setup described in the repository&apos;s running guide.</p>}
-        />
-        <pre className="code-block" aria-label="Example command">
-          <code>{`npx tsx examples/tutorials/60-end-to-end-enterprise-execution/run.ts`}</code>
-        </pre>
+      <Section label="Outcomes">
+        <SectionHead eyebrow="Outcomes" title="What each response means, and what to do next." />
+        <div className="table-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                <th scope="col">Response</th>
+                <th scope="col">Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              {outcomes.map((o) => (
+                <tr key={o.code}>
+                  <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.88rem" }}>{o.code}</td>
+                  <td>{o.meaning}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Section>
 
-      <Section tone="light" label="Contributing and security">
-        <SectionHeading
-          eyebrow="Open source"
-          title="Contributions, questions and security reports."
-          text={
-            <ul className="checklist">
-              <li>Read CONTRIBUTING.md in parmana-core before opening a change.</li>
-              <li>Questions and feature requests go to GitHub Discussions and Issues in the repository.</li>
-              <li>Security issues are reported privately, as SECURITY.md describes. Do not open a public issue for them.</li>
-              <li>The security challenge describes what counts as breaking Parmana on a copy you run yourself.</li>
-            </ul>
-          }
-        />
+      <Section tone="tint" label="Tools and packages">
+        <SectionHead eyebrow="Tools" title="SDKs, CLI and the connector contract." />
+        <div className="grid grid-3">
+          <article className="card">
+            <h3>TypeScript and Python SDKs</h3>
+            <p style={{ margin: 0 }}>Both cover the same product API. They are the usual way to call the execute endpoint.</p>
+          </article>
+          <article className="card">
+            <h3>Operator CLI</h3>
+            <p style={{ margin: 0 }}>A command-line tool for operators, shipped with the core repository.</p>
+          </article>
+          <article className="card">
+            <h3>Connector SDK</h3>
+            <p style={{ margin: 0 }}>
+              The contract for writing a connector to a business system. Vendor connectors live in a separate
+              repository, and most are not yet built.
+            </p>
+          </article>
+        </div>
       </Section>
 
-      <CallToAction
-        heading="Build one integration first."
-        text="Start with one action in a test setup, check its decisions and records, and then decide what to connect to a live system."
-        primary={{ href: "/contact", label: "Discuss a pilot" }}
-        secondary={{ href: docsUrl, label: "Explore the developer documentation" }}
-      />
+      <Section label="Source and documentation">
+        <SectionHead eyebrow="Source" title="Read the code and the documentation." />
+        <div className="grid grid-3">
+          <a className="card card--link" href={docsUrl} target="_blank" rel="noopener noreferrer">
+            <h3>Documentation <span aria-hidden="true">↗</span></h3>
+            <p style={{ margin: 0, fontSize: "0.95rem" }}>Quickstart, API reference, error catalog and integration guide.<span className="visually-hidden"> (opens in a new tab)</span></p>
+          </a>
+          <a className="card card--link" href={coreRepoUrl} target="_blank" rel="noopener noreferrer">
+            <h3>parmana-core <span aria-hidden="true">↗</span></h3>
+            <p style={{ margin: 0, fontSize: "0.95rem" }}>The core packages, API server, SDKs, OpenAPI specification and tests.<span className="visually-hidden"> (opens in a new tab)</span></p>
+          </a>
+          <a className="card card--link" href={connectorsRepoUrl} target="_blank" rel="noopener noreferrer">
+            <h3>parmana-connectors <span aria-hidden="true">↗</span></h3>
+            <p style={{ margin: 0, fontSize: "0.95rem" }}>Connector services for business systems.<span className="visually-hidden"> (opens in a new tab)</span></p>
+          </a>
+        </div>
+        <CtaRow>
+          <PrimaryCta label="Ask an engineer a question" />
+        </CtaRow>
+      </Section>
     </>
   );
 }

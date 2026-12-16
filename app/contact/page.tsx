@@ -1,109 +1,87 @@
-import { Hero, Section, SectionHeading } from "../components/SiteChrome";
+import { PageHero, Section, SectionHead } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
-import { bookingUrl, demoRequestMailto, inquiryUrl } from "../lib/site";
+import { bookingUrl, inquiryUrl } from "../lib/site";
 
 export const metadata = pageMetadata(
-  "Contact: discuss a pilot",
-  "Discuss a pilot, a partnership, a research collaboration or a technical question about delegated business authority with Parmana Systems.",
+  "Contact",
+  "Discuss your use case with Parmana Systems: book a call, or send a short enquiry about one workflow where business decisions must hold at the point of action.",
   "/contact",
 );
 
-const inquiries = [
-  {
-    title: "Pilot",
-    text: "You want an AI agent to handle one task, such as refunds or vendor payments, and want to try authority enforcement on that one workflow before deciding anything more widely.",
-  },
-  {
-    title: "Enterprise",
-    text: "You are a business leader, compliance lead or technology decision-maker, and want to know how each action would stay within its delegated authority and be recorded.",
-  },
-  {
-    title: "Partnership",
-    text: "You build software that AI agents use, or serve businesses that do, and want to see how Parmana would fit.",
-  },
-  {
-    title: "Research or development",
-    text: "You work on access control, record keeping or human review, or you are a developer who wants to read the code or contribute.",
-  },
+const bring = [
+  "The one action your system takes, or will take, such as a refund, a payment or a record change.",
+  "The business rule that governs it: the limit, the condition, or the approval that must exist.",
+  "The systems the action touches, and whether an agent or another automated system proposes it.",
+  "Your role: business owner, risk or operations, or technical lead.",
 ];
 
-const nextSteps = [
-  "Choose the type of inquiry and describe the task, without customer personal data.",
-  "Book a call to walk through the authority, the boundary and the evidence for that task.",
-  "Leave with a clear view of what is covered today and what is not.",
+const outcomes = [
+  "A clear view of which decision would be enforced, and where the check would sit.",
+  "What the signed record would show for one example request.",
+  "What is built today for that workflow, and what would need to be built.",
 ];
 
 export default function ContactPage() {
   return (
     <>
-      <Hero
-        eyebrow="Contact"
-        title="Discuss a pilot."
-        actions={
-          <>
-            <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Start an inquiry <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <a className="button button-ghost" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-              Book a call <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </>
-        }
-      >
+      <PageHero eyebrow="Contact" title="Discuss your use case.">
         <p>
-          Tell us about one task. We will talk about the authority to delegate, where the boundary would sit, and what the signed record would show.
+          Start with one workflow. We will talk through the decision, the boundary and the record it would leave, and
+          be clear about what is built and what is not.
         </p>
-      </Hero>
+      </PageHero>
 
-      <Section tone="light" label="Types of inquiry">
-        <SectionHeading eyebrow="Inquiries" title="Which conversation is yours?" />
-        <ul className="rule-list">
-          {inquiries.map((i) => (
-            <li key={i.title}>
-              <p className="rule-item-title">{i.title}</p>
-              <p className="rule-item-text">{i.text}</p>
-            </li>
-          ))}
-        </ul>
+      <Section label="Two ways to start">
+        <div className="grid grid-2">
+          <article className="card" style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+            <h3>Book a call</h3>
+            <p style={{ margin: 0 }}>
+              Choose a time that suits you and bring one workflow, using the points below.
+            </p>
+            <div style={{ marginTop: "auto" }}>
+              <a className="button button--primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Discuss Your Use Case <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+          <article className="card" style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+            <h3>Send a short enquiry</h3>
+            <p style={{ margin: 0 }}>
+              Describe the workflow in the enquiry survey. It opens in a new tab.
+            </p>
+            <div style={{ marginTop: "auto" }}>
+              <a className="button button--ghost" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+                Open the enquiry survey <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p className="note" style={{ marginTop: "1.5rem" }}>
+          Do not include customer personal data in either route. Describe the workflow and its rules instead.
+        </p>
       </Section>
 
-      <Section tone="soft" label="Next steps">
-        <div className="grid-2">
-          <SectionHeading eyebrow="Next steps" title="What happens next?" />
-          <ol className="steps-ordered">
-            {nextSteps.map((s) => (
-              <li key={s}>
-                <p>{s}</p>
-              </li>
-            ))}
-          </ol>
+      <Section tone="tint" label="What to bring">
+        <div className="split">
+          <div>
+            <SectionHead eyebrow="Preparation" title="What to bring to the conversation." />
+            <ul className="enquiry-list">
+              {bring.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <SectionHead eyebrow="Outcome" title="What you leave with." />
+            <ul className="enquiry-list">
+              {outcomes.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </Section>
-
-      <Section tone="light" label="Start an inquiry" id="inquiry">
-        <SectionHeading
-          eyebrow="Send an inquiry"
-          title="Describe the task in the inquiry survey."
-          text={
-            <>
-              <p>The survey opens in a new tab. Do not include customer personal data in it.</p>
-            </>
-          }
-        />
-        <div className="cta-row">
-          <a className="button button-primary" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-            Open the inquiry survey <span aria-hidden="true">↗</span>
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-          <a className="button button-ghost" href={demoRequestMailto}>
-            Request a demo by email
-          </a>
-        </div>
-        <p className="note">
-          The email opens in your own email app, with a draft you can edit. Fill in the square brackets before you send it. Nothing is sent from this site.
-        </p>
       </Section>
     </>
   );
