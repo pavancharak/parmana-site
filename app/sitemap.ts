@@ -1,29 +1,23 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "./lib/site";
-import { useCases } from "./lib/useCases";
 
-const staticRoutes = [
-  "",
+const routes = [
+  "/",
   "/problem",
-  "/how-it-works",
   "/platform",
+  "/how-it-works",
+  "/architecture",
   "/use-cases",
-  "/evidence",
   "/developers",
   "/about",
   "/contact",
-  "/careers",
-  "/ai-will-change-human-work",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    ...staticRoutes,
-    ...useCases.map((u) => `/use-cases/${u.slug}`),
-  ];
-  return routes.map((path) => ({
-    url: `${siteUrl}${path || "/"}`,
+  return routes.map((route) => ({
+    url: `${siteUrl}${route}`,
+    lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.7,
+    priority: route === "/" ? 1 : 0.7,
   }));
 }

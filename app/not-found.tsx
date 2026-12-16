@@ -1,17 +1,24 @@
 import Link from "next/link";
-import { Hero } from "./components/SiteChrome";
-import { pageMetadata } from "./lib/metadata";
-
-export const metadata = pageMetadata("Page not found", "The page you asked for is not on this site.", "/");
 
 export default function NotFound() {
   return (
-    <Hero eyebrow="Error 404" title="This page is not on the site.">
-      <p>The address may have changed, or it may never have existed.</p>
-      <div className="cta-row" style={{ marginTop: "var(--space-5)" }}>
-        <Link className="button button-primary" href="/">Go to the home page</Link>
-        <Link className="button button-ghost" href="/problem">Read the problem</Link>
+    <section className="hero">
+      <div className="wrap">
+        <span className="eyebrow">Error 404</span>
+        <h1>This page is not here.</h1>
+        <p className="lede">The link may be out of date. The pages below cover the whole site.</p>
+        <div className="button-row">
+          <Link className="button button--primary" href="/">
+            Go to the home page
+          </Link>
+          <Link className="button button--ghost" href="/platform">
+            Explore the Platform
+          </Link>
+          <Link className="button button--ghost" href="/contact">
+            Contact
+          </Link>
+        </div>
       </div>
-    </Hero>
+    </section>
   );
 }
