@@ -40,7 +40,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title="Autonomous systems should act only as the business decided.">
+      <PageHero eyebrow="About" title="AI should act only as the business decided.">
         <p>
           Parmana exists because business leaders can decide what autonomous systems may do, but nothing reliably
           ensures those decisions hold when the systems act.

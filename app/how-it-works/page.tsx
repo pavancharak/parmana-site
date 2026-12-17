@@ -1,4 +1,4 @@
-import { LifecycleDiagram } from "../components/Diagrams";
+import { LifecycleDiagram, ThreeStageDiagram } from "../components/Diagrams";
 import { RefundScenario } from "../components/RefundScenario";
 import { CtaRow, PrimaryCta, PageHero, Section, SectionHead, TextLink } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
@@ -35,12 +35,17 @@ const steps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero eyebrow="How it works" title="From business rule to verified action, in five steps.">
+      <PageHero eyebrow="How it works" title="You decide. AI works. Parmana makes sure your decisions are followed.">
         <p>
           The example below is a refund. The same five steps apply to a payment, a vendor transfer or a record change,
           with the rules and systems that belong to that workflow.
         </p>
       </PageHero>
+
+      <Section tone="tint" label="Three stages">
+        <SectionHead eyebrow="In short" title="Three stages, and a clear owner for each." />
+        <ThreeStageDiagram />
+      </Section>
 
       <Section label="Lifecycle">
         <SectionHead eyebrow="Lifecycle" title="Declared, checked, allowed or blocked, executed, verified." />

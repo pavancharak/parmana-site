@@ -76,7 +76,7 @@ const useCases: UseCase[] = [
 export default function UseCasesPage() {
   return (
     <>
-      <PageHero eyebrow="Use cases" title="Business workflows where the decision must hold.">
+      <PageHero eyebrow="Use cases" title="Where a business decision must hold when AI acts.">
         <p>
           Each case starts from a business decision, the violation it prevents and the enforcement step that checks it.
           Labels show what is built today.

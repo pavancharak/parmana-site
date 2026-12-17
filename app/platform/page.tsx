@@ -84,7 +84,7 @@ const capabilities = [
 export default function PlatformPage() {
   return (
     <>
-      <PageHero eyebrow="Platform" title="Enforce business decisions where actions happen.">
+      <PageHero eyebrow="Platform" title="Make sure approved decisions are followed when AI acts.">
         <p>
           Parmana is the layer between an autonomous system’s request and the system that acts. It enforces the rules
           the business defined, and produces evidence of each decision. Each capability below is labelled with its

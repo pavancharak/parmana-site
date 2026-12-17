@@ -12,10 +12,10 @@ export const metadata = pageMetadata(
 export default function ProblemPage() {
   return (
     <>
-      <PageHero eyebrow="The problem" title="Access is not the same as permission to act.">
+      <PageHero eyebrow="The problem" title="A prompt is not a business decision.">
         <p>
           Leaders define what their systems may do, how much they may spend, which actions need approval and what
-          must never happen. Those decisions only matter if the system that acts follows them.
+          must never happen. A developer can describe those decisions in a prompt, but a prompt is an instruction, not the decision itself. Business decisions change, and an AI agent may keep working from old instructions or make wrong assumptions. The decisions only matter if the AI that acts follows them.
         </p>
       </PageHero>
 
