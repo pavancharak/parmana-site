@@ -1,94 +1,103 @@
-import { CallToAction, Hero, Section, SectionHeading } from "../components/SiteChrome";
-import { LifecycleFlow } from "../components/Diagrams";
+import { LifecycleDiagram, ThreeStageDiagram } from "../components/Diagrams";
+import { RefundScenario } from "../components/RefundScenario";
+import { CtaRow, PrimaryCta, PageHero, Section, SectionHead, TextLink } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "How it works",
-  "How Parmana controls each AI action before it runs, and keeps signed evidence that anyone can verify independently.",
+  "How It Works",
+  "How Parmana works from business rule to verified action, walked through with a refund: define, receive, check, enforce and prove.",
   "/how-it-works",
 );
 
-const path = [
-  { label: "Your rules", text: "You write down who can approve what, and up to what limit." },
-  { label: "AI request", text: "An AI system asks to do something, with the details." },
-  { label: "Rule check", text: "The request is checked against your rules. If no rule covers it, it is stopped." },
-  { label: "Approval", text: "If a rule needs a person, a named person approves this one action." },
-  { label: "Control: final check", text: "Right before it runs, the action is compared with the approval. Anything different is stopped." },
-  { label: "It runs", text: "Only the approved action runs, once." },
-  { label: "Evidence: record", text: "The decision and the result are signed, so anyone can verify them independently." },
-];
-
-const control = [
+const steps = [
   {
-    title: "Write your rules",
-    text: "Each rule says what an action can do, the amount or scope it allows, and who can approve it. Changes to rules are dated.",
+    name: "Define",
+    body: "The business writes the rule: refunds up to ₹5,000 are allowed. Above ₹5,000, a person must approve the specific refund. The rule is saved with a name and a version number. A change to it needs a second person to approve.",
   },
   {
-    title: "Check every request",
-    text: "Every request is checked against your rules. If no rule covers it, it is stopped. What an AI says about itself doesn’t count as proof.",
+    name: "Receive",
+    body: "The refund agent proposes a refund of ₹50,000 for one customer case. The request names the action, the amount, the rule it falls under, and a unique reference.",
   },
   {
-    title: "Check again just before it runs",
-    text: "If the amount, the account or the item has changed, it is stopped and must be approved again.",
-  },
-];
-
-const evidence = [
-  {
-    title: "Sign the decision and the result",
-    text: "Each decision and what happened are signed when they occur, so the record can’t be altered quietly afterwards.",
+    name: "Check",
+    body: "Parmana evaluates the request against the rule in effect. The amount is above the limit, so the rule requires an approval. The agent's valid credentials do not change that result.",
   },
   {
-    title: "Verify without trusting us",
-    text: "Anyone can check a record with the public key. They don’t need access to Parmana or your AI system.",
+    name: "Enforce",
+    body: "Without an approval for this exact refund, the request is refused and nothing is sent to the payment system. With one, the refund is released once. The approval cannot be reused for another refund.",
+  },
+  {
+    name: "Prove",
+    body: "A record is produced. It shows what was requested, the rule that decided it, whether the approval was present, and what was released. Anyone with the trusted key can check the record.",
   },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <Hero eyebrow="How it works" title="What stops an action before it runs, and what proves it afterwards?">
+      <PageHero eyebrow="How it works" title="You decide. AI works. Parmana makes sure your decisions are followed.">
         <p>
-          Parmana sits between the AI and the systems it acts on. Control decides whether the AI was allowed to act, before it runs. Evidence keeps a signed record of that decision and its result.
+          The example below is a refund. The same five steps apply to a payment, a vendor transfer or a record change,
+          with the rules and systems that belong to that workflow.
         </p>
-      </Hero>
+      </PageHero>
 
-      <Section tone="light" label="The full path">
-        <LifecycleFlow
-          steps={path}
-          highlight={[4, 6]}
-          caption="The final check is where control stops anything not allowed. The signed record is the evidence."
-        />
+      <Section tone="tint" label="Three stages">
+        <SectionHead eyebrow="In short" title="Three stages, and a clear owner for each." />
+        <ThreeStageDiagram />
       </Section>
 
-      <Section tone="soft" label="Pre-execution control">
-        <SectionHeading eyebrow="Control" title="What happens before an action runs?" />
-        <ol className="steps-ordered">
-          {control.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
+      <Section label="Lifecycle">
+        <SectionHead eyebrow="Lifecycle" title="Declared, checked, allowed or blocked, executed, verified." />
+        <LifecycleDiagram />
+      </Section>
+
+      <Section tone="tint" label="Refund walkthrough">
+        <SectionHead eyebrow="Walkthrough" title="The ₹5,000 rule, applied to a refund request.">
+          <p>Each step is described for the refund example. Choose an amount and an approval state below to see the outcome.</p>
+        </SectionHead>
+        <ol className="grid" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none", gap: "1rem" }}>
+          {steps.map((s, i) => (
+            <li key={s.name} className="card" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "1.1rem", alignItems: "start" }}>
+              <span className="step-number" aria-hidden="true" style={{ marginBottom: 0 }}>
+                {i + 1}
+              </span>
+              <div>
+                <h3>{s.name}</h3>
+                <p style={{ margin: 0 }}>{s.body}</p>
+              </div>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section tone="light" label="Post-execution evidence">
-        <SectionHeading eyebrow="Evidence" title="What evidence can anyone verify independently?" />
-        <ol className="steps-ordered">
-          {evidence.map((s) => (
-            <li key={s.title}>
-              <p className="h3">{s.title}</p>
-              <p className="section-copy" style={{ marginTop: "var(--space-2)" }}>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section label="Try the outcomes">
+        <div className="split">
+          <div>
+            <SectionHead eyebrow="Try it" title="What happens at each amount." />
+            <p>
+              This is an illustration of one rule. It is not a live policy. Real rules are written by the business and
+              checked against the rule in effect at the time of the request.
+            </p>
+            <p className="note">
+              A released action is not the same as a verified one. The record shows the decision. Checking the record
+              is a separate step, and it confirms the record is intact.
+            </p>
+          </div>
+          <div className="card">
+            <RefundScenario />
+          </div>
+        </div>
       </Section>
 
-      <CallToAction
-        heading="See one task go through control and evidence."
-        text="Bring a task where an AI would act. We’ll show where your rules and approvals sit, and what the signed record would show."
-      />
+      <Section tone="ink" label="Next step">
+        <h2>See the same flow with your own rules.</h2>
+        <p>Tell us one workflow. We will walk through the decision, the boundary and the record it would leave.</p>
+        <CtaRow>
+          <PrimaryCta />
+          <TextLink href="/architecture">Read the architecture</TextLink>
+        </CtaRow>
+      </Section>
     </>
   );
 }

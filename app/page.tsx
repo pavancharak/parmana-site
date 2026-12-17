@@ -1,214 +1,250 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { CallToAction, Hero, Section, SectionHeading } from "./components/SiteChrome";
-import { ApprovalVsExecution, LifecycleFlow } from "./components/Diagrams";
-import { MermaidDiagram } from "./components/MermaidDiagram";
-import { positioning } from "./lib/positioning";
-import { bookingUrl, siteName } from "./lib/site";
+import Link from "next/link";
+import { CtaRow, PrimaryCta, Section, SectionHead, TextLink } from "./components/ui";
+import { DecisionPathDiagram, PromptGapDiagram, ThreeStageDiagram } from "./components/Diagrams";
+import { RefundExample } from "./components/RefundExample";
+import { pageMetadata } from "./lib/metadata";
+import { bookingUrl } from "./lib/site";
 
-const homeTitle = `${siteName} | ${positioning.tagline}`;
-const homeDescription =
-  "Parmana checks every AI action against your approval before it runs, and keeps signed evidence of what ran, which anyone can verify independently.";
+export const metadata = pageMetadata(
+  "Your business decisions should control AI, not its prompts",
+  "Parmana makes sure the business decisions you approve are followed when AI agents act, and provides evidence of what happened.",
+  "/",
+);
 
-export const metadata: Metadata = {
-  title: { absolute: homeTitle },
-  description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: { title: homeTitle, description: homeDescription, url: "/", siteName, type: "website" },
-  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription },
-};
-
-const diagram = `flowchart LR
-  A["You approve one action"] --> B["Pre-execution control: checked before it runs"]
-  B -->|matches| C["Runs once"]
-  B -->|differs| D["Stopped"]
-  C --> E["Post-execution evidence: signed record"]
-  classDef check fill:#e1f0ec,stroke:#0b6e66,stroke-width:2px,color:#084f49
-  class B,E check`;
-
-const diagramFallback =
-  "You approve one action. Pre-execution control checks it before it runs. If it matches, it runs once. If anything differs, it is stopped. Post-execution evidence keeps a signed record either way.";
-
-const team = [
-  { name: "Pavan Dev Singh Charak", role: "Son", photo: "/team/pavan-charak.png", linkedin: "https://www.linkedin.com/in/pavancharak/" },
-  { name: "Mohinder Singh Charak", role: "Father", photo: "/team/mohinder-singh-charak.png", linkedin: "https://www.linkedin.com/in/mohinder-singh-charak-b246bb346/" },
+const benefits = [
+  {
+    title: "Business decisions stay in control",
+    text: "The rules your leaders set decide what AI may do. The wording of a prompt does not.",
+  },
+  {
+    title: "Changes to approved requirements can be enforced",
+    text: "When a decision changes, the new version is what gets checked for actions that pass through Parmana.",
+  },
+  {
+    title: "AI cannot widen its own permissions",
+    text: "An AI agent cannot expand the actions it is allowed to take, for actions that pass through Parmana.",
+  },
+  {
+    title: "Human approvals are enforced",
+    text: "Actions that need a person’s approval are held until that approval exists.",
+  },
+  {
+    title: "What was authorized can be verified",
+    text: "Businesses can check what was authorized and what actually happened.",
+  },
+  {
+    title: "Confidence to give AI real work",
+    text: "Clear boundaries that are enforced make it easier to let AI do work that matters.",
+  },
 ];
 
-const steps = [
-  { label: "Set your rules", text: "Decide who can approve what, and up to what amount." },
-  { label: "AI asks", text: "An AI system asks to do something, such as issue a refund." },
-  { label: "You approve", text: "A named person approves that one action, where your rules require it." },
-  { label: "Control: check", text: "Right before it runs, the action is compared with the approval." },
-  { label: "It runs, once", text: "Only the approved action runs, and only once." },
-  { label: "Evidence: record", text: "A signed record of who approved what, and what happened, is kept as evidence anyone can verify independently." },
+const responsibilities = [
+  "Business leaders make decisions.",
+  "People approve actions where required.",
+  "AI performs the permitted work.",
+  "Parmana ensures the required checks and approvals are enforced before execution.",
 ];
 
-const control = [
-  { title: "Clear limits", text: "Write down what each AI system may do, up to what amount, and who must approve it." },
-  { title: "One approval, one action", text: "An approval covers one payment or change, and can’t be used twice." },
-  { title: "Checked right before it runs", text: "Anything that doesn’t match the approval is stopped, whatever the AI says." },
-];
-
-const evidence = [
-  { title: "Signed records", text: "Each decision and result is signed when it happens." },
-  { title: "Verifiable independently", text: "Anyone can verify the evidence with the public key, without trusting Parmana or your AI system." },
-  { title: "Built for regulation", text: "Keeping this record is a regulatory requirement for many businesses. Check which rules apply to you." },
+const existingTools = [
+  { tool: "Identity and access management (IAM)", does: "Controls who or what a system is, and what it can access." },
+  { tool: "Databases", does: "Store information." },
+  { tool: "API gateways", does: "Control access to APIs." },
+  { tool: "AI guardrails", does: "Help guide how an AI behaves." },
+  { tool: "Policy engines", does: "Evaluate the rules they are configured with." },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <Hero
-        eyebrow="Parmana"
-        title="Can you prove every AI action was checked before it ran, and show it afterwards?"
-        actions={
-          <>
-            <a className="button button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-              Talk to us <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <a className="button button-ghost" href="/how-it-works">See how it works</a>
-          </>
-        }
-        visual={
-          <MermaidDiagram
-            code={diagram}
-            label="Diagram: you approve one action, pre-execution control checks it before it runs, it runs once if it matches or is stopped if anything differs, and post-execution evidence keeps a signed record."
-            fallback={diagramFallback}
-          />
-        }
-      >
-        <p>{positioning.summary}</p>
-      </Hero>
+      {/* 1. Hero */}
+      <section className="hero">
+        <div className="wrap hero__grid">
+          <div>
+            <span className="eyebrow">For business leaders</span>
+            <h1>Your business decisions should control AI. Not its prompts.</h1>
+            <p className="lede">
+              As AI starts doing real work, businesses need to make sure their decisions are followed every time an
+              action happens.
+            </p>
+            <p className="lede">
+              Parmana makes sure AI acts within what your business has approved, and provides proof of what happened.
+            </p>
+            <CtaRow>
+              <Link className="button button--primary" href="/platform">
+                Explore Parmana
+              </Link>
+              <Link className="button button--ghost" href="/how-it-works">
+                See How It Works
+              </Link>
+            </CtaRow>
+          </div>
+          <DecisionPathDiagram />
+        </div>
+      </section>
 
-      <Section tone="soft" label="Two themes">
-        <SectionHeading
-          eyebrow="Two themes"
-          title="Control before the action. Evidence after it."
-          text="Parmana is built around these two things, and nothing else on this site is a separate product."
-        />
-        <div className="grid-2">
-          {positioning.pillars.map((p) => (
-            <div key={p.title} className="card">
-              <p className="h3">{p.title}</p>
-              <p className="body-text">{p.text}</p>
-            </div>
-          ))}
+      {/* 2. The problem */}
+      <Section tone="tint" label="The problem">
+        <SectionHead eyebrow="The problem" title="A prompt is not a business decision.">
+          <p>
+            A developer can tell an AI agent what to do. But that instruction does not necessarily represent the latest
+            decision made by business leadership.
+          </p>
+          <p>
+            Business decisions change. Business requirements evolve. AI agents may continue operating with old
+            instructions or make incorrect assumptions. Businesses need their actual decisions, rather than AI
+            instructions, to determine what gets executed.
+          </p>
+        </SectionHead>
+        <PromptGapDiagram />
+      </Section>
+
+      {/* 3. A real business example */}
+      <Section label="A real business example">
+        <SectionHead eyebrow="A real business example" title="Imagine AI handling your refunds.">
+          <p>
+            Imagine an online business. Its leadership has decided that refunds up to ₹5,000 can happen automatically,
+            and that anything above requires human approval. The AI agent tries three refunds. Choose one to see how
+            Parmana checks it before it runs.
+          </p>
+        </SectionHead>
+        <div className="grid grid-2" style={{ alignItems: "start" }}>
+          <div className="card">
+            <h3>Business decision</h3>
+            <p style={{ marginBottom: 0 }}>
+              Refunds up to ₹5,000 are allowed automatically. Anything above requires human approval.
+            </p>
+          </div>
+          <div className="card">
+            <RefundExample />
+          </div>
         </div>
       </Section>
 
-      <Section tone="light" label="How it works">
-        <LifecycleFlow
-          steps={steps}
-          highlight={[3, 5]}
-          caption="Control checks each action before it runs. Evidence keeps the signed record afterwards."
+      {/* 4. How it works */}
+      <Section tone="tint" label="How it works">
+        <SectionHead
+          eyebrow="How it works"
+          title="You decide. AI works. Parmana makes sure your decisions are followed."
         />
+        <ThreeStageDiagram />
+        <p className="note" style={{ marginTop: "1.75rem" }}>
+          Parmana does not make business decisions. Business leaders remain responsible for them. Developers build and
+          configure AI agents. Parmana makes sure the approved decisions are followed when the work is carried out.
+        </p>
+        <div style={{ marginTop: "1.5rem" }}>
+          <TextLink href="/how-it-works">See the process step by step</TextLink>
+        </div>
       </Section>
 
-      <Section tone="light" label="Pre-execution control">
-        <SectionHeading
-          eyebrow="Control"
-          title="Would your system notice a different action before it runs?"
-          text={
-            <>
-              <p>
-                <strong>Did someone approve it?</strong> {positioning.approvalQuestion}
-              </p>
-              <p>
-                <strong>Does the approval match the action?</strong> {positioning.enforcementQuestion}
-              </p>
-            </>
-          }
-        />
-        <ApprovalVsExecution
-          approved={{
-            title: "What was approved",
-            lines: [
-              "Action: refund",
-              "Item: order 1842",
-              "Amount: up to ₹40,000, to the original payment method",
-              "Reason: arrived damaged, photos on file",
-            ],
-          }}
-          executed={{
-            title: "What the system tried to do",
-            lines: [
-              "Action: refund",
-              "Item: order 1842",
-              "Amount: ₹4,00,000",
-              "Method: a new bank account",
-            ],
-          }}
-          mismatch="The approval was for a smaller refund, to a different account. Control stops this before it runs."
-        />
-        <ul className="rule-list" style={{ marginTop: "var(--space-5)" }}>
-          {control.map((c) => (
-            <li key={c.title}>
-              <p className="rule-item-title">{c.title}</p>
-              <p className="rule-item-text">{c.text}</p>
+      {/* 5. Why existing tools are not enough */}
+      <Section label="Existing tools">
+        <SectionHead
+          eyebrow="Existing tools"
+          title="Giving AI access is not the same as controlling what it does."
+        >
+          <p>
+            Most organizations already run tools that answer important questions, and each one does its own job. Access
+            tells you that a system may use a service. It does not tell you that the specific action being requested is
+            one the business has approved.
+          </p>
+        </SectionHead>
+        <div className="table-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                <th scope="col">Existing tool</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {existingTools.map((t) => (
+                <tr key={t.tool}>
+                  <td>{t.tool}</td>
+                  <td>{t.does}</td>
+                </tr>
+              ))}
+              <tr className="is-parmana">
+                <td>Parmana</td>
+                <td>Makes sure approved business decisions are followed when AI performs actions, and proves the outcome.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="callout" style={{ marginTop: "2rem" }}>
+          <p style={{ color: "var(--ink)", fontWeight: 600, marginBottom: "0.4rem" }}>
+            Parmana addresses a different requirement.
+          </p>
+          <p style={{ marginBottom: 0 }}>
+            It focuses on enforcing approved business decisions at the point where an action is executed, and on
+            proving what happened. It is designed to sit alongside the tools you already use.
+          </p>
+        </div>
+      </Section>
+
+      {/* 6. Business value */}
+      <Section tone="tint" label="Business value">
+        <SectionHead eyebrow="Business value" title="Let AI work faster without losing control of your business.">
+          <p>The benefits below apply to actions that pass through Parmana. Actions taken outside it are not checked.</p>
+        </SectionHead>
+        <ul className="grid grid-3" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none" }}>
+          {benefits.map((b) => (
+            <li key={b.title} className="card">
+              <h3>{b.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.95rem" }}>{b.text}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section tone="dark" label="Post-execution evidence">
-        <SectionHeading
-          eyebrow="Evidence"
-          title="What evidence could an outsider verify independently next month, without asking you?"
-        />
-        <ul className="rule-list">
-          {evidence.map((e) => (
-            <li key={e.title}>
-              <p className="rule-item-title">{e.title}</p>
-              <p className="rule-item-text">{e.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="soft" label="What it doesn’t do">
-        <SectionHeading eyebrow="Limits" title="What would it not cover?" />
-        <ul className="checklist">
-          <li>Control and evidence cover only the actions that go through Parmana. An AI system that contacts your software directly is not covered yet.</li>
-          <li>Parmana doesn’t judge what an AI writes. It limits what the AI can do, not what it says.</li>
-          <li>It proves the rules were applied and records what happened. It doesn’t prove the rules were right or lawful.</li>
-        </ul>
-      </Section>
-
-      <Section id="team" tone="light" label="The team behind Parmana">
-        <SectionHeading
-          eyebrow="Team"
-          title="The team behind Parmana"
-          text="Parmana is built by a father and son team: Mohinder Singh Charak, father, and Pavan Dev Singh Charak, son. They are working on the execution trust problem in autonomous systems."
-        />
-        <div className="grid-2">
-          {team.map((m) => (
-            <div key={m.name} className="card">
-              <Image
-                src={m.photo}
-                alt={`Photo of ${m.name}`}
-                width={160}
-                height={160}
-                unoptimized
-                style={{ borderRadius: "50%", objectFit: "cover", width: 160, height: 160 }}
-              />
-              <p className="h3" style={{ marginTop: "var(--space-3)" }}>{m.name}</p>
-              <p className="body-text">{m.role}</p>
-              <p className="body-text">
-                <a href={m.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn <span aria-hidden="true">↗</span>
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </p>
-            </div>
-          ))}
+      {/* 7. Human responsibility */}
+      <Section label="Human responsibility">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Human responsibility</span>
+            <h2>AI can do the work. People remain in control.</h2>
+            <p>
+              Parmana does not remove people from decisions. Business leaders still decide what is allowed, and people
+              still approve the actions that need approval. Parmana makes sure those decisions and approvals are
+              enforced before anything is executed.
+            </p>
+          </div>
+          <ol className="card" style={{ paddingLeft: "3.25rem" }}>
+            {responsibilities.map((r) => (
+              <li key={r} style={{ margin: "0.6rem 0", color: "var(--ink)" }}>
+                {r}
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
-      <CallToAction
-        heading="Which AI action should you control and record first?"
-        text="Tell us about one task where an AI would act. We’ll show you how it would be checked before it runs, and what the signed record would look like."
-      />
+      {/* 8. Closing CTA */}
+      <Section tone="ink" label="Next step">
+        <div className="split" style={{ alignItems: "center" }}>
+          <div>
+            <h2 style={{ marginBottom: "0.5rem" }}>Let AI work at machine speed. Keep your business decisions in control.</h2>
+          </div>
+          <div>
+            <p>Your business decides what is allowed. Parmana makes sure those decisions are followed when AI acts.</p>
+            <CtaRow>
+              <Link className="button button--light" href="/platform">
+                Discover Parmana
+              </Link>
+              <a className="button button--ghost section-cta-ghost" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Discuss Your Use Case <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </CtaRow>
+            <p className="note" style={{ borderColor: "#4a5058", color: "#a9adb4", marginTop: "1.5rem" }}>
+              Parmana is at prototype stage. The{" "}
+              <Link href="/architecture" style={{ color: "#fff" }}>
+                status and limits page
+              </Link>{" "}
+              lists what is built, what is partly built and what is planned.
+            </p>
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

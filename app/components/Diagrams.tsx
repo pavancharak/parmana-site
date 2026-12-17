@@ -1,168 +1,200 @@
-import type { ReactNode } from "react";
+// Original diagrams for the product. Built from HTML and CSS so they scale,
+// stay readable on mobile and are announced properly by screen readers.
 
-// Steps from your rules to a record. Shown on the homepage and on How it works.
-// Rendered as an ordered list so screen readers and small screens get the same content.
-export function LifecycleFlow({
-  steps,
-  highlight = [],
-  caption,
-}: {
-  steps: { label: string; text: string }[];
-  highlight?: number[];
-  caption: string;
-}) {
+type Node = { title: string; text: string; variant?: "core" | "gap" };
+
+function Flow({ nodes, label, stack = false }: { nodes: Node[]; label: string; stack?: boolean }) {
+  const cols = nodes.length * 2 - 1;
+  // Nodes share the width; arrows take a fixed narrow track.
+  const tpl = nodes.map((_, i) => (i < nodes.length - 1 ? "minmax(0,1fr) 1.6rem" : "minmax(0,1fr)")).join(" ");
   return (
-    <figure className="figure">
-      <ol className="flow" aria-label={caption}>
-        {steps.map((step, i) => {
-          const isHighlighted = highlight.includes(i);
-          return (
-            <li key={step.label} className={`flow-step${isHighlighted ? " flow-step-highlight" : ""}`}>
-              <span className="flow-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <span className="flow-label">{step.label}</span>
-              <span className="flow-text">{step.text}</span>
-              {isHighlighted ? <span className="flow-badge">Parmana checks here</span> : null}
-            </li>
-          );
-        })}
-      </ol>
-      <figcaption className="figure-caption">{caption}</figcaption>
+    <ol
+      className={`flow${stack ? " flow--stack" : ""}`}
+      aria-label={label}
+      style={{ ["--cols" as string]: cols, ["--tpl" as string]: tpl } as React.CSSProperties}
+    >
+      {nodes.map((n, i) => (
+        <li key={n.title} style={{ display: "contents" }}>
+          <div
+            className={`flow__node${n.variant === "core" ? " flow__node--core" : ""}${
+              n.variant === "gap" ? " flow__node--gap" : ""
+            }`}
+          >
+            <strong>{n.title}</strong>
+            <span>{n.text}</span>
+          </div>
+          {i < nodes.length - 1 ? (
+            <span className="flow__arrow" aria-hidden="true">
+              →
+            </span>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Home hero: the business decides, AI proposes, Parmana checks, only permitted actions happen.
+export function DecisionPathDiagram() {
+  return (
+    <figure className="diagram" style={{ margin: 0 }}>
+      <Flow
+        stack
+        label="The business decides, the AI proposes an action, Parmana checks it, and only permitted actions happen"
+        nodes={[
+          { title: "The business decides", text: "Refunds up to ₹5,000 are automatic. Above that, a person approves." },
+          { title: "The AI proposes", text: "An agent asks to refund ₹8,000 to a customer." },
+          { title: "Parmana checks", text: "The request is compared with the decision before anything happens.", variant: "core" },
+          { title: "Only permitted actions happen", text: "A refund above the limit waits for approval." },
+        ]}
+      />
+      <figcaption>A simplified refund example. The decision belongs to the business, not to the AI.</figcaption>
     </figure>
   );
 }
 
-// Side by side: what was approved, and what the system tried to do.
-export function ApprovalVsExecution({
-  approved,
-  executed,
-  mismatch,
-}: {
-  approved: { title: string; lines: string[] };
-  executed: { title: string; lines: string[] };
-  mismatch: string;
-}) {
+// Problem: a developer's prompt and the business decision can point in different directions.
+export function PromptGapDiagram() {
   return (
-    <figure className="figure">
-      <div className="compare-panels">
-        <div className="compare-panel compare-approved">
-          <p className="compare-label">{approved.title}</p>
-          <dl className="kv">
-            {approved.lines.map((line) => {
-              const [k, ...v] = line.split(": ");
-              return (
-                <div key={line}>
-                  <dt>{k}</dt>
-                  <dd>{v.join(": ")}</dd>
-                </div>
-              );
-            })}
-          </dl>
+    <figure className="gap-diagram" style={{ margin: 0 }}>
+      <div className="gap-row">
+        <div className="gap-box">
+          <span className="gap-label">Developer’s prompt</span>
+          <p>“Handle refunds for customers when their order has a problem.”</p>
         </div>
-        <div className="compare-arrow" aria-hidden="true">≠</div>
-        <div className="compare-panel compare-executed">
-          <p className="compare-label">{executed.title}</p>
-          <dl className="kv">
-            {executed.lines.map((line) => {
-              const [k, ...v] = line.split(": ");
-              return (
-                <div key={line}>
-                  <dt>{k}</dt>
-                  <dd>{v.join(": ")}</dd>
-                </div>
-              );
-            })}
-          </dl>
+        <span className="gap-arrow" aria-hidden="true">→</span>
+        <div className="gap-box gap-box--ai">
+          <span className="gap-label">What the AI understands</span>
+          <p>Refund what the customer asks for, in the amount it judges reasonable.</p>
         </div>
       </div>
-      <figcaption className="figure-caption">{mismatch}</figcaption>
+
+      <div className="gap-band" role="note">
+        The gap: nothing at the point of action checks the AI’s understanding against the decision.
+      </div>
+
+      <div className="gap-row">
+        <div className="gap-box gap-box--decision">
+          <span className="gap-label">Business decision</span>
+          <p>Refunds up to ₹5,000 are automatic. Above ₹5,000, a person approves. An order is never refunded twice.</p>
+        </div>
+        <span className="gap-arrow" aria-hidden="true">→</span>
+        <div className="gap-box gap-box--decision">
+          <span className="gap-label">What the business actually allows</span>
+          <p>Only the refunds that meet every one of those rules.</p>
+        </div>
+      </div>
+      <figcaption>Two different things. Only the business decision should determine what is executed.</figcaption>
     </figure>
   );
 }
 
-// Where Parmana sits: between the caller and the business system.
+// How it works: three stages, each with a clear owner.
+export function ThreeStageDiagram() {
+  const stages = [
+    {
+      title: "Business leaders decide",
+      text: "Leaders establish what the business allows, and which actions require human approval.",
+    },
+    {
+      title: "AI performs the work",
+      text: "AI agents receive requests and attempt to perform business tasks.",
+    },
+    {
+      title: "Parmana checks and proves",
+      text: "Parmana checks each proposed action against the approved decisions, allows or blocks it, and creates verifiable evidence.",
+    },
+  ];
+  return (
+    <ol className="stage-diagram" aria-label="Three stages: business leaders decide, AI performs the work, Parmana checks and proves">
+      {stages.map((s, i) => (
+        <li key={s.title}>
+          <span className="stage-diagram__num" aria-hidden="true">{i + 1}</span>
+          <h3 className="stage-diagram__title">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Problem page: the gap between the decision and execution.
+export function MissingLayerDiagram() {
+  return (
+    <figure className="diagram" style={{ margin: 0 }}>
+      <Flow
+        label="Business decision, system configuration, action request and execution, with a gap between configuration and execution"
+        nodes={[
+          { title: "Business decision", text: "What the business allows, limits and approves." },
+          { title: "System configuration", text: "Rules, credentials and workflows set up in systems." },
+          { title: "Action request", text: "An agent or workflow asks to act." },
+          { title: "Execution", text: "The action reaches the system and takes effect." },
+        ]}
+      />
+      <figcaption>
+        Each stage is set up separately. The question that is hard to answer at the point of action is whether the
+        request follows the decision.
+      </figcaption>
+    </figure>
+  );
+}
+
+// Five-step lifecycle, shown as a clean sequence with explanations beside it.
+export function LifecycleDiagram() {
+  return (
+    <figure className="diagram" style={{ margin: 0 }}>
+      <Flow
+        label="Declared, checked, allowed or blocked, executed, verified"
+        nodes={[
+          { title: "Declared", text: "Rules and limits are set." },
+          { title: "Checked", text: "The request is evaluated." },
+          { title: "Allowed or blocked", text: "Permitted actions proceed. Others stop.", variant: "core" },
+          { title: "Executed", text: "Only released actions run." },
+          { title: "Verified", text: "A record can be checked." },
+        ]}
+      />
+      <figcaption>Declared, checked, allowed or blocked, executed, verified.</figcaption>
+    </figure>
+  );
+}
+
+// Architecture: where Parmana sits relative to the agent, the target system and the evidence.
 export function ArchitectureDiagram() {
   return (
-    <figure className="figure arch-figure">
-      <div className="arch">
-        <div className="arch-node">
-          <p className="arch-kicker">Caller</p>
-          <p className="arch-title">AI agent, application or service</p>
-          <p className="arch-note">Proposes an action and names the business it acts for.</p>
+    <figure className="diagram" style={{ margin: 0 }}>
+      <div className="arch" role="img" aria-label="An agent or application sends a request to the Parmana gateway. The gateway checks policy, any required approval, and then releases the action to a connector for the business system. The gateway produces a signed record, which an independent verifier checks with a public key.">
+        <div className="arch__lane" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="arch__box">
+            <strong>Agent or application</strong>
+            <span>Proposes an action, such as a refund, payment or record change.</span>
+          </div>
         </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-boundary">
-          <p className="arch-kicker arch-kicker-accent">Parmana checkpoint</p>
-          <ol className="arch-steps">
-            <li>Reads the request in one standard format</li>
-            <li>Checks the request against your dated rules. No matching rule means it is stopped</li>
-            <li>Waits for a named person to approve this exact action, where the rules require it</li>
-            <li>Issues a one-time go-ahead that expires</li>
-          </ol>
+        <div className="arch__down">request ↓</div>
+        <div className="arch__box arch__box--core">
+          <strong>Parmana execution gateway</strong>
+          <span>
+            1. Evaluates the policy in effect. 2. Checks any signed human approval the policy requires.
+            3. Issues a signed, single-use authorization. 4. Releases the action only if all checks pass.
+          </span>
         </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node">
-          <p className="arch-kicker">Payment or business system link</p>
-          <p className="arch-title">Sends the approved action on</p>
-          <p className="arch-note">Keeps system passwords on supported paths. The AI system never receives them.</p>
+        <div className="arch__down">release to connector ↓</div>
+        <div className="arch__box arch__box--outside">
+          <strong>Business system</strong>
+          <span>The payment, ERP or CRM system that performs the action.</span>
         </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node">
-          <p className="arch-kicker">Business system</p>
-          <p className="arch-title">Payments, records, workflows</p>
-          <p className="arch-note">Carries out the one action that was approved.</p>
-        </div>
-      </div>
-      <div className="arch-evidence">
-        <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Tamper-proof record</p>
-          <p className="arch-note">Keeps the decision, the action and the reported result. Each record is sealed so it cannot be changed unnoticed.</p>
-        </div>
-        <span className="arch-arrow" aria-hidden="true">→</span>
-        <div className="arch-node arch-node-small">
-          <p className="arch-kicker">Independent check</p>
-          <p className="arch-note">Anyone can check a record without relying on Parmana.</p>
+        <div className="arch__down">signed record ↓</div>
+        <div className="arch__box">
+          <strong>Independent verification</strong>
+          <span>
+            Anyone with the trusted public key can check that a record is intact and matches that key. Verification
+            does not prove who controls the key.
+          </span>
         </div>
       </div>
-      <figcaption className="figure-caption">
-        Parmana sits in front of the systems it is connected to. Actions that reach a system directly, without passing through Parmana, are outside this check.
+      <figcaption>
+        Protection applies to actions that leave through the gateway. Actions a system takes without it are outside
+        this boundary.
       </figcaption>
     </figure>
-  );
-}
-
-// Illustrative product mockup: an approval waiting on a named person. Labelled as an illustration.
-export function ApprovalRecordMockup() {
-  return (
-    <figure className="figure">
-      <div className="mock">
-        <div className="mock-bar">
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-dot" aria-hidden="true" />
-          <span className="mock-title">Action record</span>
-          <span className="mock-status">Waiting for approval</span>
-        </div>
-        <dl className="mock-body">
-          <div><dt>Action</dt><dd>Refund</dd></div>
-          <div><dt>Resource</dt><dd>Order 1842</dd></div>
-          <div><dt>Requested amount</dt><dd>₹40,000</dd></div>
-          <div><dt>Limit in the rules</dt><dd>Up to ₹40,000, original payment method</dd></div>
-          <div><dt>Approver</dt><dd>Named support lead, approval pending</dd></div>
-          <div><dt>Result after it runs</dt><dd>Reported back by the payment system, linked to this record</dd></div>
-        </dl>
-      </div>
-      <figcaption className="figure-caption">
-        Illustration of what a record looks like, not a product screenshot. The field names are examples.
-      </figcaption>
-    </figure>
-  );
-}
-
-export function Stat({ value, label }: { value: string; label: string }): ReactNode {
-  return (
-    <div className="stat">
-      <p className="stat-value">{value}</p>
-      <p className="stat-label">{label}</p>
-    </div>
   );
 }
