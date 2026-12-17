@@ -1083,6 +1083,152 @@ code {
   font-size: 0.92rem;
 }
 
+/* Homepage: prompt versus decision gap */
+
+.gap-diagram {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.gap-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+
+.gap-box p {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.gap-box--decision {
+  background: var(--accent-tint);
+  border-color: #b9d3d5;
+}
+
+.gap-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.gap-arrow {
+  align-self: center;
+  color: var(--ink-mute);
+  font-size: 1.2rem;
+}
+
+.gap-band {
+  border: 1px dashed var(--block);
+  background: var(--block-tint);
+  color: var(--block);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.gap-diagram figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 640px) {
+  .gap-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gap-row .gap-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* Homepage: three stages */
+
+.stage-diagram {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.stage-diagram li {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.stage-diagram__num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.stage-diagram__title {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.stage-diagram p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .stage-diagram {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Homepage: refund example steps */
+
+.check-steps {
+  margin: 1.25rem 0;
+  padding-left: 1.3em;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.check-steps li {
+  margin: 0.45rem 0;
+}
+
+.check-steps strong {
+  color: var(--ink);
+}
+
+/* Homepage: closing section on the dark background */
+
+.section--ink .section-cta-ghost {
+  color: #fff;
+  border-color: #5a6068;
+}
+
 /* Motion: only subtle, and removed for reduced motion */
 
 @media (prefers-reduced-motion: reduce) {

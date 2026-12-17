@@ -40,7 +40,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title="Autonomous systems should act only as the business decided.">
+      <PageHero eyebrow="About" title="AI should act only as the business decided.">
         <p>
           Parmana exists because business leaders can decide what autonomous systems may do, but nothing reliably
           ensures those decisions hold when the systems act.
@@ -52,12 +52,12 @@ export default function AboutPage() {
           <div>
             <SectionHead eyebrow="Why" title="The gap between a decision and an action." />
             <p>
-              Organizations already have identity, gateways, policy engines and approval workflows. Autonomous systems
+              Organizations already have identity systems, access tools, rule engines and approval workflows. Autonomous systems
               now move through all of them, and each one checks a part. The question of whether this particular action
               followed the business decision, at the moment it ran, is still answered unevenly.
             </p>
             <p>
-              Parmana is built to close that gap. It puts the business decision into the execution path and produces a
+              Parmana is built to close that gap. It puts the business decision where actions happen and produces a
               record that can be verified independently.
             </p>
           </div>

@@ -1,4 +1,4 @@
-import { LifecycleDiagram } from "../components/Diagrams";
+import { LifecycleDiagram, ThreeStageDiagram } from "../components/Diagrams";
 import { RefundScenario } from "../components/RefundScenario";
 import { CtaRow, PrimaryCta, PageHero, Section, SectionHead, TextLink } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
@@ -12,35 +12,40 @@ export const metadata = pageMetadata(
 const steps = [
   {
     name: "Define",
-    body: "The business writes the rule: refunds up to ₹5,000 are allowed. Above ₹5,000, a person must approve the specific refund. The rule is saved as a named, versioned policy. A change to it needs a second person to approve.",
+    body: "The business writes the rule: refunds up to ₹5,000 are allowed. Above ₹5,000, a person must approve the specific refund. The rule is saved with a name and a version number. A change to it needs a second person to approve.",
   },
   {
     name: "Receive",
-    body: "The refund agent proposes a refund of ₹50,000 for one customer case. The request names the action, the amount, the policy it falls under, and a unique transaction identifier.",
+    body: "The refund agent proposes a refund of ₹50,000 for one customer case. The request names the action, the amount, the rule it falls under, and a unique reference.",
   },
   {
     name: "Check",
-    body: "Parmana evaluates the request against the policy in effect. The amount is above the limit, so the rule requires an approval. The agent's valid credentials do not change that result.",
+    body: "Parmana evaluates the request against the rule in effect. The amount is above the limit, so the rule requires an approval. The agent's valid credentials do not change that result.",
   },
   {
     name: "Enforce",
-    body: "Without a signed approval for this exact refund, the request is refused and nothing is sent to the payment system. With one, the refund is released once. The approval cannot be reused for another refund.",
+    body: "Without an approval for this exact refund, the request is refused and nothing is sent to the payment system. With one, the refund is released once. The approval cannot be reused for another refund.",
   },
   {
     name: "Prove",
-    body: "A signed record is produced. It shows what was requested, the rule that decided it, whether the approval was present, and what was released. Anyone with the trusted public key can check the record offline.",
+    body: "A record is produced. It shows what was requested, the rule that decided it, whether the approval was present, and what was released. Anyone with the trusted key can check the record.",
   },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero eyebrow="How it works" title="From business rule to verified action, in five steps.">
+      <PageHero eyebrow="How it works" title="You decide. AI works. Parmana makes sure your decisions are followed.">
         <p>
           The example below is a refund. The same five steps apply to a payment, a vendor transfer or a record change,
           with the rules and systems that belong to that workflow.
         </p>
       </PageHero>
+
+      <Section tone="tint" label="Three stages">
+        <SectionHead eyebrow="In short" title="Three stages, and a clear owner for each." />
+        <ThreeStageDiagram />
+      </Section>
 
       <Section label="Lifecycle">
         <SectionHead eyebrow="Lifecycle" title="Declared, checked, allowed or blocked, executed, verified." />
@@ -72,7 +77,7 @@ export default function HowItWorksPage() {
             <SectionHead eyebrow="Try it" title="What happens at each amount." />
             <p>
               This is an illustration of one rule. It is not a live policy. Real rules are written by the business and
-              checked against the policy in effect at the time of the request.
+              checked against the rule in effect at the time of the request.
             </p>
             <p className="note">
               A released action is not the same as a verified one. The record shows the decision. Checking the record

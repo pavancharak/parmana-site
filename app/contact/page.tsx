@@ -17,7 +17,7 @@ const bring = [
 
 const outcomes = [
   "A clear view of which decision would be enforced, and where the check would sit.",
-  "What the signed record would show for one example request.",
+  "What the record would show for one example request.",
   "What is built today for that workflow, and what would need to be built.",
 ];
 

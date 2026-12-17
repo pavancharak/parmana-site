@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Platform",
-  "The Parmana platform: business rules, an execution gateway, signed approvals, signed execution records and independent verification. What is built, and what is not.",
+  "The Parmana platform: business rules, checks before each action, approvals, records of each decision and independent verification. What is built, and what is not.",
   "/platform",
 );
 
@@ -15,28 +15,28 @@ const capabilities = [
     status: "accent" as const,
   },
   {
-    title: "Execution gateway",
-    text: "The gateway releases an action only when the policy allows it. Each release is authorized by a signed, single-use, time-limited authorization.",
+    title: "Checks before each action",
+    text: "Parmana releases an action only when the rule allows it. Each release is a single-use permission that expires after a short time.",
     status: "accent" as const,
   },
   {
-    title: "Signed human approvals",
-    text: "Where a rule requires a person, the approval must be signed for that exact action. It can be used once.",
+    title: "Human approvals",
+    text: "Where a rule requires a person, the approval must be recorded for that exact action. It can be used once.",
     status: "accent" as const,
   },
   {
-    title: "Signed execution records",
-    text: "A released action produces a record that binds the request, the decision, the approval and the outcome, signed with a key.",
+    title: "Records of each decision",
+    text: "Each released or refused action produces a record of the request, the decision, the approval and the outcome. Changes to a record can be detected.",
     status: "accent" as const,
   },
   {
     title: "Independent verification",
-    text: "A verifier checks a record offline, using only the public key you choose to trust. It reports whether the record is intact and matches that key.",
+    text: "A verifier checks a record offline, using only the key you choose to trust. It reports whether the record is intact and was signed by that key.",
     status: "accent" as const,
   },
   {
-    title: "Two-person policy changes",
-    text: "A policy change is proposed by one person and approved by a different listed checker. Changes are logged in a hash-chained approval history.",
+    title: "Two-person approval for rule changes",
+    text: "A rule change is proposed by one person and approved by a different listed checker. Each approval is logged in a history that shows any tampering.",
     status: "accent" as const,
   },
   {
@@ -76,7 +76,7 @@ const capabilities = [
   },
   {
     title: "Enforcement for agents with their own credentials",
-    text: "Parmana checks only actions that leave through its gateway. An agent that calls a system directly, with its own credentials, is outside that check today.",
+    text: "Parmana checks only actions routed through it. An agent that calls a system directly, with its own credentials, is outside that check today.",
     status: "planned" as const,
   },
 ];
@@ -84,7 +84,7 @@ const capabilities = [
 export default function PlatformPage() {
   return (
     <>
-      <PageHero eyebrow="Platform" title="Enforce business decisions where actions happen.">
+      <PageHero eyebrow="Platform" title="Make sure approved decisions are followed when AI acts.">
         <p>
           Parmana is the layer between an autonomous system’s request and the system that acts. It enforces the rules
           the business defined, and produces evidence of each decision. Each capability below is labelled with its
@@ -112,7 +112,7 @@ export default function PlatformPage() {
 
       <Section tone="tint" label="Execution flow">
         <SectionHead eyebrow="Execution flow" title="One action, from request to verified record.">
-          <p>The same path runs for every action that leaves through the gateway.</p>
+          <p>The same path runs for every action routed through Parmana.</p>
         </SectionHead>
         <ArchitectureDiagram />
       </Section>
@@ -124,7 +124,7 @@ export default function PlatformPage() {
             <ul>
               <li>It does not decide what an agent should do. The business defines the rules.</li>
               <li>It does not judge the text a model produces. It limits which actions run.</li>
-              <li>It does not check actions that bypass the gateway.</li>
+              <li>It does not check actions that bypass Parmana.</li>
               <li>It does not recall an action that was already released.</li>
               <li>It does not prove that a key belongs to a particular organization. It shows that a record matches the key you trust.</li>
             </ul>

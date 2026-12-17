@@ -12,10 +12,10 @@ export const metadata = pageMetadata(
 export default function ProblemPage() {
   return (
     <>
-      <PageHero eyebrow="The problem" title="Access is not the same as permission to act.">
+      <PageHero eyebrow="The problem" title="A prompt is not a business decision.">
         <p>
           Leaders define what their systems may do, how much they may spend, which actions need approval and what
-          must never happen. Those decisions only matter if the system that acts follows them.
+          must never happen. A developer can describe those decisions in a prompt, but a prompt is an instruction, not the decision itself. Business decisions change, and an AI agent may keep working from old instructions or make wrong assumptions. The decisions only matter if the AI that acts follows them.
         </p>
       </PageHero>
 
@@ -69,7 +69,7 @@ export default function ProblemPage() {
             <h3>What changes with enforcement</h3>
             <p style={{ marginBottom: 0 }}>
               The request is checked against the ₹5,000 rule before it reaches the payment system. It is above the
-              limit and has no signed approval, so it is blocked. Nothing is released, and the refusal is recorded.
+              limit and has no approval, so it is blocked. Nothing is released, and the refusal is recorded.
             </p>
           </article>
         </div>
@@ -114,7 +114,7 @@ export default function ProblemPage() {
       <Section label="What closing the gap requires">
         <SectionHead eyebrow="What closing the gap requires" title="A check at the point of action, and proof of the result.">
           <p>
-            Organizations need a reliable way to carry business decisions into the execution path, and a record that
+            Organizations need a reliable way to carry business decisions to the point where actions happen, and a record that
             an auditor or a counterparty can verify without trusting the system that produced it.
           </p>
         </SectionHead>
