@@ -34,21 +34,87 @@ function Flow({ nodes, label, stack = false }: { nodes: Node[]; label: string; s
   );
 }
 
-// Home hero: one business decision passes an enforcement point before it reaches the system.
+// Home hero: the business decides, AI proposes, Parmana checks, only permitted actions happen.
 export function DecisionPathDiagram() {
   return (
     <figure className="diagram" style={{ margin: 0 }}>
       <Flow
         stack
-        label="A business decision passes an enforcement point before it reaches the system"
+        label="The business decides, the AI proposes an action, Parmana checks it, and only permitted actions happen"
         nodes={[
-          { title: "Business decision", text: "Refunds up to ₹5,000 are allowed. Above that, a person approves." },
-          { title: "Enforcement point", text: "Parmana checks each requested action before it runs.", variant: "core" },
-          { title: "Execution system", text: "Only actions the decision permits reach the payment system." },
+          { title: "The business decides", text: "Refunds up to ₹5,000 are automatic. Above that, a person approves." },
+          { title: "The AI proposes", text: "An agent asks to refund ₹8,000 to a customer." },
+          { title: "Parmana checks", text: "The request is compared with the decision before anything happens.", variant: "core" },
+          { title: "Only permitted actions happen", text: "A refund above the limit waits for approval." },
         ]}
       />
-      <figcaption>Illustration. Each action is checked against the decision before it runs.</figcaption>
+      <figcaption>A simplified refund example. The decision belongs to the business, not to the AI.</figcaption>
     </figure>
+  );
+}
+
+// Problem: a developer's prompt and the business decision can point in different directions.
+export function PromptGapDiagram() {
+  return (
+    <figure className="gap-diagram" style={{ margin: 0 }}>
+      <div className="gap-row">
+        <div className="gap-box">
+          <span className="gap-label">Developer’s prompt</span>
+          <p>“Handle refunds for customers when their order has a problem.”</p>
+        </div>
+        <span className="gap-arrow" aria-hidden="true">→</span>
+        <div className="gap-box gap-box--ai">
+          <span className="gap-label">What the AI understands</span>
+          <p>Refund what the customer asks for, in the amount it judges reasonable.</p>
+        </div>
+      </div>
+
+      <div className="gap-band" role="note">
+        The gap: nothing at the point of action checks the AI’s understanding against the decision.
+      </div>
+
+      <div className="gap-row">
+        <div className="gap-box gap-box--decision">
+          <span className="gap-label">Business decision</span>
+          <p>Refunds up to ₹5,000 are automatic. Above ₹5,000, a person approves. An order is never refunded twice.</p>
+        </div>
+        <span className="gap-arrow" aria-hidden="true">→</span>
+        <div className="gap-box gap-box--decision">
+          <span className="gap-label">What the business actually allows</span>
+          <p>Only the refunds that meet every one of those rules.</p>
+        </div>
+      </div>
+      <figcaption>Two different things. Only the business decision should determine what is executed.</figcaption>
+    </figure>
+  );
+}
+
+// How it works: three stages, each with a clear owner.
+export function ThreeStageDiagram() {
+  const stages = [
+    {
+      title: "Business leaders decide",
+      text: "Leaders establish what the business allows, and which actions require human approval.",
+    },
+    {
+      title: "AI performs the work",
+      text: "AI agents receive requests and attempt to perform business tasks.",
+    },
+    {
+      title: "Parmana checks and proves",
+      text: "Parmana checks each proposed action against the approved decisions, allows or blocks it, and creates verifiable evidence.",
+    },
+  ];
+  return (
+    <ol className="stage-diagram" aria-label="Three stages: business leaders decide, AI performs the work, Parmana checks and proves">
+      {stages.map((s, i) => (
+        <li key={s.title}>
+          <span className="stage-diagram__num" aria-hidden="true">{i + 1}</span>
+          <h3 className="stage-diagram__title">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 

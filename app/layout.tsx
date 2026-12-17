@@ -4,9 +4,9 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { githubUrl, siteName, siteUrl } from "./lib/site";
 
-const headline = "Make sure your systems follow your decisions.";
+const headline = "Your business decisions should control AI. Not its prompts.";
 const description =
-  "Parmana makes business decisions enforceable when autonomous systems act, and provides independently verifiable evidence of what happened.";
+  "Parmana makes sure the business decisions you approve are followed when AI agents act, and provides evidence of what happened.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
