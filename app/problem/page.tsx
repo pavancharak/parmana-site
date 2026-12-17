@@ -69,7 +69,7 @@ export default function ProblemPage() {
             <h3>What changes with enforcement</h3>
             <p style={{ marginBottom: 0 }}>
               The request is checked against the ₹5,000 rule before it reaches the payment system. It is above the
-              limit and has no signed approval, so it is blocked. Nothing is released, and the refusal is recorded.
+              limit and has no approval, so it is blocked. Nothing is released, and the refusal is recorded.
             </p>
           </article>
         </div>
@@ -114,7 +114,7 @@ export default function ProblemPage() {
       <Section label="What closing the gap requires">
         <SectionHead eyebrow="What closing the gap requires" title="A check at the point of action, and proof of the result.">
           <p>
-            Organizations need a reliable way to carry business decisions into the execution path, and a record that
+            Organizations need a reliable way to carry business decisions to the point where actions happen, and a record that
             an auditor or a counterparty can verify without trusting the system that produced it.
           </p>
         </SectionHead>

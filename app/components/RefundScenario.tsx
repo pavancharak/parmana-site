@@ -14,7 +14,7 @@ function decide(amount: number, approved: boolean): Outcome {
     return {
       kind: "allow",
       title: "Allowed and released",
-      text: "Within the ₹5,000 limit. The refund proceeds, and a signed record is written.",
+      text: "Within the ₹5,000 limit. The refund proceeds, and a record is written.",
     };
   }
   if (!approved) {
@@ -27,7 +27,7 @@ function decide(amount: number, approved: boolean): Outcome {
   return {
     kind: "allow",
     title: "Released once, with approval",
-    text: "The signed approval covers this exact request and can be used once. The refund proceeds, and the approval is recorded with it.",
+    text: "The approval covers this exact request and can be used once. The refund proceeds, and the approval is recorded with it.",
   };
 }
 
@@ -62,7 +62,7 @@ export function RefundScenario() {
           aria-pressed={approved}
           onClick={() => setApproved((v) => !v)}
         >
-          {approved ? "Signed approval: present" : "Signed approval: none"}
+          {approved ? "Approval: present" : "Approval: none"}
         </button>
       </div>
 

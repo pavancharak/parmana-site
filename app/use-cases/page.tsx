@@ -22,7 +22,7 @@ const useCases: UseCase[] = [
     decision: "Refunds up to ₹5,000 are allowed. Above ₹5,000, a person approves the specific refund.",
     violation: "An agent with valid credentials issues a ₹50,000 refund that no one approved.",
     enforcement:
-      "The request is checked against the limit. Without a signed approval for that refund, it is refused and not sent to the payment system. The refusal is recorded.",
+      "The request is checked against the limit. Without an approval for that refund, it is refused and not sent to the payment system. The refusal is recorded.",
     status: "accent",
     statusNote: "Prototype scenario, run against a mock refund service.",
   },
@@ -51,14 +51,14 @@ const useCases: UseCase[] = [
     enforcement:
       "Prohibited actions have no matching rule, so they are refused. Rule changes need a maker and a different checker, and each change is recorded.",
     status: "accent",
-    statusNote: "The policy change process is built. Banking connectors are not.",
+    statusNote: "The rule change process is built. Banking connectors are not.",
   },
   {
     title: "Enterprise workflow automation",
     decision: "Automated steps may update records only in the ways the process owner defined, and only where the record stays auditable.",
     violation: "A workflow changes a record in a way the process owner did not define, and no one can show who or what decided it.",
     enforcement:
-      "Each change is checked against the defined step. The decision and the outcome form a signed record that an auditor can verify with the public key.",
+      "Each change is checked against the defined step. The decision and the outcome form a record that an auditor can check.",
     status: "planned",
     statusNote: "Illustration of the pattern. No workflow connector is built.",
   },

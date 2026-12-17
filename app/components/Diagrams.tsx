@@ -150,7 +150,7 @@ export function LifecycleDiagram() {
           { title: "Checked", text: "The request is evaluated." },
           { title: "Allowed or blocked", text: "Permitted actions proceed. Others stop.", variant: "core" },
           { title: "Executed", text: "Only released actions run." },
-          { title: "Verified", text: "A signed record can be checked." },
+          { title: "Verified", text: "A record can be checked." },
         ]}
       />
       <figcaption>Declared, checked, allowed or blocked, executed, verified.</figcaption>
