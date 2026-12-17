@@ -69,6 +69,13 @@ export default function HomePage() {
             <p className="lede">
               Parmana makes sure AI acts within what your business has approved, and provides proof of what happened.
             </p>
+            <div className="hero-example">
+              <strong>In practice</strong>
+              <p>
+                Your rule says refunds over ₹5,000 need a person’s approval. An AI agent tries to refund ₹8,000. Parmana
+                holds that refund until someone approves it, and records what happened.
+              </p>
+            </div>
             <CtaRow>
               <Link className="button button--primary" href="/platform">
                 Explore Parmana

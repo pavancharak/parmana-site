@@ -1222,6 +1222,31 @@ code {
   color: var(--ink);
 }
 
+/* Homepage: concrete example under the hero text */
+
+.hero-example {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-tint);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  max-width: 60ch;
+}
+
+.hero-example strong {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 0.35rem;
+}
+
+.hero-example p {
+  margin: 0;
+  color: var(--ink);
+}
+
 /* Homepage: closing section on the dark background */
 
 .section--ink .section-cta-ghost {
