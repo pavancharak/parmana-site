@@ -1,103 +1,61 @@
-import { LifecycleDiagram, ThreeStageDiagram } from "../components/Diagrams";
-import { RefundScenario } from "../components/RefundScenario";
-import { CtaRow, PrimaryCta, PageHero, Section, SectionHead, TextLink } from "../components/ui";
+import { RefundCompare } from "../components/RefundCompare";
+import { CtaRow, DemoButton, PageHero, Section } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "How It Works",
-  "How Parmana works from business rule to verified action, walked through with a refund: define, receive, check, enforce and prove.",
+  "How Parmana checks every AI-initiated business action against your authority, before it runs, and records what happened.",
   "/how-it-works",
 );
 
 const steps = [
-  {
-    name: "Define",
-    body: "The business writes the rule: refunds up to ₹5,000 are allowed. Above ₹5,000, a person must approve the specific refund. The rule is saved with a name and a version number. A change to it needs a second person to approve.",
-  },
-  {
-    name: "Receive",
-    body: "The refund agent proposes a refund of ₹50,000 for one customer case. The request names the action, the amount, the rule it falls under, and a unique reference.",
-  },
-  {
-    name: "Check",
-    body: "Parmana evaluates the request against the rule in effect. The amount is above the limit, so the rule requires an approval. The agent's valid credentials do not change that result.",
-  },
-  {
-    name: "Enforce",
-    body: "Without an approval for this exact refund, the request is refused and nothing is sent to the payment system. With one, the refund is released once. The approval cannot be reused for another refund.",
-  },
-  {
-    name: "Prove",
-    body: "A record is produced. It shows what was requested, the rule that decided it, whether the approval was present, and what was released. Anyone with the trusted key can check the record.",
-  },
+  { title: "Business defines authority", text: "Leaders set what an agent may do, the limits, the conditions and when a person must approve." },
+  { title: "Agent identity and request", text: "Each agent has its own identity. It asks Parmana to perform an action, such as a refund." },
+  { title: "Authority verification", text: "Parmana confirms the agent holds a current grant for that kind of action." },
+  { title: "Policy evaluation", text: "Rules are checked in order against the amount and conditions. If no rule allows the action, it is refused." },
+  { title: "Human approval when required", text: "If a rule needs a person, the action waits for an approval recorded for that exact action." },
+  { title: "Execution control", text: "Only an allowed action is released, as a single-use permission that expires quickly." },
+  { title: "Evidence generation", text: "Parmana records the request, the authority, the decision, any approval and the result, and signs the record." },
+  { title: "Independent verification", text: "Anyone holding the key you trust can check a record offline and confirm it has not been changed." },
 ];
 
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero eyebrow="How it works" title="You decide. AI works. Parmana makes sure your decisions are followed.">
-        <p>
-          The example below is a refund. The same five steps apply to a payment, a vendor transfer or a record change,
-          with the rules and systems that belong to that workflow.
-        </p>
+      <PageHero
+        eyebrow="How it works"
+        title="From business decision to verified execution."
+      >
+        <p>Eight steps, from the rule your business sets to the record that proves what happened.</p>
       </PageHero>
 
-      <Section tone="tint" label="Three stages">
-        <SectionHead eyebrow="In short" title="Three stages, and a clear owner for each." />
-        <ThreeStageDiagram />
-      </Section>
-
-      <Section label="Lifecycle">
-        <SectionHead eyebrow="Lifecycle" title="Declared, checked, allowed or blocked, executed, verified." />
-        <LifecycleDiagram />
-      </Section>
-
-      <Section tone="tint" label="Refund walkthrough">
-        <SectionHead eyebrow="Walkthrough" title="The ₹5,000 rule, applied to a refund request.">
-          <p>Each step is described for the refund example. Choose an amount and an approval state below to see the outcome.</p>
-        </SectionHead>
-        <ol className="grid" style={{ listStyle: "none", padding: 0, margin: 0, maxWidth: "none", gap: "1rem" }}>
+      <Section title="The journey of one action">
+        <ol className="steps">
           {steps.map((s, i) => (
-            <li key={s.name} className="card" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "1.1rem", alignItems: "start" }}>
-              <span className="step-number" aria-hidden="true" style={{ marginBottom: 0 }}>
-                {i + 1}
-              </span>
+            <li key={s.title} className="step">
+              <span className="step-num" aria-hidden="true">{i + 1}</span>
               <div>
-                <h3>{s.name}</h3>
-                <p style={{ margin: 0 }}>{s.body}</p>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
               </div>
             </li>
           ))}
         </ol>
+        <p className="small muted">Parmana applies to actions routed through it. Actions that bypass Parmana are not checked by it.</p>
       </Section>
 
-      <Section label="Try the outcomes">
-        <div className="split">
-          <div>
-            <SectionHead eyebrow="Try it" title="What happens at each amount." />
-            <p>
-              This is an illustration of one rule. It is not a live policy. Real rules are written by the business and
-              checked against the rule in effect at the time of the request.
-            </p>
-            <p className="note">
-              A released action is not the same as a verified one. The record shows the decision. Checking the record
-              is a separate step, and it confirms the record is intact.
-            </p>
-          </div>
-          <div className="card">
-            <RefundScenario />
-          </div>
+      <Section tone="tint" title="Example: an AI support agent asks for a refund." intro="The same agent, with the same grant, gets one approved and one rejected refund. The amounts are illustrative.">
+        <RefundCompare />
+      </Section>
+
+      <section className="final-cta">
+        <div className="wrap">
+          <h2>See the journey with your own use case.</h2>
+          <CtaRow>
+            <DemoButton />
+          </CtaRow>
         </div>
-      </Section>
-
-      <Section tone="ink" label="Next step">
-        <h2>See the same flow with your own rules.</h2>
-        <p>Tell us one workflow. We will walk through the decision, the boundary and the record it would leave.</p>
-        <CtaRow>
-          <PrimaryCta />
-          <TextLink href="/architecture">Read the architecture</TextLink>
-        </CtaRow>
-      </Section>
+      </section>
     </>
   );
 }
