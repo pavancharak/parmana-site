@@ -40,4 +40,4 @@ npm run start      # serve the production build
 
 ## Links
 
-All "Book a Demo" and "Connect" actions open the booking page (`bookingUrl`). The site has no form backend.
+All "Book a Call" and "Connect" actions open the booking page (`bookingUrl`). The site has no form backend.

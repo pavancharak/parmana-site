@@ -28,7 +28,7 @@ export function Header() {
 
         <div className="header-actions">
           <a className="btn btn--primary btn--small" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Book a Demo
+            Book a Call
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
           <button
@@ -52,7 +52,7 @@ export function Header() {
             </Link>
           ))}
           <a className="btn btn--primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Book a Demo
+            Book a Call
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>

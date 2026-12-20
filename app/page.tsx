@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, FileText, Play, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { HeroFlow, StageFlow } from "./components/Diagrams";
-import { CtaRow, DemoButton, LinkButton, Section } from "./components/ui";
+import { CtaRow, BookCallButton, LinkButton, Section } from "./components/ui";
 import { pageMetadata } from "./lib/metadata";
 
 export const metadata = pageMetadata(
@@ -44,7 +44,7 @@ export default function HomePage() {
             has granted.
           </p>
           <CtaRow>
-            <DemoButton />
+            <BookCallButton />
             <LinkButton href="/how-it-works" label="See How It Works" />
           </CtaRow>
           <HeroFlow />
@@ -123,7 +123,7 @@ export default function HomePage() {
           <h2>Prepare your business for the age of autonomous execution.</h2>
           <p className="lede">Keep your existing systems. Give AI the ability to act. Keep your business decisions in control.</p>
           <CtaRow>
-            <DemoButton />
+            <BookCallButton />
             <LinkButton href="/about#team" label="Talk to Our Team" variant="ghost" />
           </CtaRow>
         </div>

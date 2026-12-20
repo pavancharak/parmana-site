@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CtaRow, DemoButton, PageHero, Section } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -74,7 +74,7 @@ export default function AboutPage() {
             ))}
           </ul>
           <CtaRow>
-            <DemoButton label="Connect With Us" />
+            <BookCallButton label="Connect With Us" />
           </CtaRow>
         </div>
       </section>

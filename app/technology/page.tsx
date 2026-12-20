@@ -1,4 +1,4 @@
-import { CtaRow, DemoButton, PageHero, Section, Status, StatusTag } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section, Status, StatusTag } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -102,7 +102,7 @@ export default function TechnologyPage() {
           <li>Self-hosted deployment uses Docker Compose.</li>
         </ul>
         <CtaRow>
-          <DemoButton label="Discuss your architecture" />
+          <BookCallButton label="Discuss your architecture" />
         </CtaRow>
       </Section>
     </>

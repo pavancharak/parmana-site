@@ -1,5 +1,5 @@
 import { RefundCompare } from "../components/RefundCompare";
-import { CtaRow, DemoButton, PageHero, Section } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
         <div className="wrap">
           <h2>See the journey with your own use case.</h2>
           <CtaRow>
-            <DemoButton />
+            <BookCallButton />
           </CtaRow>
         </div>
       </section>

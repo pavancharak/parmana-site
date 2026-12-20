@@ -3,7 +3,7 @@
 export const siteName = "Parmana Systems";
 export const siteUrl = "https://parmanasystems.com";
 
-// The site has no form backend. Demo requests go to the booking page.
+// The site has no form backend. Booking requests go to the booking page.
 export const bookingUrl = "https://cal.com/pavan-charak/";
 export const docsUrl = "https://docs.parmanasystems.com";
 export const coreRepoUrl = "https://github.com/pavancharak/parmana-core";
@@ -29,7 +29,7 @@ export const footerGroups = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
-      { href: bookingUrl, label: "Book a Demo", external: true },
+      { href: bookingUrl, label: "Book a Call", external: true },
     ],
   },
   {

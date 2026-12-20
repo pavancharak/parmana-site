@@ -1,4 +1,4 @@
-import { CtaRow, DemoButton, PageHero, Section, StatusTag } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section, StatusTag } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -109,7 +109,7 @@ export default function UseCasesPage() {
         <div className="wrap">
           <h2>Tell us which workflow matters most to you.</h2>
           <CtaRow>
-            <DemoButton />
+            <BookCallButton />
           </CtaRow>
         </div>
       </section>
