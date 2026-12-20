@@ -34,14 +34,14 @@ const layers = [
   },
 ];
 
-const connectors: { name: string; does: string; status: Status; note: string }[] = [
-  { name: "Razorpay", does: "Refunds", status: "test", note: "Test mode only. Live keys are refused unless explicitly enabled." },
-  { name: "Paytm", does: "Refunds", status: "staging", note: "Staging environment only." },
-  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live", note: "Live tests passed on a test repository, called directly. Parmana was not in that path." },
-  { name: "Slack", does: "Post messages", status: "built", note: "Not yet run against a live workspace." },
-  { name: "HubSpot", does: "Read and update deals", status: "built", note: "Not yet run against a live portal." },
-  { name: "Zoho Books", does: "Read and create invoices", status: "built", note: "Tested against a simulator. Not yet run against a live organization." },
-  { name: "Zerodha", does: "Place orders", status: "built", note: "Paper trading only. No live mode in this release." },
+const connectors: { name: string; does: string; status: Status }[] = [
+  { name: "Razorpay", does: "Refunds", status: "test" },
+  { name: "Paytm", does: "Refunds", status: "staging" },
+  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live" },
+  { name: "Slack", does: "Post messages", status: "built" },
+  { name: "HubSpot", does: "Read and update deals", status: "built" },
+  { name: "Zoho Books", does: "Read and create invoices", status: "built" },
+  { name: "Zerodha", does: "Place orders", status: "built" },
 ];
 
 export default function TechnologyPage() {
@@ -82,7 +82,6 @@ export default function TechnologyPage() {
                   <td>{c.does}</td>
                   <td>
                     <StatusTag status={c.status} />
-                    <span className="small muted status-note">{c.note}</span>
                   </td>
                 </tr>
               ))}
