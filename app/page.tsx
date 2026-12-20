@@ -76,9 +76,6 @@ export default function HomePage() {
             <li key={s}>{s}</li>
           ))}
         </ul>
-        <p className="small muted">
-          Integration status for each system is listed on the <Link href="/technology">Technology</Link> page.
-        </p>
       </Section>
 
       <Section tone="tint" title="Prepare every business function for autonomous execution.">

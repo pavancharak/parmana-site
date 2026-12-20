@@ -1,4 +1,4 @@
-import { CtaRow, BookCallButton, PageHero, Section, Status, StatusTag } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -34,16 +34,6 @@ const layers = [
   },
 ];
 
-const connectors: { name: string; does: string; status: Status; note: string }[] = [
-  { name: "Razorpay", does: "Refunds", status: "test", note: "Test mode only. Live keys are refused unless explicitly enabled." },
-  { name: "Paytm", does: "Refunds", status: "staging", note: "Staging environment only." },
-  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live", note: "Live tests passed on a test repository, called directly. Parmana was not in that path." },
-  { name: "Slack", does: "Post messages", status: "built", note: "Not yet run against a live workspace." },
-  { name: "HubSpot", does: "Read and update deals", status: "built", note: "Not yet run against a live portal." },
-  { name: "Zoho Books", does: "Read and create invoices", status: "built", note: "Tested against a simulator. Not yet run against a live organization." },
-  { name: "Zerodha", does: "Place orders", status: "built", note: "Paper trading only. No live mode in this release." },
-];
-
 export default function TechnologyPage() {
   return (
     <>
@@ -63,35 +53,6 @@ export default function TechnologyPage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section tone="tint" title="Integration with business systems" intro="Connectors live in a separate repository, so Parmana core holds no business system passwords or vendor code.">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">What it does</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {connectors.map((c) => (
-                <tr key={c.name}>
-                  <th scope="row">{c.name}</th>
-                  <td>{c.does}</td>
-                  <td>
-                    <StatusTag status={c.status} />
-                    <span className="small muted status-note">{c.note}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="small muted">
-          Planned, not built: Stripe, Salesforce, SAP, ServiceNow, Workday, Jira and databases. Live money is off in this release.
-        </p>
       </Section>
 
       <Section title="Status and limits">
