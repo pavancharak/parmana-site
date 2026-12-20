@@ -4,25 +4,21 @@ Next.js 15 (App Router), React 19, TypeScript. Static pages, no backend.
 
 ## Positioning
 
-**Make sure your systems follow your decisions.**
+**Make your existing business systems ready for autonomous execution.**
 
-Parmana is execution integrity infrastructure. It makes business decisions enforceable when autonomous systems act, and provides evidence that anyone can verify.
+Parmana lets AI agents act across business systems while every action stays within the authority the business has granted, and provides evidence of what was authorized and executed.
 
-Wording for the homepage and pages lives in each page file. Shared names, links and navigation live in `app/lib/site.ts`.
+Shared names, links and navigation live in `app/lib/site.ts`. Metadata helper: `app/lib/metadata.ts`.
 
 ## Site map
 
 - `/` Home
-- `/problem` The problem: access versus permission to act
-- `/platform` Platform: capabilities, each labelled by status
-- `/how-it-works` Five steps, with an interactive refund example
-- `/architecture` Enforcement point, integration points, cryptographic integrity, status and limits
-- `/use-cases` Six business workflows
-- `/developers` Integration flow, execute outcomes, SDKs, repositories
-- `/about` Why Parmana exists, stage, team
-- `/contact` Discuss your use case
+- `/how-it-works` The eight-step execution journey, with approved and rejected refunds
+- `/use-cases` Four business examples, each labelled by status
+- `/technology` Architecture overview, connector status and limits
+- `/about` Mission, stage and team
 
-Retired routes redirect in `next.config.ts`.
+Retired routes redirect in `next.config.ts`. `/contact` opens the booking page.
 
 ## Development
 
@@ -44,4 +40,4 @@ npm run start      # serve the production build
 
 ## Links
 
-Primary CTA opens the booking page (`bookingUrl`). Enquiries go to the survey (`inquiryUrl`). The site has no form backend.
+All "Book a Call" and "Connect" actions open the booking page (`bookingUrl`). The site has no form backend.
