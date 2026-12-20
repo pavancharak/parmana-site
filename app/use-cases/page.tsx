@@ -48,7 +48,7 @@ const cases: {
     id: "enterprise",
     title: "Enterprise operations",
     status: "live",
-    statusNote: "The GitHub connector has passed live tests against a test repository. The example workflow is conceptual.",
+    statusNote: "The GitHub connector passed live tests on a test repository, called directly. Parmana was not in that path, so this workflow is conceptual.",
     rows: [
       ["Business situation", "An internal AI assistant helps engineering teams move work forward."],
       ["What the agent wants", "Merge an approved pull request, and leave a comment on it."],

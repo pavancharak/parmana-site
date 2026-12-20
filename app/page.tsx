@@ -30,7 +30,7 @@ const useCases = [
   { title: "Banking and refunds", text: "Refunds stay within the financial limits you authorize.", status: "Refunds in test mode" },
   { title: "Procurement", text: "Purchase orders stay within approved budgets and delegated authority.", status: "Conceptual" },
   { title: "Finance", text: "Financial actions follow the approvals your business requires.", status: "Conceptual" },
-  { title: "Enterprise operations", text: "AI-driven business actions stay within organisational authority.", status: "GitHub live tests passed" },
+  { title: "Enterprise operations", text: "AI-driven business actions stay within organisational authority.", status: "GitHub connector tested directly" },
 ];
 
 export default function HomePage() {

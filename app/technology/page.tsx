@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 const layers = [
   {
     title: "Agent integration",
-    text: "Applications and agents call Parmana through the TypeScript or Python SDK, which cover the same product API. Enforcement applies only to actions routed through Parmana.",
+    text: "Applications and agents call Parmana through the TypeScript or Python SDK. Enforcement applies only to actions routed through Parmana.",
   },
   {
     title: "Authorization boundaries",
@@ -22,7 +22,7 @@ const layers = [
   },
   {
     title: "Execution control",
-    text: "A permitted action becomes a signed, single-use release that expires after a short time. Connectors check the signature, expiry, destination and single use before acting. A kill switch stops new execution, but does not recall actions already released.",
+    text: "A permitted action becomes a signed, single-use release that expires after a short time. Before acting, a release is checked for signature, expiry, audience and single use. A kill switch stops new execution, but does not recall actions already released.",
   },
   {
     title: "Cryptographic evidence",
@@ -37,7 +37,7 @@ const layers = [
 const connectors: { name: string; does: string; status: Status; note: string }[] = [
   { name: "Razorpay", does: "Refunds", status: "test", note: "Test mode only. Live keys are refused unless explicitly enabled." },
   { name: "Paytm", does: "Refunds", status: "staging", note: "Staging environment only." },
-  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live", note: "Live tests passed against a test repository." },
+  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live", note: "Live tests passed on a test repository, called directly. Parmana was not in that path." },
   { name: "Slack", does: "Post messages", status: "built", note: "Not yet run against a live workspace." },
   { name: "HubSpot", does: "Read and update deals", status: "built", note: "Not yet run against a live portal." },
   { name: "Zoho Books", does: "Read and create invoices", status: "built", note: "Tested against a simulator. Not yet run against a live organization." },
