@@ -1,4 +1,4 @@
-import { CtaRow, BookCallButton, PageHero, Section, Status, StatusTag } from "../components/ui";
+import { CtaRow, BookCallButton, PageHero, Section } from "../components/ui";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
@@ -34,16 +34,6 @@ const layers = [
   },
 ];
 
-const connectors: { name: string; does: string; status: Status }[] = [
-  { name: "Razorpay", does: "Refunds", status: "test" },
-  { name: "Paytm", does: "Refunds", status: "staging" },
-  { name: "GitHub", does: "Read pull requests, merge, comment", status: "live" },
-  { name: "Slack", does: "Post messages", status: "built" },
-  { name: "HubSpot", does: "Read and update deals", status: "built" },
-  { name: "Zoho Books", does: "Read and create invoices", status: "built" },
-  { name: "Zerodha", does: "Place orders", status: "built" },
-];
-
 export default function TechnologyPage() {
   return (
     <>
@@ -63,34 +53,6 @@ export default function TechnologyPage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section tone="tint" title="Integration with business systems" intro="Connectors live in a separate repository, so Parmana core holds no business system passwords or vendor code.">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">What it does</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {connectors.map((c) => (
-                <tr key={c.name}>
-                  <th scope="row">{c.name}</th>
-                  <td>{c.does}</td>
-                  <td>
-                    <StatusTag status={c.status} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="small muted">
-          Planned, not built: Stripe, Salesforce, SAP, ServiceNow, Workday, Jira and databases. Live money is off in this release.
-        </p>
       </Section>
 
       <Section title="Status and limits">
