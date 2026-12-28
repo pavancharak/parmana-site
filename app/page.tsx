@@ -36,7 +36,7 @@ const useCases = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--a">
         <div className="wrap hero-inner">
           <h1>Autonomy at machine speed. Control by design. Accountability by proof.</h1>
           <p className="lede">
