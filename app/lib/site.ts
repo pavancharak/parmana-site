@@ -29,7 +29,7 @@ export const footerGroups = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
-      { href: bookingUrl, label: "Book a Call", external: true },
+      { href: bookingUrl, label: "Request a technical briefing", external: true },
     ],
   },
   {
