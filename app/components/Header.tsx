@@ -19,16 +19,23 @@ export function Header() {
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.external ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="header-actions">
           <a className="btn btn--primary btn--small" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Book a Call
+            Request a technical briefing
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
           <button
@@ -46,13 +53,20 @@ export function Header() {
 
       <nav id="mobile-nav" className={`nav-mobile${open ? " is-open" : ""}`} aria-label="Mobile">
         <div className="wrap">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.external ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                {item.label}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+              </Link>
+            ),
+          )}
           <a className="btn btn--primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Book a Call
+            Request a technical briefing
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>

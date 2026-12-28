@@ -5,8 +5,8 @@ import { CtaRow, BookCallButton, LinkButton, Section } from "./components/ui";
 import { pageMetadata } from "./lib/metadata";
 
 export const metadata = pageMetadata(
-  "Make your existing business systems ready for autonomous execution",
-  "Let AI agents work across your business systems while every action stays within the authority your business has granted.",
+  "Autonomy at machine speed. Control by design. Accountability by proof.",
+  "Parmana is execution control infrastructure. It ensures autonomous systems act only within the authority your business has granted, and proves what happened.",
   "/",
 );
 
@@ -17,10 +17,10 @@ const challenges = [
 ];
 
 const stages = [
-  { name: "Declared", text: "Your business defines what the AI agent is allowed to do.", icon: <FileText size={20} /> },
-  { name: "Authorized", text: "Parmana checks whether the requested action is permitted.", icon: <ShieldCheck size={20} /> },
-  { name: "Executed", text: "The business system receives only actions that passed the checks.", icon: <Play size={20} /> },
-  { name: "Proven", text: "You receive evidence of what was authorized and what happened.", icon: <BadgeCheck size={20} /> },
+  { name: "Authority", text: "Your business defines what each autonomous system is allowed to do.", icon: <FileText size={20} /> },
+  { name: "Authorization", text: "Parmana validates each requested action against that authority before it runs.", icon: <ShieldCheck size={20} /> },
+  { name: "Execution", text: "Only approved actions reach the business system, for actions routed through the gateway.", icon: <Play size={20} /> },
+  { name: "Evidence", text: "You receive a record of what was authorized, what was executed and what happened.", icon: <BadgeCheck size={20} /> },
 ];
 
 const systems = ["Payment platforms", "ERP systems", "CRM systems", "Banking applications", "Procurement platforms", "Internal APIs"];
@@ -36,12 +36,12 @@ const useCases = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--a">
         <div className="wrap hero-inner">
-          <h1>Make your existing business systems ready for autonomous execution.</h1>
+          <h1>Autonomy at machine speed. Control by design. Accountability by proof.</h1>
           <p className="lede">
-            Let AI agents work across your business systems while every action stays within the authority your business
-            has granted.
+            Parmana is execution control infrastructure. It ensures autonomous systems act only within the authority your
+            business has granted, and proves what happened.
           </p>
           <CtaRow>
             <BookCallButton />
@@ -51,7 +51,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Section title="AI can act. But who makes sure it acts within your business decisions?" intro="Having access to a system does not mean an agent should be allowed to perform every action in it.">
+      <Section title="AI can propose. Systems can execute. But who ensures the action is authorized?" intro="Having access to a system does not mean an autonomous system should be allowed to perform every action in it. Identity systems, API gateways and policy engines answer different questions.">
         <ul className="card-grid card-grid--3">
           {challenges.map((c) => (
             <li key={c.who} className="card">
@@ -65,7 +65,7 @@ export default function HomePage() {
         <p className="muted small">Examples are illustrative.</p>
       </Section>
 
-      <Section tone="tint" title="Your business sets the rules. Parmana makes sure they are followed." intro="Parmana sits between an AI request and the business system, and checks each action first.">
+      <Section tone="tint" title="Authority is defined by the business. Parmana enforces it before execution." intro="Parmana sits between an autonomous system's request and the business system, and checks each action first.">
         <StageFlow stages={stages} />
         <p className="small muted">Restricted actions are stopped or sent for approval. Parmana records the decision and the execution.</p>
       </Section>
@@ -117,8 +117,8 @@ export default function HomePage() {
 
       <section className="final-cta">
         <div className="wrap">
-          <h2>Prepare your business for the age of autonomous execution.</h2>
-          <p className="lede">Keep your existing systems. Give AI the ability to act. Keep your business decisions in control.</p>
+          <h2>Build autonomous systems without surrendering business authority.</h2>
+          <p className="lede">Keep your existing systems. Let autonomous systems act. Keep authority, and proof of it, in your hands.</p>
           <CtaRow>
             <BookCallButton />
             <LinkButton href="/about#team" label="Talk to Our Team" variant="ghost" />

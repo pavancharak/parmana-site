@@ -79,7 +79,7 @@ export default function UseCasesPage() {
     <>
       <PageHero
         eyebrow="Use cases"
-        title="Keep AI-driven business actions within authority."
+        title="Keep autonomous business actions within authority."
       >
         <p>
           Each example shows the situation, the authority the business set and what Parmana does. Amounts are illustrative.

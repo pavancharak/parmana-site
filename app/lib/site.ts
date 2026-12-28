@@ -9,11 +9,13 @@ export const docsUrl = "https://docs.parmanasystems.com";
 export const coreRepoUrl = "https://github.com/pavancharak/parmana-core";
 export const githubUrl = "https://github.com/pavancharak";
 
-export const navItems = [
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/use-cases", label: "Use Cases" },
-  { href: "/technology", label: "Technology" },
-  { href: "/about", label: "About" },
+export const navItems: { href: string; label: string; external?: boolean }[] = [
+  { href: "/how-it-works", label: "Platform" },
+  { href: "/use-cases", label: "Solutions" },
+  { href: "/technology", label: "Architecture" },
+  { href: docsUrl, label: "Developers", external: true },
+  { href: coreRepoUrl, label: "Resources", external: true },
+  { href: "/about", label: "Company" },
 ];
 
 export const footerGroups = [
@@ -29,7 +31,7 @@ export const footerGroups = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
-      { href: bookingUrl, label: "Book a Call", external: true },
+      { href: bookingUrl, label: "Request a technical briefing", external: true },
     ],
   },
   {

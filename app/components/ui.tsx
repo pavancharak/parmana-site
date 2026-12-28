@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { bookingUrl } from "../lib/site";
 
-export function BookCallButton({ label = "Book a Call", variant = "primary" }: { label?: string; variant?: "primary" | "ghost" }) {
+export function BookCallButton({ label = "Request a technical briefing", variant = "primary" }: { label?: string; variant?: "primary" | "ghost" }) {
   return (
     <a className={`btn btn--${variant}`} href={bookingUrl} target="_blank" rel="noopener noreferrer">
       {label}

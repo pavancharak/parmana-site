@@ -26,7 +26,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title="Building the infrastructure for businesses to operate confidently with AI.">
+      <PageHero eyebrow="About" title="Execution control infrastructure for autonomous business systems.">
         <p>
           As AI moves from assisting people to executing business operations, businesses need a reliable way to keep
           their decisions in control.

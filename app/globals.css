@@ -1137,3 +1137,67 @@ tbody tr:last-child td {
     transition: none !important;
   }
 }
+
+/* Direction A: institutional infrastructure hero (homepage only). Dark navy, fine grid, quiet diagram. */
+
+.hero--a {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #d5deef;
+}
+
+.hero--a h1 {
+  color: var(--white);
+  max-width: 24ch;
+}
+
+.hero--a .lede {
+  color: #b9c6df;
+}
+
+.hero--a .hero-flow {
+  background: #15223f;
+  border-color: #2a3b64;
+  box-shadow: none;
+}
+
+.hero--a .flow-node {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #c4cfe6;
+}
+
+.hero--a .flow-node strong {
+  color: var(--white);
+}
+
+.hero--a .flow-node svg {
+  color: #8fb0ff;
+}
+
+.hero--a .flow-node--core {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.hero--a .flow-node--core svg,
+.hero--a .flow-node--core strong {
+  color: var(--white);
+}
+
+.hero--a .flow-arrow {
+  color: #8fb0ff;
+}
+
+.hero--a .flow-record {
+  color: #9aa8c4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero--a .flow-arrow {
+    transition: color 0.3s ease;
+  }
+}
