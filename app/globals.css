@@ -1151,6 +1151,7 @@ tbody tr:last-child td {
 
 .hero--a h1 {
   color: var(--white);
+  max-width: 24ch;
 }
 
 .hero--a .lede {
