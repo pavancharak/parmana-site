@@ -22,7 +22,7 @@ Retired routes redirect in `next.config.ts`. `/contact` opens the booking page.
 
 ## Development
 
-Requirements: Node.js 20 or later.
+Requirements: Node.js 24 or later.
 
 ```bash
 npm ci
